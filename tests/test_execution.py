@@ -3,10 +3,11 @@ import sqlite3
 import tempfile
 import unittest
 from contextlib import closing
+from dataclasses import replace
 from decimal import Decimal
 from pathlib import Path
 
-from execution.adapters import OrderRequest
+from execution.adapters import ExchangeAdapter, OrderRequest
 from execution.executor import (ACCEPTED, CANCELLED, NOT_PLACED, PLANNED, REJECTED, SETTLED, SUBMIT_UNKNOWN,
                                 SUBMITTING, IllegalTransition, OrderExecutor)
 from execution.mock_exchange import (ACCEPTED_RESPONSE_LOST, CRASH_AFTER_ACCEPT, QUERY_TIMEOUT,
@@ -31,6 +32,27 @@ def mfpi_signal(**updates):
     return signal_from_source(mfpi_payload(**updates), strategy_version=MFPI_VERSION)
 
 
+class HookedExchange(ExchangeAdapter):
+    """Wraps the mock to run code just before a submit or to alter the receipt."""
+
+    def __init__(self, inner, before_submit=None, ack=None):
+        self.inner, self.exchange = inner, inner.exchange
+        self.before_submit, self.ack = before_submit, ack
+
+    def submit(self, request):
+        hook, self.before_submit = self.before_submit, None
+        if hook:
+            hook(request)
+        order = self.inner.submit(request)
+        return self.ack(order) if self.ack else order
+
+    def query_order(self, account_id, client_order_id):
+        return self.inner.query_order(account_id, client_order_id)
+
+    def list_orders(self, account_id, since_ms):
+        return self.inner.list_orders(account_id, since_ms)
+
+
 class ExecutionTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -52,6 +74,12 @@ class ExecutionTests(unittest.TestCase):
         self.executor.close()
         self.executor = OrderExecutor(self.path, {"binance": self.binance, "hibt": self.hibt},
                                       clock_ms=lambda: self.now, **options)
+        return self.executor
+
+    def reopen(self, adapters, **options):
+        self.executor.close()
+        self.executor = OrderExecutor(self.path, adapters, clock_ms=lambda: self.now, **options)
+        self.executor.recover()
         return self.executor
 
     def tearDown(self):
@@ -346,6 +374,98 @@ class ExecutionTests(unittest.TestCase):
         self.binance.inject(QUERY_TIMEOUT)
         issues = self.executor.reconcile(since_ms=NOW_MS)
         self.assertEqual([i["kind"] for i in issues], ["query_failed"])
+
+    # ---- PR #1 review regressions: each reproduces one reported defect ----
+    def test_second_executor_does_not_misjudge_a_live_submit(self):
+        hooked = HookedExchange(self.binance)
+        executor = self.reopen({"binance": hooked})
+        seen = {}
+
+        def second_instance_starts(request):
+            self.now += 5_000  # Past the not-found grace; the first request is still in flight.
+            other = OrderExecutor(self.path, {"binance": self.binance}, clock_ms=lambda: self.now)
+            try:
+                other.recover()
+                other.resolve_unknown()
+                seen["state"] = other.order(request.client_order_id)["state"]
+            finally:
+                other.close()
+
+        hooked.before_submit = second_instance_starts
+        outcome = executor.handle_signal(mfpi_signal(), self.accounts[:1])[0]
+        self.assertEqual(seen["state"], SUBMITTING)
+        self.assertEqual(outcome["state"], ACCEPTED)
+        self.assertEqual(len(self.binance.orders), 1)
+        self.assertEqual(len(self.binance.submit_calls), 1)
+
+    def test_crash_mid_batch_still_places_later_accounts_without_a_repeat_signal(self):
+        self.binance.inject(CRASH_AFTER_ACCEPT, account_id="acct-a")
+        with self.assertRaises(SimulatedCrash):
+            self.executor.handle_signal(mfpi_signal(), self.accounts)
+        self.restart().recover()  # The source does not emit this decision again.
+        self.assertEqual({o["account_key"]: o["state"] for o in self.executor.orders()},
+                         {"binance:acct-a": ACCEPTED, "binance:acct-b": ACCEPTED, "hibt:acct-c": ACCEPTED})
+        self.assertEqual(self.submits(), 3)
+
+    def test_receipt_that_does_not_match_the_request_is_not_accepted(self):
+        changes = {"amount": {"amount": Decimal("500")}, "direction": {"direction": "down"},
+                   "account": {"account_id": "acct-z"}, "symbol": {"symbol": "ETHUSDT"},
+                   "period": {"period_minutes": 10}, "no_exchange_id": {"exchange_order_id": ""}}
+        for index, (name, change) in enumerate(changes.items()):
+            with self.subTest(name):
+                hooked = HookedExchange(self.binance, ack=lambda order, change=change: replace(order, **change))
+                executor = self.reopen({"binance": hooked})
+                outcome = executor.handle_signal(mfpi_signal(decision_ms=NOW_MS - index), self.accounts[:1])[0]
+                self.assertEqual(outcome["state"], SUBMIT_UNKNOWN)
+                self.assertTrue(any(e["client_order_id"] == outcome["client_order_id"]
+                                    for e in executor.events("receipt_mismatch")))
+                # The exchange's own record, fetched by client order id, settles it.
+                self.assertEqual(executor.resolve_unknown()[0]["state"], ACCEPTED)
+
+    def test_signal_that_expires_before_the_request_leaves_is_not_sent(self):
+        original = self.executor._transition
+
+        def slow_durable_write(client_order_id, to_state, *args, **kwargs):
+            moved = original(client_order_id, to_state, *args, **kwargs)
+            if to_state == SUBMITTING:
+                self.now = NOW_MS + 15_000  # e.g. waited for the ledger lock or fsync
+            return moved
+
+        self.executor._transition = slow_durable_write
+        outcome = self.executor.handle_signal(mfpi_signal(), self.accounts[:1])[0]
+        self.assertEqual(self.submits(), 0)
+        self.assertEqual(outcome["state"], NOT_PLACED)
+
+    def test_request_carries_the_signal_deadline_and_the_mock_enforces_it(self):
+        self.executor.handle_signal(mfpi_signal(), self.accounts[:1])
+        self.assertEqual(self.binance.submit_calls[0].expires_at_ms, NOW_MS + 15_000)
+        late = OrderRequest("acct-x", "late-1", "BTCUSDT", "up", 30, Decimal("1"), expires_at_ms=self.now)
+        from execution.adapters import OrderRejected
+        with self.assertRaises(OrderRejected):
+            self.binance.submit(late)
+
+    def test_settled_cancelled_or_unrecognised_receipt_never_sticks_in_submitting(self):
+        cases = (("settled", "win", SETTLED), ("cancelled", None, CANCELLED), ("weird", None, SUBMIT_UNKNOWN))
+        for index, (status, result, expected) in enumerate(cases):
+            with self.subTest(status):
+                hooked = HookedExchange(self.binance, ack=lambda order, s=status, r=result:
+                                        replace(order, status=s, result=r))
+                executor = self.reopen({"binance": hooked})
+                outcome = executor.handle_signal(mfpi_signal(decision_ms=NOW_MS - index), self.accounts[:1])[0]
+                self.assertEqual(outcome["state"], expected)
+                self.assertEqual(executor.orders(SUBMITTING), [])
+
+    def test_one_invalid_account_does_not_block_the_batch(self):
+        accounts = [Account("binance", "acct-a", "5"), Account("binance", "acct-bad", "-1"),
+                    Account("okx", "acct-x", "5"), Account("hibt", "acct-c", "7.5"),
+                    Account("binance", "acct-a", "9")]
+        outcomes = self.executor.handle_signal(mfpi_signal(), accounts)
+        self.assertEqual([(o["account_key"], o.get("state") or o["outcome"]) for o in outcomes],
+                         [("binance:acct-a", ACCEPTED), ("binance:acct-bad", "invalid_account"),
+                          ("okx:acct-x", "invalid_account"), ("hibt:acct-c", ACCEPTED),
+                          ("binance:acct-a", "invalid_account")])
+        self.assertEqual(len(self.executor.events("account_rejected")), 3)
+        self.assertEqual(self.submits(), 2)
 
     # ---- state machine -------------------------------------------------
     def test_illegal_transitions_are_refused_and_terminal_states_are_final(self):
