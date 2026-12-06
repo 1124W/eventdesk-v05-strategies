@@ -90,6 +90,8 @@ class MockExchange(ExchangeAdapter):
                 raise SubmitUncertain("mock: request timed out before the exchange received it")
             if (request.account_id, request.client_order_id) in self.orders:
                 raise DuplicateClientOrderId(request.client_order_id)
+            if request.expires_at_ms is not None and self.clock_ms() >= request.expires_at_ms:
+                raise OrderRejected("expired")
             if request.account_id in self.rejected_accounts:
                 raise OrderRejected(self.rejected_accounts[request.account_id])
             if request.period_minutes not in self.periods:

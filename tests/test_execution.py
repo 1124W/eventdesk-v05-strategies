@@ -192,8 +192,8 @@ class ExecutionTests(unittest.TestCase):
         outcomes = {o["account_key"]: o["state"] for o in executor.handle_signal(mfpi_signal(), self.accounts)}
         self.assertEqual(outcomes, {"binance:acct-a": ACCEPTED, "binance:acct-b": ACCEPTED,
                                     "hibt:acct-c": NOT_PLACED})
-        with self.assertRaises(ValueError):
-            executor.handle_signal(mfpi_signal(), [Account("okx", "x", "1")])
+        self.assertEqual(executor.handle_signal(mfpi_signal(), [Account("okx", "x", "1")])[0]["outcome"],
+                         "invalid_account")
 
     # ---- submit uncertainty --------------------------------------------
     def test_timeout_then_query_finds_order(self):
@@ -262,18 +262,16 @@ class ExecutionTests(unittest.TestCase):
         with self.assertRaises(SimulatedCrash):
             self.executor.handle_signal(mfpi_signal(), self.accounts)
         states = {o["account_key"]: o["state"] for o in self.executor.orders()}
-        self.assertEqual(states, {"binance:acct-a": ACCEPTED, "binance:acct-b": SUBMITTING})
-        # The process died before acct-c was even planned.
+        # Every account was claimed before the first request left.
+        self.assertEqual(states, {"binance:acct-a": ACCEPTED, "binance:acct-b": SUBMITTING,
+                                  "hibt:acct-c": PLANNED})
         executor = self.restart()
         self.assertEqual(executor.orders(SUBMIT_UNKNOWN)[0]["account_key"], "binance:acct-b")
         executor.recover()
-        self.assertEqual(executor.orders(SUBMIT_UNKNOWN), [])
-        self.assertEqual({o["account_key"]: o["state"] for o in executor.orders()},
-                         {"binance:acct-a": ACCEPTED, "binance:acct-b": ACCEPTED})
-        # The source still emits the signal: only the missing account is placed.
-        outcomes = {o["account_key"]: o["outcome"] for o in executor.handle_signal(mfpi_signal(), self.accounts)}
-        self.assertEqual(outcomes, {"binance:acct-a": "duplicate", "binance:acct-b": "duplicate",
-                                    "hibt:acct-c": "claimed"})
+        self.assertEqual({o["state"] for o in executor.orders()}, {ACCEPTED})
+        # The source emitting the signal again changes nothing.
+        outcomes = {o["outcome"] for o in executor.handle_signal(mfpi_signal(), self.accounts)}
+        self.assertEqual(outcomes, {"duplicate"})
         self.assertEqual([r.account_id for r in self.binance.submit_calls], ["acct-a", "acct-b"])
         self.assertEqual(len(self.hibt.submit_calls), 1)
 

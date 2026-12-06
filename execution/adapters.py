@@ -45,6 +45,10 @@ class OrderRequest:
     direction: str
     period_minutes: int
     amount: Decimal
+    # The signal's validity deadline. A real adapter must not let the venue
+    # accept the order after it: cap the request timeout to it and pass it
+    # as a server-side expiry if the venue documents one.
+    expires_at_ms: int | None = None
 
 
 @dataclass(frozen=True)

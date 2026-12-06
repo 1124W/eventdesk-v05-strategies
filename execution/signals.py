@@ -125,17 +125,29 @@ def check_signal(signal: Signal, now_ms: int, min_remaining_ms: int = 0,
         raise SignalRejected("expired", "信号已过有效期，不下单、不补单。")
 
 
+@dataclass(frozen=True)
+class AccountRejected:
+    account: Account
+    message: str
+
+
 def plan_orders(signal: Signal, accounts: list[Account], now_ms: int,
-                min_remaining_ms: int = 0) -> list[OrderPlan]:
-    """One plan per account. Raises SignalRejected for the whole signal."""
+                min_remaining_ms: int = 0) -> list[OrderPlan | AccountRejected]:
+    """One entry per account, in input order. A bad account only rejects itself;
+    SignalRejected (raised) rejects the whole signal."""
     check_signal(signal, now_ms, min_remaining_ms)
-    plans = []
+    entries: list[OrderPlan | AccountRejected] = []
     seen = set()
     for account in accounts:
-        amount = account.validated_amount()
+        try:
+            amount = account.validated_amount()
+        except ValueError as exc:
+            entries.append(AccountRejected(account, str(exc)))
+            continue
         if account.account_key in seen:
-            raise ValueError(f"账户重复：{account.account_key}")
+            entries.append(AccountRejected(account, f"账户重复：{account.account_key}"))
+            continue
         seen.add(account.account_key)
-        plans.append(OrderPlan(account, signal, amount,
-                               client_order_id(account.account_key, signal.decision_key)))
-    return plans
+        entries.append(OrderPlan(account, signal, amount,
+                                 client_order_id(account.account_key, signal.decision_key)))
+    return entries
