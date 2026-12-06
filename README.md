@@ -10,6 +10,7 @@
 | --- | --- |
 | 桌面程序 v0.5.2 | `desktop/` 和 `dist/`。本次打包的 Windows EXE 读取公开行情、计算并展示信号。账户登录、提交订单和生产网站部署均在此版本范围之外。 |
 | 原版 v0.5 的业务逻辑 | `legacy_v05/bridge_core.py` 是原样保留的桌面源码，包含快照解析、启动基线、SQLite 账本、重复信号和订单状态处理。`tests/test_v05_bridge_core.py` 保留原测试，只调整导入路径。原始整包及含浏览器会话采集与复用的旧 EXE 未收录。 |
+| 订单执行层（第一阶段） | `execution/` 是可离线验证的执行层：信号有效期校验、按账户和策略决策持久去重、显式订单状态（含 `SUBMIT_UNKNOWN`）、重启恢复与对账。只有模拟交易所，没有真实下单。平台接口审计见 [`docs/platform-capabilities.md`](docs/platform-capabilities.md)，测试在 `tests/test_execution.py`。 |
 | 与网站共用的策略 | `desktop/meeting_signal.py` 与 `desktop/meeting_signal_model.json` 对应后台冻结的 MFPI L2。七因子原版核心和权重在 `desktop/factor7_runtime/`。仓库保留运行这些策略所需的代码，完整网站是单独的系统。 |
 
 ## 两套策略怎样判断
