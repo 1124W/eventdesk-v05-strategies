@@ -1,0 +1,8 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.spec text eol=lf
+*_model.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+*.ico binary
+*.exe binary
