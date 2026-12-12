@@ -21,12 +21,10 @@ DESKTOP_STRATEGIES = ("eth10_selective", "aqt_selective", "kit30m_s1_us", "kit30
 PAPER_STAKE_CENTS = PAPER_STAKE_U * 100
 MIN_MANUAL_CENTS = 500
 MAX_MANUAL_CENTS = 200_000
-DEFAULT_STRATEGY_CENTS = {
-    "guard_selective": 100,
-    "eth10_selective": 2000, "aqt_selective": 2000, "factor7": PAPER_STAKE_CENTS, "meeting_mfpi": PAPER_STAKE_CENTS,
-    "kit30m_s1_us": 2500, "kit30m_s1": 2500, "kit30m_s3_rev": 2500, "kit30m_s4": 2500,
-    "resonance": PAPER_STAKE_CENTS, "regular": PAPER_STAKE_CENTS, "news": PAPER_STAKE_CENTS,
-}
+DEFAULT_STRATEGY_CENTS = dict.fromkeys((
+    "guard_selective", "eth10_selective", "aqt_selective", "factor7", "meeting_mfpi",
+    *KIT30M_KINDS, "resonance", "regular", "news",
+), PAPER_STAKE_CENTS)
 ORDER_SOURCES = {
     "guard_selective":"AQT 30 分钟 · Guard 风控",
     "eth10_selective":"10min/30min极值",
@@ -88,7 +86,7 @@ def published_payout_rates():
 
 
 def configured_strategy_stakes(account):
-    # 旧账本曾统一按 250 U 开仓，升级时只改变极值策略后续订单的默认本金。
+    # Preserve explicit overrides. Guard was never configurable and can be stale in old snapshots.
     return {**DEFAULT_STRATEGY_CENTS, **json.loads(account["strategy_amounts"]),
             "guard_selective": DEFAULT_STRATEGY_CENTS["guard_selective"]}
 
@@ -1067,6 +1065,8 @@ class Ledger:
             dd_base = risk_cap if risk_cap > 0 else peak_eq
             curr_dd_pct = ((peak_eq - curr_eq) / dd_base * 100.0) if (dd_base > 0 and curr_eq < peak_eq) else 0.0
             stakes = configured_strategy_stakes(a)
+            # Guard has no manual ticket. Keep the full profile's saved manual amount intact.
+            default_amount = stakes["guard_selective"] if self.guard_only else a["default_amount"]
             return {"order_sources":ORDER_SOURCES, "strategy_amounts":{k:v/100 for k,v in stakes.items()},
                     "guard_only":self.guard_only,
                     "guard_selective_enabled":bool(a["guard_selective_enabled"]),
@@ -1092,7 +1092,7 @@ class Ledger:
                     "extreme_predictions":predictions, "eth10_selective_last":predictions[2],
                     "server_time":now,"balance":a["available"]/100,"locked":locked/100,
                     "equity":(a["available"]+locked)/100,"pnl":a["pnl"]/100,
-                    "default_amount":a["default_amount"]/100,"auto_enabled":bool(a["auto_enabled"]),
+                    "default_amount":default_amount/100,"auto_enabled":bool(a["auto_enabled"]),
                     "target_daily":a["target_daily"],"next_auto_at":next_auto,**self.mode_state(a),
                     "resonance_enabled":bool(a["resonance_enabled"]),
                     "resonance_active":bool(a["resonance_enabled"] and a["auto_enabled"] and a["next_auto_at"]),

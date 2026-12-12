@@ -18,7 +18,7 @@ const files = [
   ],
   [
     "index.html",
-    "sha256-CGmxjsHThnjjizKlBRCTo2l4VsJKPJcvXaDEXLjTJi4="
+    "sha256-paMrz9AIeOf45Z6WcsrSifBgZzeSQ2klpO71lGHeLWU="
   ],
   [
     "manifest.webmanifest",
@@ -43,7 +43,7 @@ const files = [
 ];
 const base = self.registration.scope;
 const prefix = 'arc-ios-shell:' + new URL(base).pathname + ':';
-const cacheName = prefix + '90e2c339ece300d2';
+const cacheName = prefix + '4c317e215b3c45cb';
 const index = new URL('index.html', base).href;
 const aliases = new Map(['js','css'].map(ext=>[
   new URL('aux.'+ext,base).href, new URL('mobile-aux.'+ext,base).href

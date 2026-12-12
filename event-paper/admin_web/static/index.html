@@ -113,9 +113,9 @@
               <button class="text-button" type="button" data-stream="guard_selective">已结算模拟单 ›</button>
             </div>
           </div>
-          <p id="guard-study-warning" class="drawdown-alert-banner" role="note"><strong>AQT 30 分钟仅供模拟。新模型只做观察，9–11 月留出测试 562 笔净亏 1.45 U。</strong></p>
+          <p id="guard-study-warning" class="drawdown-alert-banner" role="note"><strong>AQT 30 分钟仅供模拟。新模型只做观察，9–11 月留出测试 562 笔按每单 20 U 折算净亏 29 U。</strong></p>
           <label class="ux u433-row u433-sw-row switch-row">
-            <span><strong>允许 AQT 30 分钟模拟开仓</strong><small>只有 AQT 信号通过 Guard 风控后才会开仓，每笔固定 1 U。需同时开启账户设置中的模拟盘总开关。关闭后仍会结算已有持仓。</small></span>
+            <span><strong>允许 AQT 30 分钟模拟开仓</strong><small>只有 AQT 信号通过 Guard 风控后才会开仓，每笔固定 <span id="guard-stake">20 U</span>。需同时开启账户设置中的模拟盘总开关。关闭后仍会结算已有持仓。</small></span>
             <input class="u433-in" type="checkbox" id="guard_selective_enabled" role="switch" aria-describedby="guard-study-warning" disabled>
             <span class="u433-sw" aria-hidden="true"></span>
           </label>

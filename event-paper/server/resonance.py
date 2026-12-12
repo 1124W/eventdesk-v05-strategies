@@ -11,7 +11,7 @@ from numbers import Integral, Real
 
 
 MINUTE = 60_000
-PAPER_STAKE_U = 250
+PAPER_STAKE_U = 20
 
 
 # 一、Params：周期单位均为一分钟 K 线根数；Lots 为单次开仓数量。

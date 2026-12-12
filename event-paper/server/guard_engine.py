@@ -1,6 +1,7 @@
 """Guard. No network, no external ML runtime. All times are UTC epoch minutes."""
 import math
 import struct
+from resonance import PAPER_STAKE_U
 
 WINDOWS = (3, 10, 30, 60, 120, 240)
 FEATURES = ["eth", "tod_s", "tod_c", "sigma", "last", "body", "flow", "vol_spike"]
@@ -9,7 +10,8 @@ FEATURES += [f"{kind}{w}" for w in WINDOWS
 PAIRS = ("BTCUSDT", "ETHUSDT")
 PAYOUT = {10: 80, 30: 85}
 MAX_PER_DAY = 16
-MAX_DAILY_LOSS = 500  # 1 unit = 100 cents
+LOSS_STAKES = 5
+MAX_DAILY_LOSS = LOSS_STAKES * PAPER_STAKE_U * 100  # USDT cents
 PAUSE = 120
 HISTORY = 241
 
@@ -77,7 +79,7 @@ def direction(p, er, policy):
     raise ValueError("未知市场状态规则")
 
 
-def block_reason(minute, last, active=False):
+def block_reason(minute, last, active=False, *, daily_loss_cents=MAX_DAILY_LOSS):
     """Last orders in descending entry order: (entry_min, expiry_min, signed cents).
     P&L belongs to the entry day (UTC+8). Cooldown crosses midnight.
     """
@@ -87,8 +89,8 @@ def block_reason(minute, last, active=False):
     today = [p for t,_,p in last if (t+480)//1440==day]
     if len(today)>=MAX_PER_DAY:
         return "当日笔数上限"
-    if sum(today)<=-MAX_DAILY_LOSS:
-        return "当日净亏损达到 5 U"
+    if sum(today)<=-daily_loss_cents:
+        return f"当日净亏损达到 {daily_loss_cents/100:g} U"
     if len(last)>=3 and all(row[2]<0 for row in last[:3]) and minute<last[0][1]+PAUSE:
         return "连续亏损冷却中"
     return ""

@@ -130,7 +130,7 @@ class PaperMeetingTests(unittest.TestCase):
         entry = positions[0]["entry_time"]
         self.assertGreater(entry,self.now)
         for p in positions:
-            self.assertEqual((p["amount"],p["rate"],p["expire_time"]), (250,.85,entry+PERIOD))
+            self.assertEqual((p["amount"],p["rate"],p["expire_time"]), (20,.85,entry+PERIOD))
         self.now = entry
         for symbol in ("BTCUSDT","ETHUSDT"):
             self.book.record_quote(symbol, "88888.00", entry)
@@ -152,8 +152,8 @@ class PaperMeetingTests(unittest.TestCase):
             settle_due(self.engine, FillFeed(), symbol)
             settle_due(self.engine, FillFeed(), symbol)
         summary=self.book.order_page("history",1,20,kind=MEETING)["summary"]
-        self.assertEqual((summary["wins"],summary["losses"],summary["pnl"]),(1,1,-37.5))
-        self.assertEqual(self.book.state()["balance"],999_962.5)
+        self.assertEqual((summary["wins"],summary["losses"],summary["pnl"]),(1,1,-3))
+        self.assertEqual(self.book.state()["balance"],999_997)
         self.assertEqual(self.book.state()["locked"],0)
 
     def test_boot_and_pause_discard_old_opportunities_and_share_budget(self):
@@ -166,7 +166,7 @@ class PaperMeetingTests(unittest.TestCase):
         self.now = self.slot+MINUTE+1100
         self.assertEqual(self.record("ETHUSDT",1,self.slot+MINUTE), "order")
         self.assertEqual(self.record("BTCUSDT",1,self.slot+MINUTE), "daily_cap")
-        self.assertEqual(self.book.state()["locked"],250)
+        self.assertEqual(self.book.state()["locked"],20)
 
     def test_reservation_uses_current_amount_and_available_balance_per_asset(self):
         self.book.settings({"strategy_amounts":{MEETING:17.25},"balance":25})
@@ -192,7 +192,7 @@ class PaperMeetingTests(unittest.TestCase):
             settle_due(self.engine, SpotFeed(offline), "BTCUSDT")
         with self.assertRaises(ValueError):
             settle_due(self.engine, SpotFeed(lambda *_: []), "BTCUSDT")
-        self.assertEqual(self.book.state()["locked"],250)
+        self.assertEqual(self.book.state()["locked"],20)
         def empty_bar(path, args):
             target = args["startTime"]
             price = "100.01" if target==entry else "102.03"
@@ -202,11 +202,11 @@ class PaperMeetingTests(unittest.TestCase):
         self.now = expiry+10_000
         with self.assertRaises(ValueError):
             settle_due(self.engine, SpotFeed(lambda *_: []), "BTCUSDT")
-        self.assertEqual(self.book.state()["locked"],250)
+        self.assertEqual(self.book.state()["locked"],20)
         settle_due(self.engine, feed, "BTCUSDT")
         settle_due(self.engine, feed, "BTCUSDT")
         o = self.book.order_page("history",1,10,kind=MEETING)["items"][0]
-        self.assertEqual((o["status"],o["pnl"],self.book.state()["locked"]),("win",212.5,0))
+        self.assertEqual((o["status"],o["pnl"],self.book.state()["locked"]),("win",17,0))
         self.assertEqual((o["entry_price"],o["exit_price"],o["entry_quote_time"],o["exit_quote_time"]),
                          (100.01,102.03,entry,expiry))
         self.assertEqual((o["entry_price_basis"],o["exit_price_basis"]),(SPOT_EMPTY_BASIS,SPOT_EMPTY_BASIS))

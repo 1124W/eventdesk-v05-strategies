@@ -9,6 +9,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 from urllib.request import build_opener, HTTPCookieProcessor, ProxyHandler, Request
 import zipfile
 
@@ -17,7 +18,7 @@ class MasterReleaseTest(unittest.TestCase):
     def test_master_zip(self):
         script = Path(__file__).resolve()
         with tempfile.TemporaryDirectory() as tmp:
-            archive = Path(tmp) / "master.zip"
+            archive = Path(tmp) / "eventdesk-guard-master-20u.zip"
             subprocess.run([sys.executable, str(script.with_name("pack.py")), str(archive)], check=True)
             with zipfile.ZipFile(archive) as zipped:
                 assert set(json.loads(zipped.read("eventdesk-guard/server/guard_model.json"))["trees"]) == {"30"}
@@ -102,7 +103,9 @@ def probe():
                 state = json.loads(request(admin, "/admin/api/state"))
                 assert state["guard_only"] and not state["guard_selective_enabled"]
                 assert not state["guard_selective_active"] and not state["auto_enabled"]
-                assert state["strategy_amounts"]["guard_selective"] == 1
+                assert state["strategy_amounts"]["guard_selective"] == 20
+                assert state["guard_risk"]["daily_stop"] == 100
+                assert state["guard_risk"]["pause_minutes"] == 120
                 request(admin, "/cluster-agent/heartbeat",
                         {"state": {"node_id": "local-test", "version": "V7", "uptime_sec": 0}},
                         {"X-Cluster-Token": token})
@@ -111,6 +114,59 @@ def probe():
             finally:
                 for service in services:
                     service.shutdown()
+
+    # Verify the packaged worker's amount and the absolute daily stop in the temporary ledger.
+    slot += MINUTE
+    with patch("ledger.now_ms", return_value=slot - MINUTE):
+        ledger.settings({"guard_selective_enabled": True, "auto_enabled": True})
+    signal = dict(symbol="BTCUSDT", score=.9, signal="up", status="no_signal", entry_text="101")
+    worker.save(slot, [dict(signal), dict(symbol="ETHUSDT", status="no_signal")])
+    with ledger.connection() as db:
+        order = db.execute("SELECT amount, status FROM orders").fetchone()
+        assert tuple(order) == (2000, "open")
+    # Restart does not change a held order. Its P&L counts only on settlement.
+    with patch("ledger.now_ms", return_value=slot + 5000):
+        ledger.settings({"auto_enabled": False})
+        ledger = Ledger("smoke.sqlite", None)
+        assert ledger.state()["guard_risk"]["today_pnl"] == 0
+    slot += 30 * MINUTE
+    worker = Worker(ledger, fetch=fixture, clock=lambda: slot + 2000)
+    worker.recover(slot)
+    with ledger.connection() as db:
+        order = db.execute("SELECT amount, status, pnl FROM orders").fetchone()
+        assert tuple(order) == (2000, "loss", -2000)
+        risk = ledger.guard_risk(db, slot)
+        assert risk["today_pnl"] == -20 and risk["daily_stop"] == 100 and not risk["blocked"]
+    with patch("ledger.now_ms", return_value=slot + 3000):
+        ledger.settings({"auto_enabled": True})
+    for number in range(2, 6):
+        # After 3 and 4 consecutive losses, the next order must wait 120 minutes.
+        if number >= 4:
+            slot += 119 * MINUTE
+            worker.save(slot, [dict(signal), dict(symbol="ETHUSDT", status="no_signal")])
+            with ledger.connection() as db:
+                assert db.execute("SELECT COUNT(*) FROM orders").fetchone()[0] == number - 1
+                assert "冷却" in ledger.guard_risk(db, slot)["blocked"]
+        slot += MINUTE
+        worker.save(slot, [dict(signal), dict(symbol="ETHUSDT", status="no_signal")])
+        with ledger.connection() as db:
+            assert db.execute("SELECT COUNT(*) FROM orders").fetchone()[0] == number
+            assert db.execute("SELECT amount FROM orders WHERE status='open'").fetchone()[0] == 2000
+            assert ledger.guard_risk(db, slot)["today_pnl"] == -20 * (number - 1)
+        slot += 30 * MINUTE
+        worker.recover(slot)
+        with ledger.connection() as db:
+            risk = ledger.guard_risk(db, slot)
+            assert risk["today_pnl"] == -20 * number
+            if number == 5:
+                assert "100" in risk["blocked"]
+    # The daily loss stop still blocks a sixth order after the cooldown ends.
+    slot += 120 * MINUTE
+    worker.save(slot, [dict(signal), dict(symbol="ETHUSDT", status="no_signal")])
+    with ledger.connection() as db:
+        assert db.execute("SELECT COUNT(*) FROM orders").fetchone()[0] == 5
+        assert "100" in ledger.guard_risk(db, slot)["blocked"]
+        assert not ledger.guard_risk(db, slot + 1440 * MINUTE)["blocked"]
 
 
 if __name__ == "__main__":

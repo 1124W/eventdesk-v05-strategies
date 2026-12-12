@@ -43,7 +43,7 @@ class ResonancePaperTests(unittest.TestCase):
         state = self.ledger.state()
         self.assertFalse(state["resonance_enabled"])
         self.assertEqual(state["resonance_params"]["MaLong"], 60)
-        self.assertEqual(state["resonance_params"]["Lots"], 250)
+        self.assertEqual(state["resonance_params"]["Lots"], 20)
         with self.ledger.connection(write=True) as db:
             db.execute("""UPDATE account SET resonance_params='{"Lots":1}'""")
         self.settings({"resonance_enabled":True,"resonance_params":{"Lots":250}})
@@ -70,8 +70,8 @@ class ResonancePaperTests(unittest.TestCase):
         with concurrent.futures.ThreadPoolExecutor(4) as pool:
             list(pool.map(lambda _: self.record(), range(4)))
         state = self.ledger.state()
-        self.assertEqual(state["locked"], 500)
-        self.assertTrue(all(o["amount"] == o["signal"]["params"]["Lots"] == 250 for o in state["positions"]))
+        self.assertEqual(state["locked"], 40)
+        self.assertTrue(all(o["amount"] == o["signal"]["params"]["Lots"] == 20 for o in state["positions"]))
         self.assertEqual({o["duration_sec"]:o["rate"] for o in state["positions"]},{600:.8,1800:.85})
         self.record(self.slot+MINUTE)
         self.assertEqual(len(self.ledger.state()["positions"]), 2)
@@ -82,7 +82,7 @@ class ResonancePaperTests(unittest.TestCase):
         self.ledger = Ledger(self.path, "unused")
         with self.ledger.connection() as db:
             first = db.execute("SELECT * FROM orders WHERE entry_time=? AND duration_sec=600",(self.slot,)).fetchone()
-            self.assertEqual((first["status"],first["pnl"]), ("win",20000))
+            self.assertEqual((first["status"],first["pnl"]), ("win",1600))
         # 普通 HiBT 手动单的目标秒处理器不能提前改写本策略的目标分钟开盘结算。
         self.ledger.advance(self.slot+40*MINUTE)
         self.assertEqual(len(self.ledger.state()["positions"]), 2)
@@ -93,7 +93,7 @@ class ResonancePaperTests(unittest.TestCase):
         _fallback(self.ledger,MemoryCandles(bars),self.slot+40*MINUTE)
         history = self.ledger.order_page("history",1,100,kind="resonance")
         self.assertEqual((history["total"],history["summary"]["ties"],history["summary"]["losses"]), (3,1,1))
-        self.assertAlmostEqual(self.ledger.state()["balance"], original+200-250)
+        self.assertAlmostEqual(self.ledger.state()["balance"], original+16-20)
 
     def test_amount_update_before_signal_preserves_stream_and_limits_reservations(self):
         self.settings({"resonance_enabled":True})
@@ -139,7 +139,7 @@ class ResonancePaperTests(unittest.TestCase):
         _fallback(self.ledger,MemoryCandles(bars),target+4*MINUTE)
         _fallback(self.ledger,MemoryCandles(bars),target+4*MINUTE)
         result=self.ledger.order_page("history",1,100,kind="resonance")
-        self.assertEqual((result["summary"]["voids"],result["summary"]["pnl"]), (0,-250))
+        self.assertEqual((result["summary"]["voids"],result["summary"]["pnl"]), (0,-20))
         self.assertEqual((result["items"][0]["exit_quote_time"],result["items"][0]["exit_price"]),
                          (target-1,99))
         self.assertIn("前一分钟收盘价",result["items"][0]["exit_price_basis"])

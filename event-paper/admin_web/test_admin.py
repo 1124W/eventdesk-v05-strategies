@@ -78,10 +78,18 @@ class AdminIntegration(unittest.TestCase):
         key = "guard_selective_enabled"
         self.assertEqual(self.a.call("PATCH","/api/settings",{key:1})[0],400)
         self.assertEqual(self.a.call("PATCH","/api/settings",{"strategy_amounts":{"guard_selective":5}})[0],400)
+        custom = {"default_amount":32.5, "strategy_amounts":{"aqt_selective":15,"kit30m_s1":25}}
+        self.assertEqual(self.a.call("PATCH","/api/settings",custom)[0],200)
         status, state, _ = self.a.call("PATCH", "/api/settings",{key:True})
         self.assertEqual(status,200)
         self.assertTrue(state[key])
         self.assertFalse(state["guard_selective_active"])
+        self.assertEqual(state["strategy_amounts"]["guard_selective"], 20)
+        self.assertEqual(state["guard_risk"]["daily_stop"], 100)
+        self.assertEqual(state["guard_risk"]["pause_minutes"], 120)
+        self.assertEqual(state["default_amount"], custom["default_amount"])
+        for kind, stake in custom["strategy_amounts"].items():
+            self.assertEqual(state["strategy_amounts"][kind], stake)
         self.assertEqual(state["guard_predictions"],[])
         self.assertEqual(self.a.call("GET","/api/orders?kind=guard_selective")[0],200)
 
@@ -180,8 +188,9 @@ class AdminIntegration(unittest.TestCase):
         self.ledger.record_quote("BTCUSDT", 100, instant)
         with self.ledger.connection(write=True) as db:
             for kind in ("resonance", "factor7", "eth10_selective"):
-                order = self.ledger.insert_order(db, "BTCUSDT", "up", 25000, 600, "fixture-"+kind, "auto", instant)
-                db.execute("UPDATE orders SET auto_kind=? WHERE id=?", (kind, order["id"]))
+                amount = int(disabled["strategy_amounts"][kind]*100)
+                self.ledger.insert_order(db, "BTCUSDT", "up", amount, 600, "fixture-"+kind,
+                                         "auto", instant, auto_kind=kind)
         for kind in ("resonance", "factor7", "eth10_selective"):
             status, result, _ = self.a.call("GET", "/admin/api/orders?status=open&kind="+kind)
             self.assertEqual((status, result["total"], [o["kind"] for o in result["items"]]), (200, 1, [kind]))
@@ -278,6 +287,7 @@ class AdminIntegration(unittest.TestCase):
     def test_delete_manual_order_through_local_web_entry(self):
         path = "/api/delete-manual-order"
         self.a.login()
+        self.ledger.settings({"strategy_amounts":{"regular":250}})  # Existing user-selected stake.
         t = now_ms()-10_000
         self.ledger.record_quote("BTCUSDT", 100, t)
         body = {"symbol":"BTCUSDT", "direction":"up", "amount":250, "duration_sec":60, "client_id":"manual-http"}
@@ -366,7 +376,10 @@ class AdminIntegration(unittest.TestCase):
         endpoint = "/admin/api/settings"
         initial = self.a.call("GET","/admin/api/state")[1]
         amounts = initial["strategy_amounts"]
-        self.assertEqual(amounts, dict(guard_selective=1,factor7=250,meeting_mfpi=250,eth10_selective=20,aqt_selective=20,news=250,regular=250,resonance=250,kit30m_s1_us=25,kit30m_s1=25,kit30m_s3_rev=25,kit30m_s4=25))
+        self.assertEqual(initial["default_amount"], 20)
+        self.assertEqual(amounts, dict.fromkeys(("guard_selective","factor7","meeting_mfpi","eth10_selective",
+                                                "aqt_selective","news","regular","resonance","kit30m_s1_us",
+                                                "kit30m_s1","kit30m_s3_rev","kit30m_s4"), 20))
         for strategy, amount in (("factor7",5), ("resonance",1999.99), ("eth10_selective",2000)):
             self.assertEqual(self.a.call("PATCH",endpoint,{"strategy_amounts":{strategy:amount}})[0],200)
             amounts[strategy] = amount

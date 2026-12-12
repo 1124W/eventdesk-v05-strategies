@@ -12,7 +12,7 @@ import threading
 
 import aqt_infer as aq
 import guard_engine as g
-from ledger import DAY, MINUTE, Problem, now_ms
+from ledger import DAY, MINUTE, Problem, now_ms, strategy_stake_cents
 
 ROOT = Path(__file__).resolve().parents[1]
 KIND = "guard_selective"
@@ -178,6 +178,7 @@ class Worker:
         with self.ledger.connection(write=True) as db:
             now=self.clock()
             acct=db.execute("SELECT * FROM account WHERE id=1").fetchone()
+            stake=strategy_stake_cents(acct,KIND)
             enabled=(acct["guard_selective_enabled"] and acct["auto_enabled"] and
                      acct["next_auto_at"] and acct["guard_selective_since"]<=slot)
             if db.execute("SELECT 1 FROM guard_observations WHERE slot=? LIMIT 1",(slot,)).fetchone():
@@ -185,6 +186,7 @@ class Worker:
             usable=all(r["status"]!="data_unavailable" for r in results)
             for r in sorted(results,key=lambda v:(-abs(v.get("score",.5)-.5),v["symbol"])):
                 symbol=r["symbol"]
+                r["stake_cents"]=stake
                 if r.get("signal"):
                     reason=self.ledger.guard_risk(db,now)["blocked"]
                     if not usable:r.update(status="risk",detail="双币行情未齐")
@@ -193,7 +195,7 @@ class Worker:
                     elif reason:r.update(status="risk",detail=reason)
                     else:
                         try:
-                            order=self.ledger.insert_order(db,symbol,r["signal"],100,1800,
+                            order=self.ledger.insert_order(db,symbol,r["signal"],stake,1800,
                                     f"{KIND}:{symbol}:1800:{slot}","auto",now,entry_ms=slot,
                                     guard_close=True,auto_kind=KIND)
                         except Problem as e:

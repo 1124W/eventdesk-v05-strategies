@@ -39,10 +39,10 @@ class LedgerTests(unittest.TestCase):
         restarted = Ledger(self.file,"unused")
         after = restarted.state()
         self.assertEqual(after["strategy_amounts"], {
-            "guard_selective":1,
-            "eth10_selective":20, "aqt_selective":20, "kit30m_s1_us":25, "kit30m_s1":25, "kit30m_s3_rev":25, "kit30m_s4":25, "resonance":250, "regular":250, "news":250, "factor7":250, "meeting_mfpi":250,
+            "guard_selective":20,
+            "eth10_selective":20, "aqt_selective":20, "kit30m_s1_us":20, "kit30m_s1":20, "kit30m_s3_rev":20, "kit30m_s4":20, "resonance":20, "regular":20, "news":20, "factor7":20, "meeting_mfpi":20,
         })
-        self.assertEqual(after["resonance_params"]["Lots"],250)
+        self.assertEqual(after["resonance_params"]["Lots"],20)
         self.assertEqual(after["resonance_params"]["BollLen"],30)
         for key in ("balance","default_amount","locked","equity","pnl","positions","auto_enabled","target_daily"):
             self.assertEqual(after[key],before[key])

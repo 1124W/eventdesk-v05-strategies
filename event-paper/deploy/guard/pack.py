@@ -1,4 +1,4 @@
-"""Create a deterministic master-only release with AQT 30m and the Guard shadow model."""
+"""Build the 20 U paper-only AQT 30m master ZIP with the Guard shadow model."""
 import argparse
 import hashlib
 import json
@@ -74,6 +74,7 @@ def build(output):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     epilog="Example: python3 deploy/guard/pack.py ../eventdesk-guard-master-20u.zip")
     parser.add_argument("output", type=Path, help="Path to a new .zip file")
     build(parser.parse_args().output)

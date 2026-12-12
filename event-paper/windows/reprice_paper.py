@@ -7,9 +7,11 @@ import sqlite3
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "server"))
-from ledger import MIN_MANUAL_CENTS, MAX_MANUAL_CENTS, PAPER_STAKE_CENTS, TERM_PAYOUTS, now_ms
-from resonance import PAPER_STAKE_U
+from ledger import MIN_MANUAL_CENTS, MAX_MANUAL_CENTS, TERM_PAYOUTS, now_ms
 
+# v1 历史快照必须使用创建时的迁移金额，不能跟随新版开仓默认值。
+PAPER_STAKE_U = 250
+PAPER_STAKE_CENTS = PAPER_STAKE_U * 100
 POLICY = "all-existing-250U_auto-250U_manual-5-2000U_v1"
 
 

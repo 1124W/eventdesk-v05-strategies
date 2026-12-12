@@ -2,9 +2,11 @@
 
 **建议仅用新主服务器收集前瞻模拟数据。** 新训练模型在验证集盈利，冻结后的三个月却略亏，未通过验证。它在管理台只显示影子评分。唯一可模拟开仓的策略是既有 AQT 30 分钟加 Guard 风控，使用旧权重，执行及结算规则有变。两项模拟开关初始关闭。主服务器和子节点只做模拟与监控。
 
-[部署与备份](../../deploy/guard/README.md) · [冻结方案](protocol.md) · [并发与市场状态对照](aqt_comparison.md)
+[部署与备份](../../deploy/guard/README.md) · [新版每单 20 U 回放](report_20u.md) · [冻结方案](protocol.md) · [并发与市场状态对照](aqt_comparison.md)
 
-## 结论依据
+当前主服每笔 20 U，日净亏损达到 100 U 后停开。新版回放与旧版逐笔对齐，2026 年 4–8 月净赚 1,542 U，9–11 月净赚 806 U。下文保留原研究每笔 1 U 的口径，便于核对冻结结果。
+
+## 原研究结论依据
 
 每笔投入 1 U，赢一笔净得 0.85 U，亏一笔损失 1 U，平价计亏。盈亏平衡胜率为 54.05%。每段从空仓独立起算，按 UTC 月份分组。回撤按已结算权益计算，金额单位为 U，不是账户收益百分比。
 
@@ -68,6 +70,7 @@ python "$S/study.py" blind market out
 python "$S/choose.py" test out
 python "$S/aqt_baseline.py" market > out/aqt-baseline.json
 python "$S/supplemental.py" market out
+python "$S/replay_20u.py" market out20 --baseline-dir out
 python "$S/early_walk.py" market out
 ```
 

@@ -25,7 +25,7 @@ class GuardLedgerTests(unittest.TestCase):
         self.book.settings({"guard_selective_enabled":True, "auto_enabled":True})
         self.at += MINUTE
 
-    def enter(self, symbol="BTCUSDT", amount=100):
+    def enter(self, symbol="BTCUSDT", amount=2000):
         with self.book.connection(write=True) as db:
             return self.book.insert_order(db, symbol, "up", amount, 600,
                                           f"guard_selective:{symbol}:600:{self.at}",
@@ -36,12 +36,13 @@ class GuardLedgerTests(unittest.TestCase):
         self.at += 10*MINUTE
         with self.book.connection(write=True) as db:
             row = db.execute("SELECT * FROM orders WHERE status='pending'").fetchone()
-            self.book.settle(db, row, "win" if win else "loss", 80 if win else -100,
+            self.book.settle(db, row, "win" if win else "loss", 1600 if win else -2000,
                              {"price":"101" if win else "99", "tick_at":self.at})
 
     def test_switches_and_fixed_stake(self):
         state = self.book.state()
         self.assertTrue(state["guard_only"])
+        self.assertEqual(state["guard_risk"]["daily_stop"], 100)
         self.assertFalse(state["guard_selective_enabled"] or state["auto_enabled"])
         for bad in ({"guard_selective_enabled":1}, {"aqt_selective_enabled":True},
                     {"strategy_amounts":{"guard_selective":20}}, {"factor7_enabled":True}):
@@ -63,7 +64,7 @@ class GuardLedgerTests(unittest.TestCase):
             self.enter(amount=500)
         with self.assertRaises(Problem), self.book.connection(write=True) as db:
             self.book.insert_order(db, "BTCUSDT", "down", 500, 600, "manual", "manual", self.at)
-        self.assertEqual(self.enter()["amount"], 1)
+        self.assertEqual(self.enter()["amount"], 20)
 
     def test_shared_slot_and_price_isolation_across_restart(self):
         self.enable()
@@ -78,7 +79,7 @@ class GuardLedgerTests(unittest.TestCase):
         self.assertTrue(self.book.state()["guard_risk"]["blocked"])
         self.book.settings({"auto_enabled":False})
         self.settle(True)
-        self.assertEqual(self.book.state()["guard_risk"]["today_pnl"], .8)
+        self.assertEqual(self.book.state()["guard_risk"]["today_pnl"], 16)
         self.assertEqual(self.book.order_page("history",1,10,kind="guard_selective")["total"],1)
         with self.assertRaises(Problem):
             self.book.desktop_orders("guard_selective", None, 10)
@@ -104,7 +105,8 @@ class GuardLedgerTests(unittest.TestCase):
             if i >= 2:
                 self.at += 120*MINUTE
         risk = self.book.state()["guard_risk"]
-        self.assertEqual((risk["today_orders"],risk["today_pnl"]), (5,-5))
+        self.assertEqual((risk["today_orders"],risk["today_pnl"]), (5,-100))
+        self.assertEqual(risk["blocked"], "当日净亏损达到 100 U")
         with self.assertRaises(Problem):
             self.enter()
         self.at += DAY
@@ -161,9 +163,12 @@ class GuardLedgerTests(unittest.TestCase):
     def test_profile_change_starts_paused_but_same_profile_preserves_switches(self):
         with patch.dict(os.environ, {"EVENTDESK_GUARD_ONLY":"0"}):
             old = Ledger(self.path, None)
+            old.settings({"default_amount":250})
             old.settings({"auto_enabled":True, "guard_selective_enabled":True, "aqt_selective_enabled":True})
         self.book = Ledger(self.path, None)
         state = self.book.state()
+        self.assertEqual(state["default_amount"],20)
+        self.assertEqual(old.state()["default_amount"],250)
         self.assertFalse(state["auto_enabled"] or state["guard_selective_enabled"] or state["aqt_selective_enabled"])
         self.enable()
         self.assertTrue(Ledger(self.path, None).state()["guard_selective_active"])

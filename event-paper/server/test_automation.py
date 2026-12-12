@@ -159,9 +159,9 @@ class AutoTests(unittest.TestCase):
         self.book.advance()
         report=self.engine.report()
         self.assertEqual((report["regular"]["stats"]["wins"],report["regular"]["stats"]["pnl"],report["regular"]["stats"]["win_rate"]),
-                         (1,212.5,1))
+                         (1,17,1))
         self.assertEqual((report["news"]["stats"]["losses"],report["news"]["stats"]["pnl"],report["news"]["stats"]["win_rate"]),
-                         (1,-250,0))
+                         (1,-20,0))
         self.assertEqual(self.book.order_page("history",1,50)["total"],3)
         self.assertEqual(self.book.order_page("history",1,50,kind="manual")["total"],1)
         self.assertEqual(self.engine.news(self.event("second")),"order")
@@ -176,7 +176,7 @@ class AutoTests(unittest.TestCase):
         self.book.advance()
         stats=self.engine.report()["news"]["stats"]
         self.assertEqual((stats["ties"],stats["voids"],stats["losses"],stats["count"],stats["win_rate"],stats["total_stake"]),
-                         (1,0,1,2,0.0,500.0))
+                         (1,0,1,2,0.0,40.0))
         self.assertEqual(stats["open_count"],1)
 
     def test_restart_pause_cutoff_freshness_and_budget(self):
@@ -242,7 +242,7 @@ class AutoTests(unittest.TestCase):
         report=self.engine.report()
         self.assertEqual(report["regular"]["observation"]["regime"],"range")
         self.assertEqual(report["regular"]["model"]["id"],MODEL_ID)
-        self.book.settings({"balance":50})
+        self.book.settings({"balance":15})
         self.assertEqual(self.engine.news(self.event("overbudget")),"balance")
         self.book.create_order({"symbol":"BTCUSDT","direction":"up","client_id":"local-manual",
                                 "amount":5,"duration_sec":60})

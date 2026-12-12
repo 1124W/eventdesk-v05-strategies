@@ -59,10 +59,10 @@ class StrategyDispatchTests(unittest.TestCase):
         self.assertEqual(order["signal"]["model_sha256"],self.digest)
         self.assertEqual(order["signal"]["bar_time"], order["signal"]["decision_time"] - MINUTE)
         self.assertEqual(order["entry_time"], self.clock + 1000)
-        self.assertEqual(order["amount"], 250)
+        self.assertEqual(order["amount"], 20)
         self.assertIsNone(self.run_scan(Ledger(self.file, "unused")))
         self.assertEqual(self.cache.get.call_count, 1)
-        self.assertEqual(self.book.state()["balance"],999750)
+        self.assertEqual(self.book.state()["balance"],999980)
         self.assertEqual(self.book.strategy_history(2)["items"][0]["order_id"],order["id"])
         self.clock += MINUTE
         self.tick()

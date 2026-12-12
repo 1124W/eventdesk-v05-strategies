@@ -1,8 +1,46 @@
-# EventDesk Guard 主服务器
+# EventDesk Guard 主服务器 · 每笔模拟 20 U
 
-**仅模拟研究。新训练模型未通过 2026 年 9–11 月留出测试，562 笔净亏 1.45 U。请勿跟单。** 新模型只记录影子评分，不能发单。Guard 下的模拟开仓信号来自已有的 BTC、ETH 两个 AQT 30 分钟模型。选用它们参考了已知历史结果，后续表现需要新的数据验证。
+**仅模拟研究。** 新训练模型未通过 2026 年 9–11 月留出测试，562 笔按每笔 20 U 折算净亏 29 U。它只记录影子评分，不能发单。Guard 下的模拟开仓信号来自已有的 BTC、ETH 两个 AQT 30 分钟模型。选用它们参考了已知历史结果，后续表现需要新的数据验证。
 
-这份 ZIP 用于 Linux 主服务器。主服务保存模拟账本、运行 Guard 风控并接收 V7 节点心跳。主服务不派发实盘交易，子服务器不运行模型。部署包仅保留两个 AQT 30 分钟子模型及其评分历史和新训练的影子模型，不含其他策略权重、旧回测数据库、子服务器、浏览器采集或交易凭证。保留的 `resonance.py` 供旧版账本设置兼容使用。不要导入旧卷。新实例使用独立账本，历史订单留在原实例上。
+这份 ZIP 用于 Linux 主服务器。主服务保存模拟账本、运行 Guard 风控并接收 V7 节点心跳。主服务不派发实盘交易，子服务器不运行模型。部署包仅保留两个 AQT 30 分钟子模型及其评分历史和新训练的影子模型，不含其他策略权重、旧回测数据库、子服务器、浏览器采集或交易凭证。保留的 `resonance.py` 供旧版账本设置兼容使用。
+
+**新模拟单每笔固定 20 U，当日已结净亏损达到 100 U 后暂停开仓。** BTC 与 ETH 共用风控，按北京时间开仓日汇总 Guard 已结订单净盈亏。首单亏损 20 U 后，满足其他条件仍可开仓。
+
+连续亏损 3 笔后，从最近一笔到期开始冷却 120 分钟。冷却结束后若下一笔仍亏损，再冷却 120 分钟。假设当天没有其他盈亏，第 5 笔亏损结算后，累计净亏损达到 100 U，当天不再开仓。当天有盈利时按盈亏相抵后的净额判断。停开线在结算后触发，实际亏损可能超过 100 U。北京时间零点重算当日损益，未结束的冷却会跨日延续。
+
+## 已有 Guard 原卷升级
+
+仅适用于同一台服务器、同一 Docker 环境中的 `eventdesk-guard` 精简版。首次安装或从原版 GitHub V7 迁移请跳到「首次部署」，原版 V7 的卷保持独立。
+
+1. 在旧管理台关闭「模拟盘自动开单总开关」并保存。保留旧目录、原数据卷及 `deploy/guard/.env`。无需撤销旧 Guard 持仓，旧单沿用原金额和原到期时间结算。
+2. 把 `eventdesk-guard-master-20u.zip` 放到**旧 Guard 的解压根目录**，在那里执行下列命令。脚本先核验新包、复用配置和构建镜像，再停服做只读快照。请勿运行 `down -v`。
+
+```bash
+set -eu
+umask 077
+old=$PWD
+release=$(mktemp -d "$HOME/guard-20u.XXXXXX")
+unzip eventdesk-guard-master-20u.zip -d "$release"
+new="$release/eventdesk-guard"
+(cd "$new" && sha256sum -c SHA256SUMS)
+cp -p deploy/guard/.env "$new/deploy/guard/.env"
+(cd "$new" && bash deploy.sh build backend)
+cid=$(bash deploy.sh ps -q backend)
+test -n "$cid"
+image=$(docker inspect -f '{{.Image}}' "$cid")
+cp -p deploy/guard/.env "$release/guard.env"
+printf '旧目录 %s\n新目录 %s\n备份目录 %s\n' "$old" "$new" "$release"
+bash deploy.sh stop
+docker run --rm --network none --volumes-from "$cid:ro" --entrypoint /bin/tar "$image" -C /data/paper -czf - . > "$release/paper.tar.gz"
+tar -tzf "$release/paper.tar.gz" | grep -E '(^|/)ledger\.sqlite$'
+cd "$new"
+bash deploy.sh
+bash deploy.sh ps
+```
+
+3. 固定项目名会复用同一份 Guard 数据卷，保留账户设置、历史、已有仓位和节点记录。用原账户登录，核对旧单、当前余额、最新报价、新开仓金额 20 U 和日净亏损停开线 100 U。确认无误后按下文步骤重新开启模拟。沿用原地址和令牌的子节点无需更新。
+
+同一项目勿同时启动两个版本。若备份失败且尚未启动新版，在旧目录执行 `bash deploy.sh start`。若新版启动后需要回退，见「日志和回退」。备份含账本和配置，请私下妥善保管。
 
 ## 首次部署
 
@@ -12,7 +50,7 @@
 docker compose version
 timedatectl status
 mkdir guard-release
-unzip eventdesk-guard-master.zip -d guard-release
+unzip eventdesk-guard-master-20u.zip -d guard-release
 cd guard-release/eventdesk-guard
 sha256sum -c SHA256SUMS
 bash deploy.sh
@@ -30,7 +68,7 @@ ssh -N -L 18000:127.0.0.1:18000 user@server
 
 在本机打开 [管理台](http://127.0.0.1:18000/admin/)。手机浏览器同样使用 `/admin/`。需要修改初始密码时可在 [旧移动页](http://127.0.0.1:18000/ios/) 操作。旧移动页仅保留账户兼容功能，不支持管理 Guard，旧策略和手动开仓请求会被拒绝。本机 18000 被占用时可以将命令左侧端口换成 28000，同时调整浏览器地址。服务端端口冲突时，在 `deploy/guard/.env` 修改 `GUARD_PORT` 或 `GUARD_IOS_PORT` 并再次启动。独立移动端入口默认位于服务器回环 18001。
 
-新账本默认关闭自动开仓，每笔模拟投入固定为 1 U。先在「策略」查看「AQT 30 分钟 · Guard 风控」的评分、方向和拦截原因，核对首页指数价的更新时间及账户风控。
+新账本默认关闭自动开仓，每笔新模拟单固定为 20 U。先在「策略」查看「AQT 30 分钟 · Guard 风控」的评分、方向和拦截原因，核对首页指数价的更新时间及账户风控。
 
 1. 在「策略」勾选「允许 AQT 30 分钟模拟开仓」。
 2. 在「账户设置」启用「模拟盘自动开单总开关」，点击「保存账户与风控设置」。
@@ -50,7 +88,7 @@ bash deploy.sh exec -T backend python /app/server/guard_forward.py
 
 第一组为留存时段内 AQT 实际已结模拟单，第二组用两币在 15 秒窗口内都完成的记录，独立回放未通过测试的新模型。影子回放包含开关关闭期，不会发送订单。若有到期缺价，将报告首个阻断时刻。观测记录滚动保存 100 天，建议在部署之初就记下起始时间，并于 90 天结束时记录结果。期间保持模型、阈值、赔率与风控规则不变，以免用同一组数据反复调参。健康检查通过不代表行情覆盖完整，请同时核对准时分钟数。
 
-## 旧版切换与备份
+## 原版 GitHub V7 切换与备份
 
 旧版默认 8000、8001，Guard 默认 18000、18001。二者可同时运行。先完成新实例验收，暂停旧版自动策略，等待旧仓位全部结算。停旧版前，在原 GitHub V7 的 `event-paper` 目录执行下列命令，按旧实例的实际 Compose 项目名和配置启动方式调整。如果旧版本另有实盘、浏览器或其他数据卷，需按原部署清单另行备份，**下面仅针对 GitHub 模拟版的单一 `/data/paper` 卷**。
 
@@ -74,9 +112,9 @@ tar -tzf "$backup/paper.tar.gz" | grep -E '(^|/)ledger\.sqlite$'
 
 回滚到旧版时先暂停 Guard 并等待模拟单结算，在新版解压目录运行 `bash deploy.sh stop`，回到原版目录运行 `docker compose start`，把反代和节点配置恢复为原值。两个实例账本独立，回切不会合并订单。不要删除数据卷。
 
-## 后续更新、日志和回退
+## 日志和回退
 
-ZIP 根目录支持以下操作。每次更新前先关自动开仓、清空未结算仓位并备份。
+在当前 Guard ZIP 解压根目录执行以下命令可检查状态和日志。
 
 ```bash
 bash deploy.sh ps
@@ -84,23 +122,7 @@ bash deploy.sh logs --tail 100 backend
 bash deploy.sh exec -T backend python -c "import urllib.request as u;print(u.urlopen('http://127.0.0.1:18746/api/health',timeout=4).read().decode())"
 ```
 
-Guard 更新前在旧 Guard 解压根目录做离线快照。快照命令以只读方式挂载停止的后端容器数据卷。
-
-```bash
-set -eu
-umask 077
-backup="$HOME/guard-backup-$(date +%Y%m%d-%H%M%S)"
-mkdir "$backup"
-cp -p deploy/guard/.env "$backup/guard.env"
-cid=$(bash deploy.sh ps -q backend)
-test -n "$cid"
-image=$(docker inspect -f '{{.Image}}' "$cid")
-bash deploy.sh stop
-docker run --rm --network none --volumes-from "$cid:ro" --entrypoint /bin/tar "$image" -C /data/paper -czf - . > "$backup/paper.tar.gz"
-tar -tzf "$backup/paper.tar.gz" | grep -E '(^|/)ledger\.sqlite$'
-```
-
-将更新 ZIP 解压到新目录。切换到新解压根目录，用 `sha256sum -c SHA256SUMS` 验证，再执行 `cp -p "$backup/guard.env" deploy/guard/.env` 和 `bash deploy.sh`。固定 Compose 项目名 `eventdesk-guard` 会沿用 Guard 卷。**不同 Guard 版本共享一个项目与卷，请勿同时启动。** 若新版启动失败且账本结构兼容，在旧 Guard 解压目录执行 `bash deploy.sh` 即可重建旧镜像。若数据库已发生不兼容迁移，保留当前卷并在隔离环境用离线副本及对应旧版进行恢复演练，不要覆盖原卷。
+如需回退，先停用新版模拟开仓，确认账本结构兼容后在旧 Guard 解压目录执行 `bash deploy.sh` 重建旧镜像，核对历史、已有仓位和开单金额后再手动启用。若存在不兼容迁移，保留当前卷并在隔离环境用离线副本及对应旧版进行恢复演练，不要覆盖原卷。
 
 ## 子节点
 
@@ -117,4 +139,4 @@ curl -fsS http://127.0.0.1:18750/health
 
 ## 从 GitHub 分支构建
 
-在仓库的 `event-paper` 目录运行 `python3 deploy/guard/pack.py ../eventdesk-guard-master.zip`。目标文件必须尚不存在。打包脚本仅复制白名单文件并生成 `SHA256SUMS`。可在 Python 3.11 环境运行 `python3 -B deploy/guard/test_pack.py`，验证临时解压后的 HTTP 服务、模拟账本和心跳。直接从源码部署此模式请用 `bash deploy/guard/deploy.sh`。源码根目录的 `deploy.sh` 仍是原版入口，只有精简 ZIP 根目录的 `deploy.sh` 会启动 Guard。
+在仓库的 `event-paper` 目录运行 `python3 deploy/guard/pack.py ../eventdesk-guard-master-20u.zip`。目标文件必须尚不存在。打包脚本仅复制白名单文件并生成 `SHA256SUMS`。可在 Python 3.11 环境运行 `python3 -B deploy/guard/test_pack.py`，验证临时解压后的 HTTP 服务、模拟账本、单笔 20 U、三连亏冷却、日净亏损达到 100 U 后停开和节点心跳。直接从源码部署此模式请用 `bash deploy/guard/deploy.sh`。源码根目录的 `deploy.sh` 仍是原版入口，只有精简 ZIP 根目录的 `deploy.sh` 会启动 Guard。

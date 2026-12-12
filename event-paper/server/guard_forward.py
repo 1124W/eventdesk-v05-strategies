@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import sqlite3
 
-from guard_engine import block_reason, direction, PAIRS
+from guard_engine import block_reason, direction, PAIRS, PAYOUT, LOSS_STAKES
 
 MIN = 60000
 
@@ -42,7 +42,7 @@ def report(db):
                    and items[s].get("shadow_score") is not None for s in PAIRS):
             continue
         ready+=1
-        if unknown or t+30>end or block_reason(t,history,bool(history and t<history[0][1])):
+        if unknown or t+30>end:
             continue
         candidates=[]
         for s in PAIRS:
@@ -52,18 +52,23 @@ def report(db):
             if side:candidates.append((-abs(p-.5),s,side))
         if not candidates:continue
         _,s,side=min(candidates)
+        # Pre-upgrade observations were recorded at 1 U. Never reprice those old rows.
+        stake=items[s].get("stake_cents",100)
+        if block_reason(t,history,bool(history and t<history[0][1]),daily_loss_cents=stake*LOSS_STAKES):
+            continue
         expiry=data.get(t+30,{}).get(s,{}).get("entry_text")
         if not expiry:
             unknown=iso(t+30)
             continue
-        pnl=85 if (Decimal(expiry)-Decimal(items[s]["entry_text"]))*side>0 else -100
+        win=(Decimal(expiry)-Decimal(items[s]["entry_text"]))*side>0
+        pnl=(stake*PAYOUT[30]+50)//100 if win else -stake
         history=[(t,t+30,pnl)]+history[:19]
         results.append(pnl)
     return {"首条UTC":iso(first),"末条UTC":iso(end),"双币准时且评分完整分钟":ready,
             "时段总分钟":end-first+1,"AQT实际已结模拟单":actual,
             "影子模型独立回放_含自动开关关闭期":metrics(results),
             "影子回放因到期缺价停止于UTC":unknown,
-            "说明":"影子回放只用留存的准时信号，独立模拟风控和 0.85 净赔率，近 100 天首笔视作空仓，不会修改账本。"}
+            "说明":"影子回放按记录时本金计算，旧版 1 U，新版 20 U。只用准时信号，独立模拟风控和 0.85 净赔率，近 100 天首笔视作空仓，不会修改账本。"}
 
 def iso(t):
     return datetime.fromtimestamp(t*60,timezone.utc).isoformat()

@@ -53,7 +53,7 @@ class DesktopOrdersTests(unittest.TestCase):
         now = now_ms()
         self.ledger.record_quote("BTCUSDT", "100", now)
         with self.ledger.connection(write=True) as db:
-            order = self.ledger.insert_order(db, "BTCUSDT", "up", 25000, duration, label, source, now)
+            order = self.ledger.insert_order(db, "BTCUSDT", "up", 2000, duration, label, source, now)
             if kind:
                 db.execute("UPDATE orders SET auto_kind=? WHERE id=?", (kind, order["id"]))
         return order["id"]
@@ -145,7 +145,7 @@ class DesktopOrdersTests(unittest.TestCase):
         new_long = self.add_order("extreme-next-30", "eth10_selective")
         with self.ledger.connection(write=True) as db:
             order = db.execute("SELECT * FROM orders WHERE id=?", (long,)).fetchone()
-            self.ledger.settle(db, order, "win", 21250, {"price": "101", "tick_at": order["expire_time"]})
+            self.ledger.settle(db, order, "win", 1700, {"price": "101", "tick_at": order["expire_time"]})
         delta = self.feed("eth10_selective", duration_sec=1800, limit=1, after=silent["next_cursor"])
         self.assertTrue(delta["has_more"])
         self.assertEqual([r["id"] for r in delta["items"]], [new_long])
@@ -173,11 +173,11 @@ class DesktopOrdersTests(unittest.TestCase):
         with self.ledger.connection(write=True) as db:
             db.execute("UPDATE orders SET status='open',entry_price='100' WHERE id=?", (order_id,))
             order = db.execute("SELECT * FROM orders WHERE id=?", (order_id,)).fetchone()
-            self.ledger.settle(db, order, "win", 21250, {"price": "101", "tick_at": order["expire_time"]})
+            self.ledger.settle(db, order, "win", 1700, {"price": "101", "tick_at": order["expire_time"]})
         self.login()
         update = self.feed("meeting_mfpi", after=cursor)
         self.assertGreater(update["next_cursor"], cursor)
-        self.assertEqual([(o["id"], o["status"], o["pnl"]) for o in update["items"]], [(order_id, "win", 212.5)])
+        self.assertEqual([(o["id"], o["status"], o["pnl"]) for o in update["items"]], [(order_id, "win", 17)])
         self.assertEqual(self.feed("meeting_mfpi", after=cursor)["items"], update["items"])
         self.assertEqual(self.feed("meeting_mfpi", after=update["next_cursor"])["items"], [])
         self.assertEqual([o["id"] for o in self.feed("meeting_mfpi")["items"]], [order_id])

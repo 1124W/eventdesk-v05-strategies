@@ -43,7 +43,7 @@ class GuardTests(unittest.TestCase):
         self.worker.save(self.slot,self.signals())
         self.worker.save(self.slot,self.signals())
         o,=self.orders()
-        self.assertEqual((o["symbol"],o["status"],o["amount"],o["direction"]),("ETHUSDT","open",100,"down"))
+        self.assertEqual((o["symbol"],o["status"],o["amount"],o["direction"]),("ETHUSDT","open",2000,"down"))
         self.book.settings({"auto_enabled":False})
         expiry=o["expire_time"]
         with self.assertLogs(level="ERROR"):
@@ -54,7 +54,7 @@ class GuardTests(unittest.TestCase):
         self.worker.recover(expiry+MINUTE)
         self.worker.recover(expiry+MINUTE)
         o,=self.orders()
-        self.assertEqual((o["pnl"],o["exit_quote_time"],o["status"]),(85,expiry,"win"))
+        self.assertEqual((o["pnl"],o["exit_quote_time"],o["status"]),(1700,expiry,"win"))
 
     def test_tie_loses_and_shadow_cannot_open(self):
         sample=self.signals()
@@ -66,7 +66,7 @@ class GuardTests(unittest.TestCase):
         self.slot+=30*MINUTE
         self.prices[self.slot]="100.00"
         self.worker.recover(self.slot)
-        self.assertEqual(self.orders()[0]["pnl"],-100)
+        self.assertEqual(self.orders()[0]["pnl"],-2000)
 
     def test_one_bad_feed_or_stale_or_invalid_price(self):
         sample=self.signals()
@@ -90,8 +90,32 @@ class GuardTests(unittest.TestCase):
             db.execute("PRAGMA query_only=ON")
             result=report(db)
         self.assertEqual(result["AQT实际已结模拟单"]["笔数"],0)
-        self.assertEqual(result["影子模型独立回放_含自动开关关闭期"]["净盈亏U"],-1)
+        self.assertEqual(result["影子模型独立回放_含自动开关关闭期"]["净盈亏U"],-20)
         self.assertEqual(result["双币准时且评分完整分钟"],2)
+
+    def test_shadow_legacy_stake_and_missing_price_during_occupied_slot(self):
+        self.book.settings({"auto_enabled":False})
+        self.worker.save(self.slot,self.signals())
+        with self.book.connection(write=True) as db:
+            for row in db.execute("SELECT symbol,detail FROM guard_observations").fetchall():
+                observation=json.loads(row["detail"])
+                self.assertEqual(observation.pop("stake_cents"),2000)
+                db.execute("UPDATE guard_observations SET detail=? WHERE symbol=?",
+                           (json.dumps(observation),row["symbol"]))
+        # This minute is blocked by the old position. It needs no expiry price.
+        self.slot+=MINUTE
+        self.worker.save(self.slot,self.signals())
+        self.slot+=29*MINUTE
+        self.worker.save(self.slot,self.signals())
+        self.slot+=30*MINUTE
+        sample=self.signals()
+        for row in sample:row["entry_text"]="101"
+        self.worker.save(self.slot,sample)
+        with self.book.connection() as db:
+            result=report(db)
+        self.assertIsNone(result["影子回放因到期缺价停止于UTC"])
+        shadow=result["影子模型独立回放_含自动开关关闭期"]
+        self.assertEqual((shadow["笔数"],shadow["净盈亏U"]), (2,16))  # -1 and +17
 
     def test_seed_prediction_alignment(self):
         # The last two real archived signals must be reproducible without later candles.

@@ -683,6 +683,8 @@ function reflectGuard(value) {
   const mode = value.drawdown_halted ? '账户已熔断' : value.guard_selective_active ? '模拟开仓已启用'
     : value.guard_selective_enabled ? '等待开启账户总开关' : '模拟开仓已关闭';
   const rows = value.guard_predictions || [];
+  const stake = value.strategy_amounts?.guard_selective;
+  txt('guard-stake', Number.isFinite(stake) ? stake + ' U' : '—');
   txt('guard-live-status', mode + (rows.length ? ' · 最近评估 ' + stamp(rows[0].slot) : ' · 等待首次评估'));
   const risk = value.guard_risk;
   if (risk) {
@@ -691,9 +693,9 @@ function reflectGuard(value) {
     txt('guard-count', count(risk.today_orders) + ' / ' + count(risk.max_daily));
     txt('guard-pnl', num(risk.today_pnl,true) + ' U');
     txt('guard-risk', value.drawdown_halted ? '账户回撤熔断' : capReached ? '达到账户上限' : risk.blocked || '未触发');
-    txt('guard-rules', 'BTC 和 ETH 合计同时最多一笔。按北京时间入场日计，净亏损达到 ' +
-      risk.daily_stop + ' U 暂停至次日。连续三笔亏损后，从最近到期时起暂停 ' + risk.pause_minutes +
-      ' 分钟。账户上限和回撤熔断同时生效。');
+    txt('guard-rules', 'BTC 和 ETH 合计同时最多一笔。按北京时间入场日统计，当日已结算净亏损达到或超过 ' +
+      risk.daily_stop + ' U 后停止开仓，次日重置。连续亏损 3 笔后，从最近一笔到期时起冷却 ' +
+      risk.pause_minutes + ' 分钟，跨日继续计时。账户上限和回撤熔断同时生效。');
   }
   const cards = byId('guard-lanes');
   cards.replaceChildren();

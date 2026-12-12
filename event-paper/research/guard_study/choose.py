@@ -20,7 +20,8 @@ def rows(data, policy, start, end, extra=0):
     orders=[]
     for t,_,s,h,side,p,er in sorted(matches):
         if last and last[0][1]>t: continue
-        if g.block_reason(t,last): continue
+        # This frozen study uses a 1 U stake and a 5 U stop.
+        if g.block_reason(t,last,daily_loss_cents=500): continue
         a=t-start+300
         index=data[s+str(h)][2]
         entry,exit=index[a],index[a+h]

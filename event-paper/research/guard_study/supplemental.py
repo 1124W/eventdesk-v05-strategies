@@ -80,7 +80,8 @@ def replay(candidates, indices, first, start, end, extra):
         t = minute + 2 + extra  # candle open + 1m to close + 1m reservation
         if t < start or t + 30 >= end:
             continue
-        reason = g.block_reason(t, history, active=bool(history and history[0][1] > t))
+        reason = g.block_reason(t, history, active=bool(history and history[0][1] > t),
+                                daily_loss_cents=500)  # frozen 1 U study
         if reason:
             counters[reason] += 1
             continue
@@ -109,7 +110,7 @@ def main():
     parser.add_argument("--threads", type=int, default=4)
     args = parser.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
-    assert (g.PAYOUT[30],g.MAX_PER_DAY,g.MAX_DAILY_LOSS,g.PAUSE) == (85,16,500,120)
+    assert (g.PAYOUT[30],g.MAX_PER_DAY,g.LOSS_STAKES,g.PAUSE) == (85,16,5,120)
     for name, start, end in (("apr_aug",VALID,BLIND), ("sep_nov",BLIND,END)):
         first = start - 31*1440  # March and August are both 31 days.
         indices, candidates = {}, []
