@@ -49,6 +49,7 @@ const navIcons = {
   strategy:'M3 17l5-6 5 3 8-10M16 4h5v5M3 21h18',
   news:'M4 4h13v16H4zM17 8h4v10a2 2 0 0 1-2 2M7 8h7M7 12h7M7 16h4',
   research:'M4 3h12l4 4v14H4zM15 3v5h5M8 16v2M12 12v6M16 10v8',
+  cluster:'M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4',
   settings:'M4 7h16M4 17h16M8 4v6M16 14v6'
 };
 navButtons.forEach((button, index) => {
@@ -103,10 +104,11 @@ const display = new Intl.NumberFormat('zh-CN', {minimumFractionDigits: 2, maximu
 const integers = new Intl.NumberFormat('zh-CN');
 const beijing = new Intl.DateTimeFormat('zh-CN', {timeZone: 'Asia/Shanghai', year: 'numeric',
   month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'});
-const pageInfo = {overview:'账户总览', orders:'订单', strategy:'策略', research:'历史研究', settings:'账户设置'};
+const pageInfo = {overview:'账户总览', orders:'订单', strategy:'策略', research:'历史研究', cluster:'主从集群', settings:'账户设置'};
 const pageDescriptions = {
   overview:'账户表现、实时行情与运行状态。',orders:'追踪每笔订单，查看持仓与结算明细。',
   strategy:'管理自动开单模式，查看策略判断与表现。',news:'关注市场事件，查看资讯与行情反应。',
+  cluster:'查看子节点心跳和运行时间。超过 20 秒未收到心跳的节点显示为离线。',
   research:'按行情、策略与入场时点，检验历史表现。',settings:'设置开仓金额、每日上限与账户运行状态。'
 };
 const kindNames = {
@@ -205,6 +207,7 @@ function resetSession(note = '', keepLoginInput = false) {
   loginAttempt++;loginPending=false;
   byId('login-button').classList.remove('busy','ok');byId('login-button').removeAttribute('aria-busy');byId('login-button').removeAttribute('aria-label');
   window.arcHomeResearch?.reset();
+  resetCluster();
   epoch++; session = null; state = null; settingsBase = null; settingsDirty = false;
   savingMode = false;
   for (const editor of stakeEditors) {
@@ -337,7 +340,90 @@ function currentRoute() {
   const name=location.hash.slice(1);
   return Object.hasOwn(pageInfo,name) ? name : 'overview';
 }
+
+let clusterRequest = 0;
+function resetCluster() {
+  clusterRequest++;
+  byId('cluster-nodes-list').replaceChildren();
+  txt('cluster-overall-pill', '读取中');
+  message('cluster-message');
+}
+
+async function removeOfflineNode(node, button) {
+  if (!window.confirm('从列表移除离线节点「' + node.name + '」？')) return;
+  const requestEpoch = epoch;
+  button.disabled = true;
+  try {
+    await api('trading/cluster-node-delete', 'POST', {node_id: node.node_id});
+    if (requestEpoch === epoch && page === 'cluster') loadCluster();
+  } catch (error) {
+    if (requestEpoch === epoch) message('cluster-message', error.message, true);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function clusterCard(node) {
+  const card = make('article', undefined, 'cluster-node-card');
+  card.classList.toggle('is-offline', !node.online);
+  const heading = make('div', undefined, 'cluster-node-head');
+  const title = make('div', undefined, 'cluster-node-title');
+  title.append(make('strong', node.name),
+    make('span', node.online ? '在线' : '离线', node.online ? 'pill good' : 'pill warm'));
+  if (node.name !== node.node_id) title.append(make('small', node.node_id, 'hint'));
+  heading.append(title);
+  if (!node.online) {
+    const remove = make('button', '移除离线节点', 'text-button');
+    remove.type = 'button';
+    remove.addEventListener('click', () => removeOfflineNode(node, remove));
+    heading.append(remove);
+  }
+  const grid = make('div', undefined, 'cluster-node-grid');
+  const uptime = node.uptime_sec;
+  const fields = [
+    ['最近心跳（北京时间）', stamp(node.last_heartbeat_at * 1000)],
+    ['上报时已运行', Math.floor(uptime / 3600) + ' 小时 ' + Math.floor(uptime % 3600 / 60) + ' 分 ' + uptime % 60 + ' 秒'],
+    ['节点版本', node.version || '—']
+  ];
+  for (const [label, value] of fields) {
+    const box = make('div', undefined, 'cluster-node-box');
+    box.append(make('small', label), make('b', value));
+    grid.append(box);
+  }
+  card.append(heading, grid);
+  return card;
+}
+
+async function loadCluster() {
+  const request = ++clusterRequest;
+  const current = () => request === clusterRequest && page === 'cluster' && session;
+  const host = byId('cluster-nodes-list');
+  try {
+    const data = await api('trading/cluster-state');
+    if (!current()) return;
+    const summary = data.summary;
+    txt('cluster-overall-pill', data.enabled
+      ? summary.online_nodes + ' / ' + summary.total_nodes + ' 台在线' : '未启用');
+    message('cluster-message');
+    if (data.nodes.length) {
+      host.replaceChildren(...data.nodes.map(clusterCard));
+    } else {
+      host.replaceChildren(empty(data.enabled
+        ? '等待子节点首次上报。'
+        : '在主服务和子节点的 .env 中设置相同的 ARC_CLUSTER_TOKEN，重新启动后即可查看节点。'));
+    }
+    synced();
+  } catch (error) {
+    if (!current()) return;
+    host.replaceChildren();
+    txt('cluster-overall-pill', '状态未知');
+    message('cluster-message', error.message, true);
+    syncFailed();
+  }
+}
+
 function navigate(next,updateHash=true) {
+  if (page === 'cluster' && next !== 'cluster') resetCluster();
   page = next;
   if (updateHash && location.hash !== '#'+next) window.history.pushState(null,'','#'+next);
   Object.keys(pageInfo).forEach(key => { byId('view-' + key).hidden = key !== next; });
@@ -351,6 +437,7 @@ function navigate(next,updateHash=true) {
   keepNavVisible();
   message('global-message');
   if (next === 'orders') loadOrders();
+  if (next === 'cluster') loadCluster();
   if (automationVisible()) {
     if (autoData) showAutomation(autoData);
     refreshAutomation();
@@ -2237,6 +2324,7 @@ byId('research-previous').addEventListener('click',()=>{ if (researchPage>1) { r
 byId('research-next').addEventListener('click',()=>{ if (researchPage<researchPages) { researchPage++; loadResearchOrders(); } });
 setInterval(()=>{
   if (!session || document.hidden) return;
+  if (page === 'cluster') loadCluster();
   if (automationVisible()) refreshAutomation();
   if (page==='news') loadJin10News();
   if (['overview','settings','strategy'].includes(page)) loadState();

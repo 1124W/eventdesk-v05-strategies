@@ -15,6 +15,7 @@ REMOTE = os.environ.get("ARC_ADMIN_REMOTE", "https://paper.example.com").rstrip(
 UPSTREAM = urlsplit(REMOTE)
 LOCAL = "arcdesk-admin.localhost"
 PATHS = {"/", "/index.html", "/app.js", "/styles.css"}
+PATHS.update({"/api/trading/cluster-state", "/api/trading/cluster-node-delete"})
 PATHS.update("/api/" + name for name in
              ("login", "logout", "session", "state", "orders", "settings", "delete-manual-order",
               "automation", "research-30m", "research-orders", "strategy-comparison", "consensus-research", "timing-trades", "news-reaction", "news-research", "jin10"))

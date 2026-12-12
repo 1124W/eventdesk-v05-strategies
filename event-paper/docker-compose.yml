@@ -6,6 +6,8 @@ services:
     restart: unless-stopped
     env_file:
       - .env
+    environment:
+      ARC_CLUSTER_DB: /data/paper/cluster.sqlite
     volumes:
       - arc_paper_data:/data/paper
 

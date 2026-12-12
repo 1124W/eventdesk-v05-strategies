@@ -1,4 +1,10 @@
-# EventDesk v0.5.2 策略桌面版
+# EventDesk
+
+本分支包含弧线模拟盘 V7 和 Windows 策略桌面版 v0.5.2。模拟盘管理台可查看子节点的版本、运行时长和心跳状态。
+
+[模拟盘主服务](event-paper/README.md) · [独立 Worker](event-paper-worker/README.md) · [Linux 部署与运维](arc_linux.md)
+
+## Windows 策略桌面版 v0.5.2
 
 这是供 Windows 使用的 30 分钟事件合约信号监控器，也是网站与桌面端重构的交接仓。启动后默认每分钟跟踪 BTC、ETH 的 MFPI L2，可在同一个窗口切换到原版 BTC 七因子。程序显示上一次成功评估、行情错误和最近的候选方向。最近候选是历史记录，当前方向只在信号有效期内显示。
 

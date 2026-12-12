@@ -42,7 +42,9 @@
     <div class="nav-bar"><div class="wrap"><nav class="ux u039-tabs main-tabs" aria-label="管理台导航"><span class="u039-pill" aria-hidden="true"></span>
       <button class="u039-tab" type="button" data-page="overview" aria-current="page">总览</button><button class="u039-tab" type="button" data-page="orders">订单</button>
       <button class="u039-tab" type="button" data-page="strategy">策略</button>
-      <button class="u039-tab" type="button" data-page="research">历史研究</button><button class="u039-tab" type="button" data-page="settings">账户设置</button>
+      <button class="u039-tab" type="button" data-page="research">历史研究</button>
+      <button class="u039-tab" type="button" data-page="cluster">主从集群</button>
+      <button class="u039-tab" type="button" data-page="settings">账户设置</button>
     </nav></div></div>
     <main class="wrap workspace">
       <div class="page-heading"><div><p class="eyebrow" id="page-kicker">WORKSPACE / OVERVIEW</p><h1 id="page-title" tabindex="-1">账户总览</h1><p class="page-description" id="page-description">账户表现、实时行情与运行状态。</p></div>
@@ -378,6 +380,16 @@
         </div></details>
       </section>
 
+      <section id="view-cluster" hidden aria-label="主从集群" class="page-stack">
+        <article class="panel">
+          <div class="panel-heading cluster-top-heading">
+            <h2>子节点</h2>
+            <span id="cluster-overall-pill" class="pill" role="status">读取中</span>
+          </div>
+          <p id="cluster-message" class="feedback" role="status"></p>
+          <div id="cluster-nodes-list" class="cluster-nodes-list"></div>
+        </article>
+      </section>
       <section id="view-settings" hidden aria-label="账户设置">
         <article class="panel"><details class="research-method"><summary>三指标共振参数</summary><form id="resonance-form"><div class="form-grid" id="resonance-fields"></div><button class="primary" type="submit" id="resonance-save" disabled>保存参数</button><p id="resonance-config-message" class="feedback" role="status"></p></form></details><p id="resonance-live-status" class="hint" role="status"></p></article>
         <article class="panel form-panel"><div class="panel-heading"><h2>模拟账户与风控熔断设置</h2><span class="pill good">保存后生效</span></div>

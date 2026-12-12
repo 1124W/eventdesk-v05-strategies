@@ -34,16 +34,16 @@ const files = [
   ],
   [
     "mobile-chart.js",
-    "sha256-+70SD9Kkk6fh9JAMX07o9eq2kIAa3JnW9FYkpUk8JtM="
+    "sha256-V/+eTtJRWZIdWzFUb+opM8HOD/T/mP9Kfemd2wVd52c="
   ],
   [
     "styles.css",
-    "sha256-D+nx1eGD05lcr5E9c4xExg/hDotp4ZPltH9frAQTo+E="
+    "sha256-Z9L/3hKGBYT/Z1jlWhs0htA47if0if1NEkB5ETOxuZI="
   ]
 ];
 const base = self.registration.scope;
 const prefix = 'arc-ios-shell:' + new URL(base).pathname + ':';
-const cacheName = prefix + 'c187a420612188c3';
+const cacheName = prefix + '90e2c339ece300d2';
 const index = new URL('index.html', base).href;
 const aliases = new Map(['js','css'].map(ext=>[
   new URL('aux.'+ext,base).href, new URL('mobile-aux.'+ext,base).href

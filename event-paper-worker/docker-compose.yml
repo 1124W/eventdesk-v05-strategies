@@ -1,0 +1,12 @@
+services:
+  arc-worker:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      ARC_CLUSTER_TOKEN: ${ARC_CLUSTER_TOKEN:?Set ARC_CLUSTER_TOKEN in the worker .env}
+      ARC_MASTER_URL: ${ARC_MASTER_URL:?Set ARC_MASTER_URL in the worker .env}
+      ARC_WORKER_ID: ${ARC_WORKER_ID:?Set ARC_WORKER_ID in the worker .env}
+    ports:
+      - "127.0.0.1:${ARC_WORKER_BIND_PORT:-18750}:18750"

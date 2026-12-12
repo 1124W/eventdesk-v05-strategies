@@ -6,3 +6,5 @@
 *_model.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
 *.ico binary
 *.exe binary
+# The iOS service worker validates the exact bytes of its cached assets.
+event-paper/ios_web/* text=auto eol=lf

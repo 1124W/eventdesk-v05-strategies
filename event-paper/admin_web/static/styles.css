@@ -85,6 +85,24 @@ dd { text-align: right; overflow-wrap: anywhere; font-size: 13px; font-weight: 6
 .pill { display: inline-flex; align-items: center; width: fit-content; border-radius: 20px; background: var(--wash); color: var(--muted); padding: 4px 9px; font-size: 12px; white-space: nowrap; }
 .pill.good { background: var(--positive-soft); color: var(--positive); }
 .pill.warm { background: var(--warn-soft); color: var(--warn); }
+.cluster-top-heading { flex-wrap: wrap; align-items: flex-start; }
+.cluster-nodes-list { display: grid; gap: 12px; margin-top: 14px; }
+.cluster-node-card {
+  border: 1px solid var(--line); border-radius: 12px; padding: 15px 16px;
+  background: var(--wash); display: flex; flex-direction: column; gap: 12px;
+  min-width: 0; overflow-wrap: anywhere;
+}
+.cluster-node-card.is-offline { opacity: 0.82; }
+.cluster-node-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.cluster-node-title { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; min-width: 0; }
+.cluster-node-title strong { font-size: 15.5px; }
+.cluster-node-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.cluster-node-box { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cluster-node-box small { color: var(--muted); font-size: 12px; line-height: 1.45; }
+.cluster-node-box b { font-size: 13.5px; }
+@media (max-width: 680px) {
+  .cluster-node-grid { grid-template-columns: 1fr; }
+}
 .positive, .quote .positive, table .positive { color: var(--positive); }
 .negative, table .negative, .feedback.error { color: var(--red); }
 .empty { color: var(--muted); text-align: center; margin: 0; padding: 33px 10px; font-size: 14px; }

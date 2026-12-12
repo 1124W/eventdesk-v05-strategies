@@ -18,6 +18,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlsplit
 
 from admin_store import AdminError, Sessions, WindowLimit
+from cluster_master import ClusterMasterService
 from jin10_mcp import Jin10MCP, query_jin10
 from research_dashboard import ResearchDashboard
 
@@ -322,8 +323,9 @@ class AdminHTTP(ThreadingHTTPServer):
     daemon_threads = True
 
     def __init__(self, port, upstream, static_dir=None, public_origin=None, sessions=None,
-                 bind_host="127.0.0.1"):
+                 bind_host="127.0.0.1", cluster_service=None):
         self.upstream = upstream
+        self.cluster = cluster_service
         self.sessions = sessions or Sessions()
         self.allow_http = os.environ.get("ARC_ALLOW_HTTP") == "1"
         self.login_limit = WindowLimit(8)
@@ -498,6 +500,7 @@ class Handler(BaseHTTPRequestHandler):
             ("GET","/api/research-models"),("GET","/api/research-dashboard"),
             ("GET","/api/orders"),("PATCH","/api/settings"),("POST","/api/delete-manual-order"),
             ("GET","/api/equity-curve"),
+            ("GET","/api/trading/cluster-state"), ("POST","/api/trading/cluster-node-delete"),
         }
         if (method,path) not in routes:
             raise AdminError(404,"管理接口不存在")
@@ -507,6 +510,15 @@ class Handler(BaseHTTPRequestHandler):
         self.server.api_limit.check(self.server.sessions.key(handle))
         upstream=self.server.upstream
         bearer=entry["upstream"]
+        if path in ("/api/trading/cluster-state", "/api/trading/cluster-node-delete"):
+            upstream.call("GET", "/api/state", bearer=bearer)
+            if self.server.cluster is None:
+                if write:
+                    raise AdminError(503, "尚未开启集群监控")
+                return {"enabled": False, "nodes": [], "summary": {"total_nodes": 0, "online_nodes": 0}}
+            if write:
+                return self.server.cluster.delete_node(self.body())
+            return self.server.cluster.state()
         if path=="/api/logout":
             self.revoke(self.server.sessions.forget(handle))
             self.set_handle("",0)
@@ -657,6 +669,9 @@ class Handler(BaseHTTPRequestHandler):
             if parsed.scheme or parsed.netloc:
                 raise AdminError(400,"请求地址无效")
             path = parsed.path[len("/admin"):] if parsed.path.startswith("/admin/") else parsed.path
+            if path == "/cluster-agent/heartbeat" and self.command == "POST" and self.server.cluster:
+                self.server.cluster.verify_agent_token(self.headers.get("X-Cluster-Token", ""))
+                return self.reply(200, self.server.cluster.agent_heartbeat(self.body(limit=4096)))
             if path in FILES and self.command in ("GET","HEAD"):
                 name,mime=FILES[path]
                 try:
@@ -693,9 +708,16 @@ def main():
             parser.error("端口需要在 1 至 65535 之间")
     os.umask(0o077)
     logging.basicConfig(level=logging.INFO,format="%(asctime)s %(levelname)s %(message)s")
+    cluster = None
+    token = os.environ.get("ARC_CLUSTER_TOKEN")
+    if token:
+        try:
+            cluster = ClusterMasterService(os.environ.get("ARC_CLUSTER_DB", "cluster.sqlite"), token)
+        except ValueError as exc:
+            parser.error(str(exc))
     try:
         service=AdminHTTP(args.port, Upstream(args.upstream_port),
-                          public_origin=args.public_origin, bind_host=args.bind)
+                          public_origin=args.public_origin, bind_host=args.bind, cluster_service=cluster)
     except ValueError:
         parser.error("public-origin 必须为完整 HTTPS 来源，例如 https://example.com:8443")
     def stop(_signum,_frame):
