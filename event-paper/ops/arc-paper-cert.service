@@ -1,0 +1,7 @@
+[Unit]
+Description=Refresh the Arc Paper app HTTPS certificate
+
+[Service]
+Type=oneshot
+ExecStart=/opt/arc-paper/ops/renew-tls.sh
+

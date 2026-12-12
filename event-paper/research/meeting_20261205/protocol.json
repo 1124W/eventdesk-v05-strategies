@@ -1,0 +1,74 @@
+{
+  "study": "2026-12-05 meeting MFPI replication and regime-aware research",
+  "frozen_before_results": true,
+  "primary": {"variant": "mfpi_l2_guard", "horizon_minutes": 30, "comparison_start": "2026-08-01T00:00:00+08:00", "end_exclusive": "2026-12-01T00:00:00+08:00"},
+  "symbols": ["BTCUSDT", "ETHUSDT"],
+  "secondary_horizon_minutes": 10,
+  "price_basis": "Binance spot M1 opens, a research proxy for actual event-contract index execution",
+  "inputs": {
+    "BTCUSDT": {"prices": "outputs/factor7_long_20261201/source_ohlc.npz", "flow": "outputs/factor_mining_v2_20261201/inputs/aligned_m1_microstructure.npz"},
+    "ETHUSDT": {"prices": "outputs/obv_rsi60_10m_20261202/inputs/ETHUSDT_spot_1m_20260401_20261201.npz"},
+    "indicator": "C:/Users/23977/Downloads/Tradingview-MFPI.txt"
+  },
+  "meeting_evidence": [
+    {"time": "59:58", "paragraph": 317, "point": "Reversal factors discussed"},
+    {"time": "01:20:54", "paragraph": 442, "point": "Reversal signals can fail in one-way trends"},
+    {"time": "01:22:23–01:22:50", "paragraphs": [447,448,449], "point": "Chronological train/test separation and separate ETH verification"},
+    {"time": "01:27:22–01:29:25", "paragraphs": [460,465,468], "point": "Per-minute thresholds, four-level indicator, daily adaptation discussed"},
+    {"time": "02:00:14", "paragraph": 687, "point": "Several months of research before live use"}
+  ],
+  "signal_timing": "Every completed M1 candle at open_time+60000. No intrabar alerts. Entry uses the next M1 open; delay=1 shifts entry and expiry together without regenerating the signal.",
+  "historical_context_starts": {"BTCUSDT": "2020-01-01T00:00:00+08:00", "ETHUSDT": "2026-06-01T00:00:00+08:00"},
+  "history_contiguous_minutes": 1441,
+  "source_replication": {
+    "features": 53,
+    "models": ["p_10m_up", "p_30m_up", "p_10m_down", "p_30m_down"],
+    "thresholds": {"mfpi_l1": 0.55, "mfpi_l2": 0.60, "mfpi_l3": 0.70, "mfpi_l4": 0.80},
+    "trigger": "Current score > threshold and previous closed-minute score <= threshold, exactly as source. Both directions triggering together are rejected rather than guessed.",
+    "provenance": "Original training asset, timeframe, period and holdout unknown. Source-weight replays are historical reproductions, never called out-of-sample. Pine implementation parity cannot be certified without TradingView-exported reference values."
+  },
+  "new_rule_hypotheses": {
+    "note": "These numerical gates are new research assumptions, not claimed to be specified in the meeting or the original MFPI.",
+    "strong_trend_abs_efficiency_60": 0.35,
+    "shock_volatility_ratio_5_60": 2.0,
+    "countertrend_veto": "Reject a side opposing signed 60-minute efficiency when its absolute value >=0.35.",
+    "daily_realized_loss_stop_R": 4.0,
+    "daily_entry_cap": 24,
+    "day_timezone": "Asia/Shanghai",
+    "settlement_availability": "Only already-settled orders can affect the next decision. Stop prevents new orders only; does not close an event contract early. Reset at next Beijing day; no doubling or martingale."
+  },
+  "variants": ["mfpi_l1", "mfpi_l2", "mfpi_l3", "mfpi_l4", "mfpi_l2_guard", "forest53", "forest53_guard", "regime_router"],
+  "rolling_model": {
+    "class": "RandomForestClassifier",
+    "features": "Same 53 causal MFPI feature columns, fitted independently for BTC and ETH and each horizon",
+    "test_month_starts": ["2026-08-01T00:00:00+08:00", "2026-09-01T00:00:00+08:00", "2026-10-01T00:00:00+08:00", "2026-11-01T00:00:00+08:00"],
+    "train_days": 60,
+    "calibration_days": 30,
+    "label_embargo_minutes": 31,
+    "fit_sampling": "All eligible left-period decisions exactly divisible by five minutes; prediction remains every minute. No quality/return-selected sample subsampling.",
+    "forest": {"n_estimators": 40, "max_depth": 6, "min_samples_leaf": 200, "max_features": "sqrt", "bootstrap": true, "max_samples": 0.7, "n_jobs": 2, "random_state": 1205},
+    "calibration": "Logistic regression C=1 on raw log odds in separate left calibration window. Nonpositive slope means neutral 0.5 and no trade.",
+    "threshold": 0.58,
+    "trigger": "Crossing above 0.58 for up or below 0.42 for down on closed minutes; previous prediction must exist. At a fold boundary wait one row rather than inventing the previous forecast.",
+    "router": "When abs(ER60)<0.35, use source MFPI L2 threshold-crossing signal. In strong trends use newly fitted forest crossing signal only if aligned with ER60. Apply shock veto and daily controls in both branches.",
+    "limitation": "Chronological held-out folds on repeatedly inspected historical prices, not a virgin prospective test. Original MFPI branches retain unknown coefficient training provenance."
+  },
+  "execution": {
+    "single_pending_or_open_position_per_variant_symbol_horizon": true,
+    "delays_minutes": [0, 1],
+    "stake_u": 250,
+    "net_win_bonus": {"10": 0.80, "30": 0.85},
+    "tie": "Refund principal; PnL 0",
+    "unknown": "Preserve order with null PnL; no interpolation or alternate-source prices. Reserve full holding duration. Never use future missing outcomes to decide whether to open.",
+    "settlement": "Exact entry open and expiry open; all intervening M1 timestamps must be consecutive. Expiry strictly before research end.",
+    "costs": "No venue fees or actual index/latency slippage; report additional 1U cost per known order and separate delay=1 simulations.",
+    "capital": "Fixed stake, no compounding or reinvestment. Separate experiments must not be summed into one account."
+  },
+  "evaluation": {
+    "no_posthoc_winner_promotion": true,
+    "break_even_decisive_win_rates": {"10": 0.5555555555555556, "30": 0.5405405405405406},
+    "report": ["common-window and historical-context views kept separate", "all frozen levels and variants including zero orders", "win/loss/tie/unknown", "PnL and drawdown", "monthly and regime breakdown", "trade frequency and gate reasons", "calibration bins", "calendar-week cluster-bootstrap expected-return interval including empty weeks"],
+    "bootstrap": {"resamples": 1000, "seed": 1205, "unit": "Beijing calendar week"},
+    "deployment": "Offline research only. No automatic change to production order logic, account balances or service settings."
+  }
+}

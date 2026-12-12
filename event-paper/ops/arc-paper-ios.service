@@ -1,0 +1,19 @@
+[Unit]
+Description=Arc Events iPhone session gateway
+After=network.target arc-paper.service
+
+[Service]
+DynamicUser=yes
+Environment=PYTHONPATH=/opt/arc-paper-admin
+WorkingDirectory=/opt/arc-paper-ios
+ExecStart=/usr/bin/python3 -B /opt/arc-paper-ios/ios_gateway.py --origin https://198.51.100.10:18444
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

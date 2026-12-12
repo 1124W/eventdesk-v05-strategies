@@ -1,0 +1,26 @@
+[Unit]
+Description=Arc daily BTC/ETH and account report
+Wants=network-online.target
+After=network-online.target arc-paper.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+User=arc-paper
+Group=arc-paper
+EnvironmentFile=/etc/arc-paper/daily-report.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/arc-paper/venv/bin/python /opt/arc-paper/ops/daily_market_report.py
+StateDirectory=arc-paper-daily-report
+StateDirectoryMode=0700
+Restart=on-failure
+RestartPreventExitStatus=2
+RestartSec=60s
+TimeoutStartSec=90s
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/arc-paper
+ReadOnlyPaths=/var/lib/arc-paper/ledger.sqlite
+ProtectHome=yes
+PrivateTmp=yes

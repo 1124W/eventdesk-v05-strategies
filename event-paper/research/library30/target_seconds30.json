@@ -1,0 +1,265 @@
+{
+  "window_start": "2026-11-26T07:06:40+08:00",
+  "window_end_exclusive": "2026-11-26T10:06:40+08:00",
+  "seconds": 10800,
+  "missing_seconds_inside_window": 0,
+  "equal_overlapping_m1_bars": 175,
+  "opportunities_starting_in_window": 6,
+  "selected": 0,
+  "complete_prices_both_offsets": 5,
+  "prior_boundary_decisions": 1,
+  "checks": {
+    "1": {
+      "paired": 5,
+      "unpaired": 1,
+      "minute_comparable": 5,
+      "directions_same": 5,
+      "market_up": 4,
+      "market_down": 1,
+      "market_ties": 0,
+      "selected_paired": 0,
+      "selected_unpaired": 0,
+      "wins": 0,
+      "losses": 0,
+      "ties": 0,
+      "win_rate": null,
+      "max_entry_abs_delta": "18.744",
+      "max_exit_abs_delta": "18.744"
+    },
+    "4": {
+      "paired": 5,
+      "unpaired": 1,
+      "minute_comparable": 5,
+      "directions_same": 5,
+      "market_up": 4,
+      "market_down": 1,
+      "market_ties": 0,
+      "selected_paired": 0,
+      "selected_unpaired": 0,
+      "wins": 0,
+      "losses": 0,
+      "ties": 0,
+      "win_rate": null,
+      "max_entry_abs_delta": "39.702",
+      "max_exit_abs_delta": "39.702"
+    }
+  },
+  "decisions": [
+    {
+      "decision": "2026-11-26T07:00:00+08:00",
+      "inside_quote_window": false,
+      "in_original_10d_scored_grid": true,
+      "signal": null,
+      "regime": "range",
+      "candidate": "cash",
+      "reason": "no_validated_edge",
+      "minute_entry": "60112.165",
+      "minute_exit": "60181.065",
+      "minute_direction": 1,
+      "offsets": {
+        "1": {
+          "entry": null,
+          "exit": "60181.93",
+          "direction": null,
+          "matches_minute": null,
+          "entry_abs_delta": null,
+          "exit_abs_delta": "0.865"
+        },
+        "4": {
+          "entry": null,
+          "exit": "60180.34",
+          "direction": null,
+          "matches_minute": null,
+          "entry_abs_delta": null,
+          "exit_abs_delta": "0.725"
+        }
+      }
+    },
+    {
+      "decision": "2026-11-26T07:30:00+08:00",
+      "inside_quote_window": true,
+      "in_original_10d_scored_grid": true,
+      "signal": null,
+      "regime": "range",
+      "candidate": "cash",
+      "reason": "no_validated_edge",
+      "minute_entry": "60181.065",
+      "minute_exit": "60453.218",
+      "minute_direction": 1,
+      "offsets": {
+        "1": {
+          "entry": "60181.93",
+          "exit": "60450.503",
+          "direction": 1,
+          "matches_minute": true,
+          "entry_abs_delta": "0.865",
+          "exit_abs_delta": "2.715"
+        },
+        "4": {
+          "entry": "60180.34",
+          "exit": "60424.265",
+          "direction": 1,
+          "matches_minute": true,
+          "entry_abs_delta": "0.725",
+          "exit_abs_delta": "28.953"
+        }
+      }
+    },
+    {
+      "decision": "2026-11-26T08:00:00+08:00",
+      "inside_quote_window": true,
+      "in_original_10d_scored_grid": true,
+      "signal": null,
+      "regime": "range",
+      "candidate": "cash",
+      "reason": "no_validated_edge",
+      "minute_entry": "60453.218",
+      "minute_exit": "60816.534",
+      "minute_direction": 1,
+      "offsets": {
+        "1": {
+          "entry": "60450.503",
+          "exit": "60797.79",
+          "direction": 1,
+          "matches_minute": true,
+          "entry_abs_delta": "2.715",
+          "exit_abs_delta": "18.744"
+        },
+        "4": {
+          "entry": "60424.265",
+          "exit": "60813.034",
+          "direction": 1,
+          "matches_minute": true,
+          "entry_abs_delta": "28.953",
+          "exit_abs_delta": "3.500"
+        }
+      }
+    },
+    {
+      "decision": "2026-11-26T08:30:00+08:00",
+      "inside_quote_window": true,
+      "in_original_10d_scored_grid": true,
+      "signal": null,
+      "regime": "range",
+      "candidate": "cash",
+      "reason": "no_validated_edge",
+      "minute_entry": "60816.534",
+      "minute_exit": "60517.768",
+      "minute_direction": -1,
+      "offsets": {
+        "1": {
+          "entry": "60797.79",
+          "exit": "60505.869",
+          "direction": -1,
+          "matches_minute": true,
+          "entry_abs_delta": "18.744",
+          "exit_abs_delta": "11.899"
+        },
+        "4": {
+          "entry": "60813.034",
+          "exit": "60478.066",
+          "direction": -1,
+          "matches_minute": true,
+          "entry_abs_delta": "3.500",
+          "exit_abs_delta": "39.702"
+        }
+      }
+    },
+    {
+      "decision": "2026-11-26T09:00:00+08:00",
+      "inside_quote_window": true,
+      "in_original_10d_scored_grid": false,
+      "signal": null,
+      "regime": "range",
+      "candidate": "cash",
+      "reason": "no_validated_edge",
+      "minute_entry": "60517.768",
+      "minute_exit": "60778.137",
+      "minute_direction": 1,
+      "offsets": {
+        "1": {
+          "entry": "60505.869",
+          "exit": "60768.738",
+          "direction": 1,
+          "matches_minute": true,
+          "entry_abs_delta": "11.899",
+          "exit_abs_delta": "9.399"
+        },
+        "4": {
+          "entry": "60478.066",
+          "exit": "60760.943",
+          "direction": 1,
+          "matches_minute": true,
+          "entry_abs_delta": "39.702",
+          "exit_abs_delta": "17.194"
+        }
+      }
+    },
+    {
+      "decision": "2026-11-26T09:30:00+08:00",
+      "inside_quote_window": true,
+      "in_original_10d_scored_grid": false,
+      "signal": null,
+      "regime": "range",
+      "candidate": "cash",
+      "reason": "no_validated_edge",
+      "minute_entry": "60778.137",
+      "minute_exit": "60870.339",
+      "minute_direction": 1,
+      "offsets": {
+        "1": {
+          "entry": "60768.738",
+          "exit": "60860.295",
+          "direction": 1,
+          "matches_minute": true,
+          "entry_abs_delta": "9.399",
+          "exit_abs_delta": "10.044"
+        },
+        "4": {
+          "entry": "60760.943",
+          "exit": "60857.356",
+          "direction": 1,
+          "matches_minute": true,
+          "entry_abs_delta": "17.194",
+          "exit_abs_delta": "12.983"
+        }
+      }
+    },
+    {
+      "decision": "2026-11-26T10:00:00+08:00",
+      "inside_quote_window": true,
+      "in_original_10d_scored_grid": false,
+      "signal": null,
+      "regime": "bull",
+      "candidate": "reversion_20",
+      "reason": "rule_inactive",
+      "minute_entry": "60870.339",
+      "minute_exit": null,
+      "minute_direction": null,
+      "offsets": {
+        "1": {
+          "entry": "60860.295",
+          "exit": null,
+          "direction": null,
+          "matches_minute": null,
+          "entry_abs_delta": "10.044",
+          "exit_abs_delta": null
+        },
+        "4": {
+          "entry": "60857.356",
+          "exit": null,
+          "direction": null,
+          "matches_minute": null,
+          "entry_abs_delta": "12.983",
+          "exit_abs_delta": null
+        }
+      }
+    }
+  ],
+  "sha256": {
+    "original_minutes": "95cd100cb3405d0ab91050f3ae79cbc80739cef3c3690ce3809932e398529059",
+    "tail_minutes": "af53a6eccff49d59ebb9ada9781935abfb84d1adc30b93a568545c1710beb401",
+    "target_seconds": "699504c5245859a1da77c62b6bdb28820e0b5ef876676ab3ddd187fe528c82a9",
+    "frozen_model": "216c41d36538a165a7fb7b79ba9870281e789c5fa881fc43940e3fa4b33c5aee"
+  }
+}

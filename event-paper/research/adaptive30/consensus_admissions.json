@@ -1,0 +1,178 @@
+[
+  {
+    "symbol": "BTCUSDT",
+    "signal_ms": 1794623280000,
+    "entry_ms": 1794623340000,
+    "settlement_ms": 1794625140000,
+    "direction": 1,
+    "original_outcome": "win"
+  },
+  {
+    "symbol": "BTCUSDT",
+    "signal_ms": 1794627600000,
+    "entry_ms": 1794627660000,
+    "settlement_ms": 1794629460000,
+    "direction": 1,
+    "original_outcome": "loss"
+  },
+  {
+    "symbol": "BTCUSDT",
+    "signal_ms": 1794633420000,
+    "entry_ms": 1794633480000,
+    "settlement_ms": 1794635280000,
+    "direction": 1,
+    "original_outcome": "loss"
+  },
+  {
+    "symbol": "ETHUSDT",
+    "signal_ms": 1794640680000,
+    "entry_ms": 1794640740000,
+    "settlement_ms": 1794642540000,
+    "direction": 1,
+    "original_outcome": "loss"
+  },
+  {
+    "symbol": "ETHUSDT",
+    "signal_ms": 1794660420000,
+    "entry_ms": 1794660480000,
+    "settlement_ms": 1794662280000,
+    "direction": 1,
+    "original_outcome": "loss"
+  },
+  {
+    "symbol": "ETHUSDT",
+    "signal_ms": 1794664920000,
+    "entry_ms": 1794664980000,
+    "settlement_ms": 1794666780000,
+    "direction": 1,
+    "original_outcome": "loss"
+  },
+  {
+    "symbol": "ETHUSDT",
+    "signal_ms": 1794703740000,
+    "entry_ms": 1794703800000,
+    "settlement_ms": 1794705600000,
+    "direction": 1,
+    "original_outcome": "loss"
+  },
+  {
+    "symbol": "ETHUSDT",
+    "signal_ms": 1794764280000,
+    "entry_ms": 1794764340000,
+    "settlement_ms": 1794766140000,
+    "direction": 1,
+    "original_outcome": "win"
+  },
+  {
+    "symbol": "ETHUSDT",
+    "signal_ms": 1794831180000,
+    "entry_ms": 1794831240000,
+    "settlement_ms": 1794833040000,
+    "direction": 1,
+    "original_outcome": "win"
+  },
+  {
+    "symbol": "ETHUSDT",
+    "signal_ms": 1794886140000,
+    "entry_ms": 1794886200000,
+    "settlement_ms": 1794888000000,
+    "direction": -1,
+    "original_outcome": "loss"
+  },
+  {
+    "symbol": "BTCUSDT",
+    "signal_ms": 1794897240000,
+    "entry_ms": 1794897300000,
+    "settlement_ms": 1794899100000,
+    "direction": 1,
+    "original_outcome": "win"
+  },
+  {
+    "symbol": "BTCUSDT",
+    "signal_ms": 1795189260000,
+    "entry_ms": 1795189320000,
+    "settlement_ms": 1795191120000,
+    "direction": 1,
+    "original_outcome": "loss"
+  },
+  {
+    "symbol": "BTCUSDT",
+    "signal_ms": 1795231980000,
+    "entry_ms": 1795232040000,
+    "settlement_ms": 1795233840000,
+    "direction": 1,
+    "original_outcome": "loss"
+  },
+  {
+    "symbol": "BTCUSDT",
+    "signal_ms": 1795234200000,
+    "entry_ms": 1795234260000,
+    "settlement_ms": 1795236060000,
+    "direction": 1,
+    "original_outcome": "loss"
+  },
+  {
+    "symbol": "BTCUSDT",
+    "signal_ms": 1795241040000,
+    "entry_ms": 1795241100000,
+    "settlement_ms": 1795242900000,
+    "direction": 1,
+    "original_outcome": "win"
+  },
+  {
+    "symbol": "BTCUSDT",
+    "signal_ms": 1795242840000,
+    "entry_ms": 1795242900000,
+    "settlement_ms": 1795244700000,
+    "direction": 1,
+    "original_outcome": "win"
+  },
+  {
+    "symbol": "BTCUSDT",
+    "signal_ms": 1795247520000,
+    "entry_ms": 1795247580000,
+    "settlement_ms": 1795249380000,
+    "direction": 1,
+    "original_outcome": "loss"
+  },
+  {
+    "symbol": "ETHUSDT",
+    "signal_ms": 1795260540000,
+    "entry_ms": 1795260600000,
+    "settlement_ms": 1795262400000,
+    "direction": 1,
+    "original_outcome": "win"
+  },
+  {
+    "symbol": "ETHUSDT",
+    "signal_ms": 1795298820000,
+    "entry_ms": 1795298880000,
+    "settlement_ms": 1795300680000,
+    "direction": 1,
+    "original_outcome": "loss"
+  },
+  {
+    "symbol": "ETHUSDT",
+    "signal_ms": 1795300740000,
+    "entry_ms": 1795300800000,
+    "settlement_ms": 1795302600000,
+    "direction": 1,
+    "original_outcome": "win"
+  },
+  {
+    "symbol": "ETHUSDT",
+    "signal_ms": 1795324800000,
+    "entry_ms": 1795324860000,
+    "settlement_ms": 1795326660000,
+    "direction": 1,
+    "original_outcome": "win"
+  },
+  {
+    "symbol": "ETHUSDT",
+    "signal_ms": 1795651800000,
+    "entry_ms": 1795651860000,
+    "settlement_ms": 1795653660000,
+    "direction": -1,
+    "original_outcome": "loss"
+  }
+]

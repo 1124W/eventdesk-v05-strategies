@@ -1,0 +1,5839 @@
+{
+  "schema_version": 1,
+  "name": "10min/30min极值",
+  "train_start": "2023-05-25T00:00:00+00:00",
+  "cut": "2026-01-01T00:00:00+00:00",
+  "end_exclusive": "2026-06-11T00:00:00+00:00",
+  "stake": 1,
+  "lanes": [
+    {
+      "symbol": "BTCUSDT",
+      "horizon_minutes": 10,
+      "payout": 0.8,
+      "status": "EVALUATED",
+      "rule": {
+        "lookback_days": 28,
+        "alpha_each_tail": 0.0041396926268129205,
+        "training_wr": 0.6559294410890615,
+        "training_trades_per_day": 10.956932773109244
+      },
+      "holdout": {
+        "calendar_days": 161,
+        "bars": 231840,
+        "scored_bars": 231840,
+        "days_with_thresholds": 151,
+        "raw_signals": 1952,
+        "skipped_cap": 251,
+        "skipped_end": 0,
+        "skipped_missing_expiry": 0,
+        "trades": 1701,
+        "wins": 998,
+        "long": 830,
+        "short": 871,
+        "ties": 3,
+        "trades_per_day": 10.565217391304348,
+        "win_rate": 0.586713697824809,
+        "wilson95": [
+          0.5631428641168079,
+          0.6098937537303808
+        ],
+        "net_ev_per_stake": 0.05608465608465609,
+        "net_pnl_stakes": 95.39999999999861,
+        "max_drawdown_stakes": 46.99999999999997
+      },
+      "curve": [
+        {
+          "date_utc": "2026-01-01",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-02",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-03",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-04",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-05",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-06",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-07",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-08",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-09",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-10",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-11",
+          "trades": 2,
+          "wins": 0,
+          "equity": -2.0,
+          "drawdown": 2.0
+        },
+        {
+          "date_utc": "2026-01-12",
+          "trades": 0,
+          "wins": 0,
+          "equity": -2.0,
+          "drawdown": 2.0
+        },
+        {
+          "date_utc": "2026-01-13",
+          "trades": 1,
+          "wins": 1,
+          "equity": -1.2,
+          "drawdown": 1.2
+        },
+        {
+          "date_utc": "2026-01-14",
+          "trades": 1,
+          "wins": 0,
+          "equity": -2.2,
+          "drawdown": 2.2
+        },
+        {
+          "date_utc": "2026-01-15",
+          "trades": 13,
+          "wins": 8,
+          "equity": -0.8,
+          "drawdown": 0.8
+        },
+        {
+          "date_utc": "2026-01-16",
+          "trades": 21,
+          "wins": 13,
+          "equity": 1.6,
+          "drawdown": 2.4
+        },
+        {
+          "date_utc": "2026-01-17",
+          "trades": 43,
+          "wins": 24,
+          "equity": 1.8,
+          "drawdown": 2.6
+        },
+        {
+          "date_utc": "2026-01-18",
+          "trades": 10,
+          "wins": 8,
+          "equity": 6.2,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-19",
+          "trades": 3,
+          "wins": 2,
+          "equity": 6.8,
+          "drawdown": 1.0
+        },
+        {
+          "date_utc": "2026-01-20",
+          "trades": 14,
+          "wins": 11,
+          "equity": 12.6,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-21",
+          "trades": 13,
+          "wins": 4,
+          "equity": 6.8,
+          "drawdown": 6.6
+        },
+        {
+          "date_utc": "2026-01-22",
+          "trades": 1,
+          "wins": 1,
+          "equity": 7.6,
+          "drawdown": 5.8
+        },
+        {
+          "date_utc": "2026-01-23",
+          "trades": 10,
+          "wins": 8,
+          "equity": 12.0,
+          "drawdown": 1.4
+        },
+        {
+          "date_utc": "2026-01-24",
+          "trades": 32,
+          "wins": 22,
+          "equity": 19.6,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-25",
+          "trades": 27,
+          "wins": 15,
+          "equity": 19.6,
+          "drawdown": 2.6
+        },
+        {
+          "date_utc": "2026-01-26",
+          "trades": 1,
+          "wins": 1,
+          "equity": 20.4,
+          "drawdown": 1.8
+        },
+        {
+          "date_utc": "2026-01-27",
+          "trades": 17,
+          "wins": 10,
+          "equity": 21.4,
+          "drawdown": 0.8
+        },
+        {
+          "date_utc": "2026-01-28",
+          "trades": 6,
+          "wins": 2,
+          "equity": 19.0,
+          "drawdown": 3.2
+        },
+        {
+          "date_utc": "2026-01-29",
+          "trades": 4,
+          "wins": 3,
+          "equity": 20.4,
+          "drawdown": 1.8
+        },
+        {
+          "date_utc": "2026-01-30",
+          "trades": 21,
+          "wins": 11,
+          "equity": 19.2,
+          "drawdown": 3.0
+        },
+        {
+          "date_utc": "2026-01-31",
+          "trades": 27,
+          "wins": 14,
+          "equity": 17.4,
+          "drawdown": 7.6
+        },
+        {
+          "date_utc": "2026-02-01",
+          "trades": 13,
+          "wins": 12,
+          "equity": 26.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-02-02",
+          "trades": 13,
+          "wins": 11,
+          "equity": 32.8,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-02-03",
+          "trades": 2,
+          "wins": 2,
+          "equity": 34.4,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-02-04",
+          "trades": 3,
+          "wins": 3,
+          "equity": 36.8,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-02-05",
+          "trades": 2,
+          "wins": 2,
+          "equity": 38.4,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-02-06",
+          "trades": 33,
+          "wins": 17,
+          "equity": 36.0,
+          "drawdown": 2.4
+        },
+        {
+          "date_utc": "2026-02-07",
+          "trades": 53,
+          "wins": 17,
+          "equity": 13.6,
+          "drawdown": 24.8
+        },
+        {
+          "date_utc": "2026-02-08",
+          "trades": 26,
+          "wins": 17,
+          "equity": 18.2,
+          "drawdown": 20.2
+        },
+        {
+          "date_utc": "2026-02-09",
+          "trades": 2,
+          "wins": 2,
+          "equity": 19.8,
+          "drawdown": 18.6
+        },
+        {
+          "date_utc": "2026-02-10",
+          "trades": 10,
+          "wins": 9,
+          "equity": 26.0,
+          "drawdown": 12.4
+        },
+        {
+          "date_utc": "2026-02-11",
+          "trades": 9,
+          "wins": 7,
+          "equity": 29.6,
+          "drawdown": 8.8
+        },
+        {
+          "date_utc": "2026-02-12",
+          "trades": 12,
+          "wins": 6,
+          "equity": 28.4,
+          "drawdown": 10.0
+        },
+        {
+          "date_utc": "2026-02-13",
+          "trades": 0,
+          "wins": 0,
+          "equity": 28.4,
+          "drawdown": 10.0
+        },
+        {
+          "date_utc": "2026-02-14",
+          "trades": 89,
+          "wins": 35,
+          "equity": 2.4,
+          "drawdown": 36.0
+        },
+        {
+          "date_utc": "2026-02-15",
+          "trades": 5,
+          "wins": 1,
+          "equity": -0.8,
+          "drawdown": 39.2
+        },
+        {
+          "date_utc": "2026-02-16",
+          "trades": 10,
+          "wins": 7,
+          "equity": 1.8,
+          "drawdown": 36.6
+        },
+        {
+          "date_utc": "2026-02-17",
+          "trades": 3,
+          "wins": 3,
+          "equity": 4.2,
+          "drawdown": 34.2
+        },
+        {
+          "date_utc": "2026-02-18",
+          "trades": 5,
+          "wins": 1,
+          "equity": 1.0,
+          "drawdown": 37.4
+        },
+        {
+          "date_utc": "2026-02-19",
+          "trades": 7,
+          "wins": 3,
+          "equity": -0.6,
+          "drawdown": 39.0
+        },
+        {
+          "date_utc": "2026-02-20",
+          "trades": 7,
+          "wins": 0,
+          "equity": -7.6,
+          "drawdown": 46.0
+        },
+        {
+          "date_utc": "2026-02-21",
+          "trades": 28,
+          "wins": 24,
+          "equity": 7.6,
+          "drawdown": 30.8
+        },
+        {
+          "date_utc": "2026-02-22",
+          "trades": 2,
+          "wins": 1,
+          "equity": 7.4,
+          "drawdown": 31.0
+        },
+        {
+          "date_utc": "2026-02-23",
+          "trades": 0,
+          "wins": 0,
+          "equity": 7.4,
+          "drawdown": 31.0
+        },
+        {
+          "date_utc": "2026-02-24",
+          "trades": 6,
+          "wins": 4,
+          "equity": 8.6,
+          "drawdown": 29.8
+        },
+        {
+          "date_utc": "2026-02-25",
+          "trades": 7,
+          "wins": 4,
+          "equity": 8.8,
+          "drawdown": 29.6
+        },
+        {
+          "date_utc": "2026-02-26",
+          "trades": 1,
+          "wins": 1,
+          "equity": 9.6,
+          "drawdown": 28.8
+        },
+        {
+          "date_utc": "2026-02-27",
+          "trades": 13,
+          "wins": 12,
+          "equity": 18.2,
+          "drawdown": 20.2
+        },
+        {
+          "date_utc": "2026-02-28",
+          "trades": 29,
+          "wins": 18,
+          "equity": 21.6,
+          "drawdown": 16.8
+        },
+        {
+          "date_utc": "2026-03-01",
+          "trades": 4,
+          "wins": 2,
+          "equity": 21.2,
+          "drawdown": 17.2
+        },
+        {
+          "date_utc": "2026-03-02",
+          "trades": 0,
+          "wins": 0,
+          "equity": 21.2,
+          "drawdown": 17.2
+        },
+        {
+          "date_utc": "2026-03-03",
+          "trades": 5,
+          "wins": 2,
+          "equity": 19.8,
+          "drawdown": 18.6
+        },
+        {
+          "date_utc": "2026-03-04",
+          "trades": 5,
+          "wins": 4,
+          "equity": 22.0,
+          "drawdown": 16.4
+        },
+        {
+          "date_utc": "2026-03-05",
+          "trades": 9,
+          "wins": 6,
+          "equity": 23.8,
+          "drawdown": 14.6
+        },
+        {
+          "date_utc": "2026-03-06",
+          "trades": 16,
+          "wins": 10,
+          "equity": 25.8,
+          "drawdown": 12.6
+        },
+        {
+          "date_utc": "2026-03-07",
+          "trades": 35,
+          "wins": 24,
+          "equity": 34.0,
+          "drawdown": 4.4
+        },
+        {
+          "date_utc": "2026-03-08",
+          "trades": 19,
+          "wins": 9,
+          "equity": 31.2,
+          "drawdown": 7.2
+        },
+        {
+          "date_utc": "2026-03-09",
+          "trades": 3,
+          "wins": 1,
+          "equity": 30.0,
+          "drawdown": 8.4
+        },
+        {
+          "date_utc": "2026-03-10",
+          "trades": 1,
+          "wins": 1,
+          "equity": 30.8,
+          "drawdown": 7.6
+        },
+        {
+          "date_utc": "2026-03-11",
+          "trades": 7,
+          "wins": 4,
+          "equity": 31.0,
+          "drawdown": 7.4
+        },
+        {
+          "date_utc": "2026-03-12",
+          "trades": 0,
+          "wins": 0,
+          "equity": 31.0,
+          "drawdown": 7.4
+        },
+        {
+          "date_utc": "2026-03-13",
+          "trades": 16,
+          "wins": 10,
+          "equity": 33.0,
+          "drawdown": 5.4
+        },
+        {
+          "date_utc": "2026-03-14",
+          "trades": 25,
+          "wins": 14,
+          "equity": 33.2,
+          "drawdown": 5.2
+        },
+        {
+          "date_utc": "2026-03-15",
+          "trades": 3,
+          "wins": 1,
+          "equity": 32.0,
+          "drawdown": 6.4
+        },
+        {
+          "date_utc": "2026-03-16",
+          "trades": 8,
+          "wins": 7,
+          "equity": 36.6,
+          "drawdown": 1.8
+        },
+        {
+          "date_utc": "2026-03-17",
+          "trades": 6,
+          "wins": 5,
+          "equity": 39.6,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-18",
+          "trades": 5,
+          "wins": 4,
+          "equity": 41.8,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-19",
+          "trades": 8,
+          "wins": 6,
+          "equity": 44.6,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-20",
+          "trades": 14,
+          "wins": 10,
+          "equity": 48.6,
+          "drawdown": 1.4
+        },
+        {
+          "date_utc": "2026-03-21",
+          "trades": 32,
+          "wins": 24,
+          "equity": 59.8,
+          "drawdown": 3.0
+        },
+        {
+          "date_utc": "2026-03-22",
+          "trades": 21,
+          "wins": 15,
+          "equity": 65.8,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-23",
+          "trades": 1,
+          "wins": 1,
+          "equity": 66.6,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-24",
+          "trades": 0,
+          "wins": 0,
+          "equity": 66.6,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-25",
+          "trades": 1,
+          "wins": 1,
+          "equity": 67.4,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-26",
+          "trades": 4,
+          "wins": 3,
+          "equity": 68.8,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-27",
+          "trades": 8,
+          "wins": 3,
+          "equity": 66.2,
+          "drawdown": 3.4
+        },
+        {
+          "date_utc": "2026-03-28",
+          "trades": 41,
+          "wins": 27,
+          "equity": 73.8,
+          "drawdown": 2.2
+        },
+        {
+          "date_utc": "2026-03-29",
+          "trades": 3,
+          "wins": 2,
+          "equity": 74.4,
+          "drawdown": 1.6
+        },
+        {
+          "date_utc": "2026-03-30",
+          "trades": 1,
+          "wins": 1,
+          "equity": 75.2,
+          "drawdown": 0.8
+        },
+        {
+          "date_utc": "2026-03-31",
+          "trades": 6,
+          "wins": 6,
+          "equity": 80.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-01",
+          "trades": 0,
+          "wins": 0,
+          "equity": 80.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-02",
+          "trades": 1,
+          "wins": 0,
+          "equity": 79.0,
+          "drawdown": 1.0
+        },
+        {
+          "date_utc": "2026-04-03",
+          "trades": 3,
+          "wins": 3,
+          "equity": 81.4,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-04",
+          "trades": 15,
+          "wins": 8,
+          "equity": 80.8,
+          "drawdown": 0.6
+        },
+        {
+          "date_utc": "2026-04-05",
+          "trades": 13,
+          "wins": 5,
+          "equity": 76.8,
+          "drawdown": 4.8
+        },
+        {
+          "date_utc": "2026-04-06",
+          "trades": 0,
+          "wins": 0,
+          "equity": 76.8,
+          "drawdown": 4.8
+        },
+        {
+          "date_utc": "2026-04-07",
+          "trades": 1,
+          "wins": 1,
+          "equity": 77.6,
+          "drawdown": 4.0
+        },
+        {
+          "date_utc": "2026-04-08",
+          "trades": 5,
+          "wins": 1,
+          "equity": 74.4,
+          "drawdown": 7.2
+        },
+        {
+          "date_utc": "2026-04-09",
+          "trades": 4,
+          "wins": 0,
+          "equity": 70.4,
+          "drawdown": 11.2
+        },
+        {
+          "date_utc": "2026-04-10",
+          "trades": 5,
+          "wins": 1,
+          "equity": 67.2,
+          "drawdown": 14.4
+        },
+        {
+          "date_utc": "2026-04-11",
+          "trades": 23,
+          "wins": 20,
+          "equity": 80.2,
+          "drawdown": 1.4
+        },
+        {
+          "date_utc": "2026-04-12",
+          "trades": 16,
+          "wins": 9,
+          "equity": 80.4,
+          "drawdown": 1.2
+        },
+        {
+          "date_utc": "2026-04-13",
+          "trades": 6,
+          "wins": 3,
+          "equity": 79.8,
+          "drawdown": 1.8
+        },
+        {
+          "date_utc": "2026-04-14",
+          "trades": 10,
+          "wins": 4,
+          "equity": 77.0,
+          "drawdown": 4.6
+        },
+        {
+          "date_utc": "2026-04-15",
+          "trades": 6,
+          "wins": 5,
+          "equity": 80.0,
+          "drawdown": 1.6
+        },
+        {
+          "date_utc": "2026-04-16",
+          "trades": 3,
+          "wins": 2,
+          "equity": 80.6,
+          "drawdown": 1.0
+        },
+        {
+          "date_utc": "2026-04-17",
+          "trades": 11,
+          "wins": 4,
+          "equity": 76.8,
+          "drawdown": 5.4
+        },
+        {
+          "date_utc": "2026-04-18",
+          "trades": 64,
+          "wins": 44,
+          "equity": 92.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-19",
+          "trades": 43,
+          "wins": 21,
+          "equity": 86.8,
+          "drawdown": 12.2
+        },
+        {
+          "date_utc": "2026-04-20",
+          "trades": 2,
+          "wins": 2,
+          "equity": 88.4,
+          "drawdown": 10.6
+        },
+        {
+          "date_utc": "2026-04-21",
+          "trades": 5,
+          "wins": 1,
+          "equity": 85.2,
+          "drawdown": 13.8
+        },
+        {
+          "date_utc": "2026-04-22",
+          "trades": 0,
+          "wins": 0,
+          "equity": 85.2,
+          "drawdown": 13.8
+        },
+        {
+          "date_utc": "2026-04-23",
+          "trades": 7,
+          "wins": 4,
+          "equity": 85.4,
+          "drawdown": 13.6
+        },
+        {
+          "date_utc": "2026-04-24",
+          "trades": 22,
+          "wins": 14,
+          "equity": 88.6,
+          "drawdown": 10.4
+        },
+        {
+          "date_utc": "2026-04-25",
+          "trades": 25,
+          "wins": 16,
+          "equity": 92.4,
+          "drawdown": 6.6
+        },
+        {
+          "date_utc": "2026-04-26",
+          "trades": 7,
+          "wins": 5,
+          "equity": 94.4,
+          "drawdown": 4.6
+        },
+        {
+          "date_utc": "2026-04-27",
+          "trades": 0,
+          "wins": 0,
+          "equity": 94.4,
+          "drawdown": 4.6
+        },
+        {
+          "date_utc": "2026-04-28",
+          "trades": 1,
+          "wins": 0,
+          "equity": 93.4,
+          "drawdown": 5.6
+        },
+        {
+          "date_utc": "2026-04-29",
+          "trades": 1,
+          "wins": 1,
+          "equity": 94.2,
+          "drawdown": 4.8
+        },
+        {
+          "date_utc": "2026-04-30",
+          "trades": 4,
+          "wins": 1,
+          "equity": 92.0,
+          "drawdown": 7.0
+        },
+        {
+          "date_utc": "2026-05-01",
+          "trades": 13,
+          "wins": 2,
+          "equity": 82.6,
+          "drawdown": 16.4
+        },
+        {
+          "date_utc": "2026-05-02",
+          "trades": 27,
+          "wins": 24,
+          "equity": 98.8,
+          "drawdown": 0.2
+        },
+        {
+          "date_utc": "2026-05-03",
+          "trades": 8,
+          "wins": 7,
+          "equity": 103.4,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-04",
+          "trades": 0,
+          "wins": 0,
+          "equity": 103.4,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-05",
+          "trades": 16,
+          "wins": 4,
+          "equity": 94.6,
+          "drawdown": 10.4
+        },
+        {
+          "date_utc": "2026-05-06",
+          "trades": 1,
+          "wins": 1,
+          "equity": 95.4,
+          "drawdown": 9.6
+        },
+        {
+          "date_utc": "2026-05-07",
+          "trades": 4,
+          "wins": 4,
+          "equity": 98.6,
+          "drawdown": 6.4
+        },
+        {
+          "date_utc": "2026-05-08",
+          "trades": 12,
+          "wins": 8,
+          "equity": 101.0,
+          "drawdown": 4.0
+        },
+        {
+          "date_utc": "2026-05-09",
+          "trades": 10,
+          "wins": 8,
+          "equity": 105.4,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-10",
+          "trades": 0,
+          "wins": 0,
+          "equity": 105.4,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-11",
+          "trades": 0,
+          "wins": 0,
+          "equity": 105.4,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-12",
+          "trades": 0,
+          "wins": 0,
+          "equity": 105.4,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-13",
+          "trades": 4,
+          "wins": 2,
+          "equity": 105.0,
+          "drawdown": 0.4
+        },
+        {
+          "date_utc": "2026-05-14",
+          "trades": 12,
+          "wins": 3,
+          "equity": 98.4,
+          "drawdown": 7.0
+        },
+        {
+          "date_utc": "2026-05-15",
+          "trades": 12,
+          "wins": 10,
+          "equity": 104.4,
+          "drawdown": 1.0
+        },
+        {
+          "date_utc": "2026-05-16",
+          "trades": 48,
+          "wins": 23,
+          "equity": 97.8,
+          "drawdown": 10.4
+        },
+        {
+          "date_utc": "2026-05-17",
+          "trades": 18,
+          "wins": 13,
+          "equity": 103.2,
+          "drawdown": 5.0
+        },
+        {
+          "date_utc": "2026-05-18",
+          "trades": 25,
+          "wins": 12,
+          "equity": 99.8,
+          "drawdown": 8.4
+        },
+        {
+          "date_utc": "2026-05-19",
+          "trades": 1,
+          "wins": 1,
+          "equity": 100.6,
+          "drawdown": 7.6
+        },
+        {
+          "date_utc": "2026-05-20",
+          "trades": 2,
+          "wins": 1,
+          "equity": 100.4,
+          "drawdown": 7.8
+        },
+        {
+          "date_utc": "2026-05-21",
+          "trades": 0,
+          "wins": 0,
+          "equity": 100.4,
+          "drawdown": 7.8
+        },
+        {
+          "date_utc": "2026-05-22",
+          "trades": 18,
+          "wins": 11,
+          "equity": 102.2,
+          "drawdown": 6.0
+        },
+        {
+          "date_utc": "2026-05-23",
+          "trades": 54,
+          "wins": 30,
+          "equity": 102.2,
+          "drawdown": 10.8
+        },
+        {
+          "date_utc": "2026-05-24",
+          "trades": 1,
+          "wins": 1,
+          "equity": 103.0,
+          "drawdown": 10.0
+        },
+        {
+          "date_utc": "2026-05-25",
+          "trades": 0,
+          "wins": 0,
+          "equity": 103.0,
+          "drawdown": 10.0
+        },
+        {
+          "date_utc": "2026-05-26",
+          "trades": 6,
+          "wins": 1,
+          "equity": 98.8,
+          "drawdown": 14.2
+        },
+        {
+          "date_utc": "2026-05-27",
+          "trades": 16,
+          "wins": 8,
+          "equity": 97.2,
+          "drawdown": 15.8
+        },
+        {
+          "date_utc": "2026-05-28",
+          "trades": 3,
+          "wins": 3,
+          "equity": 99.6,
+          "drawdown": 13.4
+        },
+        {
+          "date_utc": "2026-05-29",
+          "trades": 14,
+          "wins": 8,
+          "equity": 100.0,
+          "drawdown": 13.0
+        },
+        {
+          "date_utc": "2026-05-30",
+          "trades": 27,
+          "wins": 15,
+          "equity": 100.0,
+          "drawdown": 13.0
+        },
+        {
+          "date_utc": "2026-05-31",
+          "trades": 7,
+          "wins": 6,
+          "equity": 103.8,
+          "drawdown": 9.2
+        },
+        {
+          "date_utc": "2026-06-01",
+          "trades": 8,
+          "wins": 4,
+          "equity": 103.0,
+          "drawdown": 10.0
+        },
+        {
+          "date_utc": "2026-06-02",
+          "trades": 5,
+          "wins": 0,
+          "equity": 98.0,
+          "drawdown": 15.0
+        },
+        {
+          "date_utc": "2026-06-03",
+          "trades": 0,
+          "wins": 0,
+          "equity": 98.0,
+          "drawdown": 15.0
+        },
+        {
+          "date_utc": "2026-06-04",
+          "trades": 16,
+          "wins": 6,
+          "equity": 92.8,
+          "drawdown": 20.2
+        },
+        {
+          "date_utc": "2026-06-05",
+          "trades": 2,
+          "wins": 2,
+          "equity": 94.4,
+          "drawdown": 18.6
+        },
+        {
+          "date_utc": "2026-06-06",
+          "trades": 14,
+          "wins": 8,
+          "equity": 94.8,
+          "drawdown": 18.2
+        },
+        {
+          "date_utc": "2026-06-07",
+          "trades": 20,
+          "wins": 8,
+          "equity": 89.2,
+          "drawdown": 23.8
+        },
+        {
+          "date_utc": "2026-06-08",
+          "trades": 5,
+          "wins": 4,
+          "equity": 91.4,
+          "drawdown": 21.6
+        },
+        {
+          "date_utc": "2026-06-09",
+          "trades": 2,
+          "wins": 2,
+          "equity": 93.0,
+          "drawdown": 20.0
+        },
+        {
+          "date_utc": "2026-06-10",
+          "trades": 3,
+          "wins": 3,
+          "equity": 95.4,
+          "drawdown": 17.6
+        }
+      ],
+      "feasible_candidates": 2
+    },
+    {
+      "symbol": "BTCUSDT",
+      "horizon_minutes": 30,
+      "payout": 0.85,
+      "status": "EVALUATED",
+      "rule": {
+        "lookback_days": 14,
+        "alpha_each_tail": 0.0065,
+        "training_wr": 0.6645987999593207,
+        "training_trades_per_day": 10.328781512605042
+      },
+      "holdout": {
+        "calendar_days": 161,
+        "bars": 231840,
+        "scored_bars": 231840,
+        "days_with_thresholds": 151,
+        "raw_signals": 3117,
+        "skipped_cap": 1507,
+        "skipped_end": 0,
+        "skipped_missing_expiry": 0,
+        "trades": 1610,
+        "wins": 985,
+        "long": 891,
+        "short": 719,
+        "ties": 0,
+        "trades_per_day": 10.0,
+        "win_rate": 0.6118012422360248,
+        "wilson95": [
+          0.5877570218719392,
+          0.6353132171731453
+        ],
+        "net_ev_per_stake": 0.13183229813664596,
+        "net_pnl_stakes": 212.24999999999687,
+        "max_drawdown_stakes": 58.85000000000019
+      },
+      "curve": [
+        {
+          "date_utc": "2026-01-01",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-02",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-03",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-04",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-05",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-06",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-07",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-08",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-09",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-10",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-11",
+          "trades": 5,
+          "wins": 5,
+          "equity": 4.25,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-12",
+          "trades": 1,
+          "wins": 1,
+          "equity": 5.1,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-13",
+          "trades": 0,
+          "wins": 0,
+          "equity": 5.1,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-14",
+          "trades": 1,
+          "wins": 1,
+          "equity": 5.95,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-15",
+          "trades": 16,
+          "wins": 15,
+          "equity": 17.7,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-16",
+          "trades": 19,
+          "wins": 13,
+          "equity": 22.75,
+          "drawdown": 3.0
+        },
+        {
+          "date_utc": "2026-01-17",
+          "trades": 62,
+          "wins": 38,
+          "equity": 31.05,
+          "drawdown": 5.35
+        },
+        {
+          "date_utc": "2026-01-18",
+          "trades": 14,
+          "wins": 9,
+          "equity": 33.7,
+          "drawdown": 2.7
+        },
+        {
+          "date_utc": "2026-01-19",
+          "trades": 0,
+          "wins": 0,
+          "equity": 33.7,
+          "drawdown": 2.7
+        },
+        {
+          "date_utc": "2026-01-20",
+          "trades": 4,
+          "wins": 1,
+          "equity": 31.55,
+          "drawdown": 4.85
+        },
+        {
+          "date_utc": "2026-01-21",
+          "trades": 0,
+          "wins": 0,
+          "equity": 31.55,
+          "drawdown": 4.85
+        },
+        {
+          "date_utc": "2026-01-22",
+          "trades": 5,
+          "wins": 5,
+          "equity": 35.8,
+          "drawdown": 0.6
+        },
+        {
+          "date_utc": "2026-01-23",
+          "trades": 7,
+          "wins": 6,
+          "equity": 39.9,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-24",
+          "trades": 43,
+          "wins": 25,
+          "equity": 43.15,
+          "drawdown": 2.65
+        },
+        {
+          "date_utc": "2026-01-25",
+          "trades": 26,
+          "wins": 13,
+          "equity": 41.2,
+          "drawdown": 4.75
+        },
+        {
+          "date_utc": "2026-01-26",
+          "trades": 0,
+          "wins": 0,
+          "equity": 41.2,
+          "drawdown": 4.75
+        },
+        {
+          "date_utc": "2026-01-27",
+          "trades": 4,
+          "wins": 4,
+          "equity": 44.6,
+          "drawdown": 1.35
+        },
+        {
+          "date_utc": "2026-01-28",
+          "trades": 1,
+          "wins": 1,
+          "equity": 45.45,
+          "drawdown": 0.5
+        },
+        {
+          "date_utc": "2026-01-29",
+          "trades": 6,
+          "wins": 6,
+          "equity": 50.55,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-30",
+          "trades": 17,
+          "wins": 9,
+          "equity": 50.2,
+          "drawdown": 0.35
+        },
+        {
+          "date_utc": "2026-01-31",
+          "trades": 10,
+          "wins": 4,
+          "equity": 47.6,
+          "drawdown": 3.3
+        },
+        {
+          "date_utc": "2026-02-01",
+          "trades": 12,
+          "wins": 12,
+          "equity": 57.8,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-02-02",
+          "trades": 5,
+          "wins": 5,
+          "equity": 62.05,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-02-03",
+          "trades": 7,
+          "wins": 6,
+          "equity": 66.15,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-02-04",
+          "trades": 5,
+          "wins": 4,
+          "equity": 68.55,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-02-05",
+          "trades": 6,
+          "wins": 4,
+          "equity": 69.95,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-02-06",
+          "trades": 27,
+          "wins": 17,
+          "equity": 74.4,
+          "drawdown": 3.75
+        },
+        {
+          "date_utc": "2026-02-07",
+          "trades": 29,
+          "wins": 12,
+          "equity": 67.6,
+          "drawdown": 10.55
+        },
+        {
+          "date_utc": "2026-02-08",
+          "trades": 17,
+          "wins": 7,
+          "equity": 63.55,
+          "drawdown": 14.6
+        },
+        {
+          "date_utc": "2026-02-09",
+          "trades": 2,
+          "wins": 2,
+          "equity": 65.25,
+          "drawdown": 12.9
+        },
+        {
+          "date_utc": "2026-02-10",
+          "trades": 2,
+          "wins": 2,
+          "equity": 66.95,
+          "drawdown": 11.2
+        },
+        {
+          "date_utc": "2026-02-11",
+          "trades": 5,
+          "wins": 2,
+          "equity": 65.65,
+          "drawdown": 12.5
+        },
+        {
+          "date_utc": "2026-02-12",
+          "trades": 8,
+          "wins": 8,
+          "equity": 72.45,
+          "drawdown": 5.7
+        },
+        {
+          "date_utc": "2026-02-13",
+          "trades": 0,
+          "wins": 0,
+          "equity": 72.45,
+          "drawdown": 5.7
+        },
+        {
+          "date_utc": "2026-02-14",
+          "trades": 49,
+          "wins": 16,
+          "equity": 53.05,
+          "drawdown": 25.1
+        },
+        {
+          "date_utc": "2026-02-15",
+          "trades": 3,
+          "wins": 3,
+          "equity": 55.6,
+          "drawdown": 22.55
+        },
+        {
+          "date_utc": "2026-02-16",
+          "trades": 0,
+          "wins": 0,
+          "equity": 55.6,
+          "drawdown": 22.55
+        },
+        {
+          "date_utc": "2026-02-17",
+          "trades": 0,
+          "wins": 0,
+          "equity": 55.6,
+          "drawdown": 22.55
+        },
+        {
+          "date_utc": "2026-02-18",
+          "trades": 6,
+          "wins": 3,
+          "equity": 55.15,
+          "drawdown": 23.0
+        },
+        {
+          "date_utc": "2026-02-19",
+          "trades": 0,
+          "wins": 0,
+          "equity": 55.15,
+          "drawdown": 23.0
+        },
+        {
+          "date_utc": "2026-02-20",
+          "trades": 5,
+          "wins": 2,
+          "equity": 53.85,
+          "drawdown": 24.3
+        },
+        {
+          "date_utc": "2026-02-21",
+          "trades": 26,
+          "wins": 18,
+          "equity": 61.15,
+          "drawdown": 17.0
+        },
+        {
+          "date_utc": "2026-02-22",
+          "trades": 3,
+          "wins": 2,
+          "equity": 61.85,
+          "drawdown": 16.3
+        },
+        {
+          "date_utc": "2026-02-23",
+          "trades": 0,
+          "wins": 0,
+          "equity": 61.85,
+          "drawdown": 16.3
+        },
+        {
+          "date_utc": "2026-02-24",
+          "trades": 0,
+          "wins": 0,
+          "equity": 61.85,
+          "drawdown": 16.3
+        },
+        {
+          "date_utc": "2026-02-25",
+          "trades": 2,
+          "wins": 2,
+          "equity": 63.55,
+          "drawdown": 14.6
+        },
+        {
+          "date_utc": "2026-02-26",
+          "trades": 5,
+          "wins": 5,
+          "equity": 67.8,
+          "drawdown": 10.35
+        },
+        {
+          "date_utc": "2026-02-27",
+          "trades": 45,
+          "wins": 29,
+          "equity": 76.45,
+          "drawdown": 1.7
+        },
+        {
+          "date_utc": "2026-02-28",
+          "trades": 28,
+          "wins": 10,
+          "equity": 66.95,
+          "drawdown": 11.2
+        },
+        {
+          "date_utc": "2026-03-01",
+          "trades": 0,
+          "wins": 0,
+          "equity": 66.95,
+          "drawdown": 11.2
+        },
+        {
+          "date_utc": "2026-03-02",
+          "trades": 0,
+          "wins": 0,
+          "equity": 66.95,
+          "drawdown": 11.2
+        },
+        {
+          "date_utc": "2026-03-03",
+          "trades": 0,
+          "wins": 0,
+          "equity": 66.95,
+          "drawdown": 11.2
+        },
+        {
+          "date_utc": "2026-03-04",
+          "trades": 1,
+          "wins": 1,
+          "equity": 67.8,
+          "drawdown": 10.35
+        },
+        {
+          "date_utc": "2026-03-05",
+          "trades": 6,
+          "wins": 6,
+          "equity": 72.9,
+          "drawdown": 5.25
+        },
+        {
+          "date_utc": "2026-03-06",
+          "trades": 29,
+          "wins": 19,
+          "equity": 79.05,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-07",
+          "trades": 34,
+          "wins": 28,
+          "equity": 96.85,
+          "drawdown": 1.3
+        },
+        {
+          "date_utc": "2026-03-08",
+          "trades": 22,
+          "wins": 10,
+          "equity": 93.35,
+          "drawdown": 4.8
+        },
+        {
+          "date_utc": "2026-03-09",
+          "trades": 0,
+          "wins": 0,
+          "equity": 93.35,
+          "drawdown": 4.8
+        },
+        {
+          "date_utc": "2026-03-10",
+          "trades": 3,
+          "wins": 3,
+          "equity": 95.9,
+          "drawdown": 2.25
+        },
+        {
+          "date_utc": "2026-03-11",
+          "trades": 0,
+          "wins": 0,
+          "equity": 95.9,
+          "drawdown": 2.25
+        },
+        {
+          "date_utc": "2026-03-12",
+          "trades": 5,
+          "wins": 0,
+          "equity": 90.9,
+          "drawdown": 7.25
+        },
+        {
+          "date_utc": "2026-03-13",
+          "trades": 18,
+          "wins": 4,
+          "equity": 80.3,
+          "drawdown": 17.85
+        },
+        {
+          "date_utc": "2026-03-14",
+          "trades": 44,
+          "wins": 32,
+          "equity": 95.5,
+          "drawdown": 3.0
+        },
+        {
+          "date_utc": "2026-03-15",
+          "trades": 10,
+          "wins": 3,
+          "equity": 91.05,
+          "drawdown": 7.45
+        },
+        {
+          "date_utc": "2026-03-16",
+          "trades": 4,
+          "wins": 4,
+          "equity": 94.45,
+          "drawdown": 4.05
+        },
+        {
+          "date_utc": "2026-03-17",
+          "trades": 1,
+          "wins": 1,
+          "equity": 95.3,
+          "drawdown": 3.2
+        },
+        {
+          "date_utc": "2026-03-18",
+          "trades": 5,
+          "wins": 4,
+          "equity": 97.7,
+          "drawdown": 1.0
+        },
+        {
+          "date_utc": "2026-03-19",
+          "trades": 9,
+          "wins": 8,
+          "equity": 103.5,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-20",
+          "trades": 18,
+          "wins": 13,
+          "equity": 109.55,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-21",
+          "trades": 31,
+          "wins": 22,
+          "equity": 119.25,
+          "drawdown": 4.3
+        },
+        {
+          "date_utc": "2026-03-22",
+          "trades": 13,
+          "wins": 6,
+          "equity": 117.35,
+          "drawdown": 6.2
+        },
+        {
+          "date_utc": "2026-03-23",
+          "trades": 0,
+          "wins": 0,
+          "equity": 117.35,
+          "drawdown": 6.2
+        },
+        {
+          "date_utc": "2026-03-24",
+          "trades": 0,
+          "wins": 0,
+          "equity": 117.35,
+          "drawdown": 6.2
+        },
+        {
+          "date_utc": "2026-03-25",
+          "trades": 0,
+          "wins": 0,
+          "equity": 117.35,
+          "drawdown": 6.2
+        },
+        {
+          "date_utc": "2026-03-26",
+          "trades": 6,
+          "wins": 4,
+          "equity": 118.75,
+          "drawdown": 4.8
+        },
+        {
+          "date_utc": "2026-03-27",
+          "trades": 15,
+          "wins": 10,
+          "equity": 122.25,
+          "drawdown": 1.3
+        },
+        {
+          "date_utc": "2026-03-28",
+          "trades": 57,
+          "wins": 38,
+          "equity": 135.55,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-29",
+          "trades": 1,
+          "wins": 1,
+          "equity": 136.4,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-30",
+          "trades": 0,
+          "wins": 0,
+          "equity": 136.4,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-31",
+          "trades": 5,
+          "wins": 0,
+          "equity": 131.4,
+          "drawdown": 5.0
+        },
+        {
+          "date_utc": "2026-04-01",
+          "trades": 0,
+          "wins": 0,
+          "equity": 131.4,
+          "drawdown": 5.0
+        },
+        {
+          "date_utc": "2026-04-02",
+          "trades": 17,
+          "wins": 5,
+          "equity": 123.65,
+          "drawdown": 12.75
+        },
+        {
+          "date_utc": "2026-04-03",
+          "trades": 1,
+          "wins": 1,
+          "equity": 124.5,
+          "drawdown": 11.9
+        },
+        {
+          "date_utc": "2026-04-04",
+          "trades": 24,
+          "wins": 17,
+          "equity": 131.95,
+          "drawdown": 4.45
+        },
+        {
+          "date_utc": "2026-04-05",
+          "trades": 9,
+          "wins": 4,
+          "equity": 130.35,
+          "drawdown": 6.05
+        },
+        {
+          "date_utc": "2026-04-06",
+          "trades": 0,
+          "wins": 0,
+          "equity": 130.35,
+          "drawdown": 6.05
+        },
+        {
+          "date_utc": "2026-04-07",
+          "trades": 10,
+          "wins": 9,
+          "equity": 137.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-08",
+          "trades": 0,
+          "wins": 0,
+          "equity": 137.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-09",
+          "trades": 3,
+          "wins": 2,
+          "equity": 137.7,
+          "drawdown": 1.0
+        },
+        {
+          "date_utc": "2026-04-10",
+          "trades": 3,
+          "wins": 3,
+          "equity": 140.25,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-11",
+          "trades": 26,
+          "wins": 26,
+          "equity": 162.35,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-12",
+          "trades": 31,
+          "wins": 19,
+          "equity": 166.5,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-13",
+          "trades": 0,
+          "wins": 0,
+          "equity": 166.5,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-14",
+          "trades": 0,
+          "wins": 0,
+          "equity": 166.5,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-15",
+          "trades": 6,
+          "wins": 6,
+          "equity": 171.6,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-16",
+          "trades": 2,
+          "wins": 2,
+          "equity": 173.3,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-17",
+          "trades": 12,
+          "wins": 12,
+          "equity": 183.5,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-18",
+          "trades": 64,
+          "wins": 35,
+          "equity": 184.25,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-19",
+          "trades": 25,
+          "wins": 19,
+          "equity": 194.4,
+          "drawdown": 2.3
+        },
+        {
+          "date_utc": "2026-04-20",
+          "trades": 1,
+          "wins": 1,
+          "equity": 195.25,
+          "drawdown": 1.45
+        },
+        {
+          "date_utc": "2026-04-21",
+          "trades": 1,
+          "wins": 1,
+          "equity": 196.1,
+          "drawdown": 0.6
+        },
+        {
+          "date_utc": "2026-04-22",
+          "trades": 0,
+          "wins": 0,
+          "equity": 196.1,
+          "drawdown": 0.6
+        },
+        {
+          "date_utc": "2026-04-23",
+          "trades": 8,
+          "wins": 3,
+          "equity": 193.65,
+          "drawdown": 3.05
+        },
+        {
+          "date_utc": "2026-04-24",
+          "trades": 8,
+          "wins": 7,
+          "equity": 198.6,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-25",
+          "trades": 48,
+          "wins": 34,
+          "equity": 213.5,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-26",
+          "trades": 7,
+          "wins": 5,
+          "equity": 215.75,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-27",
+          "trades": 0,
+          "wins": 0,
+          "equity": 215.75,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-28",
+          "trades": 0,
+          "wins": 0,
+          "equity": 215.75,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-29",
+          "trades": 0,
+          "wins": 0,
+          "equity": 215.75,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-30",
+          "trades": 7,
+          "wins": 7,
+          "equity": 221.7,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-01",
+          "trades": 10,
+          "wins": 3,
+          "equity": 217.25,
+          "drawdown": 5.3
+        },
+        {
+          "date_utc": "2026-05-02",
+          "trades": 56,
+          "wins": 34,
+          "equity": 224.15,
+          "drawdown": 3.15
+        },
+        {
+          "date_utc": "2026-05-03",
+          "trades": 20,
+          "wins": 19,
+          "equity": 239.3,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-04",
+          "trades": 0,
+          "wins": 0,
+          "equity": 239.3,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-05",
+          "trades": 8,
+          "wins": 2,
+          "equity": 235.0,
+          "drawdown": 4.3
+        },
+        {
+          "date_utc": "2026-05-06",
+          "trades": 1,
+          "wins": 1,
+          "equity": 235.85,
+          "drawdown": 3.45
+        },
+        {
+          "date_utc": "2026-05-07",
+          "trades": 16,
+          "wins": 16,
+          "equity": 249.45,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-08",
+          "trades": 8,
+          "wins": 7,
+          "equity": 254.4,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-09",
+          "trades": 25,
+          "wins": 15,
+          "equity": 257.15,
+          "drawdown": 3.45
+        },
+        {
+          "date_utc": "2026-05-10",
+          "trades": 3,
+          "wins": 0,
+          "equity": 254.15,
+          "drawdown": 6.45
+        },
+        {
+          "date_utc": "2026-05-11",
+          "trades": 0,
+          "wins": 0,
+          "equity": 254.15,
+          "drawdown": 6.45
+        },
+        {
+          "date_utc": "2026-05-12",
+          "trades": 0,
+          "wins": 0,
+          "equity": 254.15,
+          "drawdown": 6.45
+        },
+        {
+          "date_utc": "2026-05-13",
+          "trades": 3,
+          "wins": 3,
+          "equity": 256.7,
+          "drawdown": 3.9
+        },
+        {
+          "date_utc": "2026-05-14",
+          "trades": 7,
+          "wins": 3,
+          "equity": 255.25,
+          "drawdown": 5.35
+        },
+        {
+          "date_utc": "2026-05-15",
+          "trades": 16,
+          "wins": 10,
+          "equity": 257.75,
+          "drawdown": 3.15
+        },
+        {
+          "date_utc": "2026-05-16",
+          "trades": 38,
+          "wins": 15,
+          "equity": 247.5,
+          "drawdown": 13.4
+        },
+        {
+          "date_utc": "2026-05-17",
+          "trades": 12,
+          "wins": 12,
+          "equity": 257.7,
+          "drawdown": 3.2
+        },
+        {
+          "date_utc": "2026-05-18",
+          "trades": 13,
+          "wins": 3,
+          "equity": 250.25,
+          "drawdown": 10.65
+        },
+        {
+          "date_utc": "2026-05-19",
+          "trades": 0,
+          "wins": 0,
+          "equity": 250.25,
+          "drawdown": 10.65
+        },
+        {
+          "date_utc": "2026-05-20",
+          "trades": 1,
+          "wins": 1,
+          "equity": 251.1,
+          "drawdown": 9.8
+        },
+        {
+          "date_utc": "2026-05-21",
+          "trades": 3,
+          "wins": 3,
+          "equity": 253.65,
+          "drawdown": 7.25
+        },
+        {
+          "date_utc": "2026-05-22",
+          "trades": 23,
+          "wins": 10,
+          "equity": 249.15,
+          "drawdown": 11.75
+        },
+        {
+          "date_utc": "2026-05-23",
+          "trades": 57,
+          "wins": 9,
+          "equity": 208.8,
+          "drawdown": 52.1
+        },
+        {
+          "date_utc": "2026-05-24",
+          "trades": 0,
+          "wins": 0,
+          "equity": 208.8,
+          "drawdown": 52.1
+        },
+        {
+          "date_utc": "2026-05-25",
+          "trades": 0,
+          "wins": 0,
+          "equity": 208.8,
+          "drawdown": 52.1
+        },
+        {
+          "date_utc": "2026-05-26",
+          "trades": 0,
+          "wins": 0,
+          "equity": 208.8,
+          "drawdown": 52.1
+        },
+        {
+          "date_utc": "2026-05-27",
+          "trades": 7,
+          "wins": 2,
+          "equity": 205.5,
+          "drawdown": 55.4
+        },
+        {
+          "date_utc": "2026-05-28",
+          "trades": 1,
+          "wins": 1,
+          "equity": 206.35,
+          "drawdown": 54.55
+        },
+        {
+          "date_utc": "2026-05-29",
+          "trades": 0,
+          "wins": 0,
+          "equity": 206.35,
+          "drawdown": 54.55
+        },
+        {
+          "date_utc": "2026-05-30",
+          "trades": 38,
+          "wins": 23,
+          "equity": 210.9,
+          "drawdown": 50.0
+        },
+        {
+          "date_utc": "2026-05-31",
+          "trades": 5,
+          "wins": 2,
+          "equity": 209.6,
+          "drawdown": 51.3
+        },
+        {
+          "date_utc": "2026-06-01",
+          "trades": 7,
+          "wins": 5,
+          "equity": 211.85,
+          "drawdown": 49.05
+        },
+        {
+          "date_utc": "2026-06-02",
+          "trades": 7,
+          "wins": 2,
+          "equity": 208.55,
+          "drawdown": 52.35
+        },
+        {
+          "date_utc": "2026-06-03",
+          "trades": 3,
+          "wins": 2,
+          "equity": 209.25,
+          "drawdown": 51.65
+        },
+        {
+          "date_utc": "2026-06-04",
+          "trades": 11,
+          "wins": 6,
+          "equity": 209.35,
+          "drawdown": 51.55
+        },
+        {
+          "date_utc": "2026-06-05",
+          "trades": 7,
+          "wins": 6,
+          "equity": 213.45,
+          "drawdown": 47.45
+        },
+        {
+          "date_utc": "2026-06-06",
+          "trades": 12,
+          "wins": 6,
+          "equity": 212.55,
+          "drawdown": 48.35
+        },
+        {
+          "date_utc": "2026-06-07",
+          "trades": 3,
+          "wins": 1,
+          "equity": 211.4,
+          "drawdown": 49.5
+        },
+        {
+          "date_utc": "2026-06-08",
+          "trades": 0,
+          "wins": 0,
+          "equity": 211.4,
+          "drawdown": 49.5
+        },
+        {
+          "date_utc": "2026-06-09",
+          "trades": 0,
+          "wins": 0,
+          "equity": 211.4,
+          "drawdown": 49.5
+        },
+        {
+          "date_utc": "2026-06-10",
+          "trades": 1,
+          "wins": 1,
+          "equity": 212.25,
+          "drawdown": 48.65
+        }
+      ],
+      "feasible_candidates": 1
+    },
+    {
+      "symbol": "ETHUSDT",
+      "horizon_minutes": 10,
+      "payout": 0.8,
+      "status": "EVALUATED",
+      "rule": {
+        "lookback_days": 14,
+        "alpha_each_tail": 0.0041396926268129205,
+        "training_wr": 0.658392101551481,
+        "training_trades_per_day": 11.171218487394958
+      },
+      "holdout": {
+        "calendar_days": 161,
+        "bars": 231840,
+        "scored_bars": 231840,
+        "days_with_thresholds": 151,
+        "raw_signals": 1902,
+        "skipped_cap": 193,
+        "skipped_end": 0,
+        "skipped_missing_expiry": 0,
+        "trades": 1709,
+        "wins": 1057,
+        "long": 837,
+        "short": 872,
+        "ties": 0,
+        "trades_per_day": 10.614906832298137,
+        "win_rate": 0.6184903452311293,
+        "wilson95": [
+          0.595218782422746,
+          0.6412304218596201
+        ],
+        "net_ev_per_stake": 0.11328262141603275,
+        "net_pnl_stakes": 193.60000000000116,
+        "max_drawdown_stakes": 41.00000000000027
+      },
+      "curve": [
+        {
+          "date_utc": "2026-01-01",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-02",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-03",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-04",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-05",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-06",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-07",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-08",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-09",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-10",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-11",
+          "trades": 1,
+          "wins": 1,
+          "equity": 0.8,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-12",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.8,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-13",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.8,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-14",
+          "trades": 7,
+          "wins": 6,
+          "equity": 4.6,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-15",
+          "trades": 18,
+          "wins": 13,
+          "equity": 10.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-16",
+          "trades": 27,
+          "wins": 18,
+          "equity": 15.4,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-17",
+          "trades": 45,
+          "wins": 32,
+          "equity": 28.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-18",
+          "trades": 6,
+          "wins": 5,
+          "equity": 31.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-19",
+          "trades": 2,
+          "wins": 2,
+          "equity": 32.6,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-20",
+          "trades": 16,
+          "wins": 12,
+          "equity": 38.2,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-21",
+          "trades": 17,
+          "wins": 7,
+          "equity": 33.8,
+          "drawdown": 7.6
+        },
+        {
+          "date_utc": "2026-01-22",
+          "trades": 2,
+          "wins": 2,
+          "equity": 35.4,
+          "drawdown": 6.0
+        },
+        {
+          "date_utc": "2026-01-23",
+          "trades": 4,
+          "wins": 4,
+          "equity": 38.6,
+          "drawdown": 2.8
+        },
+        {
+          "date_utc": "2026-01-24",
+          "trades": 26,
+          "wins": 24,
+          "equity": 55.8,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-25",
+          "trades": 28,
+          "wins": 17,
+          "equity": 58.4,
+          "drawdown": 0.8
+        },
+        {
+          "date_utc": "2026-01-26",
+          "trades": 0,
+          "wins": 0,
+          "equity": 58.4,
+          "drawdown": 0.8
+        },
+        {
+          "date_utc": "2026-01-27",
+          "trades": 11,
+          "wins": 7,
+          "equity": 60.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-28",
+          "trades": 11,
+          "wins": 7,
+          "equity": 61.6,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-29",
+          "trades": 5,
+          "wins": 4,
+          "equity": 63.8,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-30",
+          "trades": 19,
+          "wins": 15,
+          "equity": 71.8,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-31",
+          "trades": 34,
+          "wins": 23,
+          "equity": 79.2,
+          "drawdown": 4.4
+        },
+        {
+          "date_utc": "2026-02-01",
+          "trades": 6,
+          "wins": 2,
+          "equity": 76.8,
+          "drawdown": 6.8
+        },
+        {
+          "date_utc": "2026-02-02",
+          "trades": 10,
+          "wins": 8,
+          "equity": 81.2,
+          "drawdown": 2.4
+        },
+        {
+          "date_utc": "2026-02-03",
+          "trades": 2,
+          "wins": 1,
+          "equity": 81.0,
+          "drawdown": 2.6
+        },
+        {
+          "date_utc": "2026-02-04",
+          "trades": 6,
+          "wins": 6,
+          "equity": 85.8,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-02-05",
+          "trades": 0,
+          "wins": 0,
+          "equity": 85.8,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-02-06",
+          "trades": 18,
+          "wins": 11,
+          "equity": 87.6,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-02-07",
+          "trades": 44,
+          "wins": 13,
+          "equity": 67.0,
+          "drawdown": 20.6
+        },
+        {
+          "date_utc": "2026-02-08",
+          "trades": 5,
+          "wins": 4,
+          "equity": 69.2,
+          "drawdown": 18.4
+        },
+        {
+          "date_utc": "2026-02-09",
+          "trades": 0,
+          "wins": 0,
+          "equity": 69.2,
+          "drawdown": 18.4
+        },
+        {
+          "date_utc": "2026-02-10",
+          "trades": 2,
+          "wins": 2,
+          "equity": 70.8,
+          "drawdown": 16.8
+        },
+        {
+          "date_utc": "2026-02-11",
+          "trades": 11,
+          "wins": 9,
+          "equity": 76.0,
+          "drawdown": 11.6
+        },
+        {
+          "date_utc": "2026-02-12",
+          "trades": 7,
+          "wins": 7,
+          "equity": 81.6,
+          "drawdown": 6.0
+        },
+        {
+          "date_utc": "2026-02-13",
+          "trades": 1,
+          "wins": 1,
+          "equity": 82.4,
+          "drawdown": 5.2
+        },
+        {
+          "date_utc": "2026-02-14",
+          "trades": 66,
+          "wins": 25,
+          "equity": 61.4,
+          "drawdown": 26.2
+        },
+        {
+          "date_utc": "2026-02-15",
+          "trades": 26,
+          "wins": 9,
+          "equity": 51.6,
+          "drawdown": 36.0
+        },
+        {
+          "date_utc": "2026-02-16",
+          "trades": 2,
+          "wins": 2,
+          "equity": 53.2,
+          "drawdown": 34.4
+        },
+        {
+          "date_utc": "2026-02-17",
+          "trades": 0,
+          "wins": 0,
+          "equity": 53.2,
+          "drawdown": 34.4
+        },
+        {
+          "date_utc": "2026-02-18",
+          "trades": 3,
+          "wins": 0,
+          "equity": 50.2,
+          "drawdown": 37.4
+        },
+        {
+          "date_utc": "2026-02-19",
+          "trades": 3,
+          "wins": 2,
+          "equity": 50.8,
+          "drawdown": 36.8
+        },
+        {
+          "date_utc": "2026-02-20",
+          "trades": 9,
+          "wins": 4,
+          "equity": 49.0,
+          "drawdown": 38.6
+        },
+        {
+          "date_utc": "2026-02-21",
+          "trades": 34,
+          "wins": 18,
+          "equity": 47.4,
+          "drawdown": 40.2
+        },
+        {
+          "date_utc": "2026-02-22",
+          "trades": 6,
+          "wins": 5,
+          "equity": 50.4,
+          "drawdown": 37.2
+        },
+        {
+          "date_utc": "2026-02-23",
+          "trades": 0,
+          "wins": 0,
+          "equity": 50.4,
+          "drawdown": 37.2
+        },
+        {
+          "date_utc": "2026-02-24",
+          "trades": 6,
+          "wins": 4,
+          "equity": 51.6,
+          "drawdown": 36.0
+        },
+        {
+          "date_utc": "2026-02-25",
+          "trades": 1,
+          "wins": 1,
+          "equity": 52.4,
+          "drawdown": 35.2
+        },
+        {
+          "date_utc": "2026-02-26",
+          "trades": 0,
+          "wins": 0,
+          "equity": 52.4,
+          "drawdown": 35.2
+        },
+        {
+          "date_utc": "2026-02-27",
+          "trades": 11,
+          "wins": 7,
+          "equity": 54.0,
+          "drawdown": 33.6
+        },
+        {
+          "date_utc": "2026-02-28",
+          "trades": 27,
+          "wins": 17,
+          "equity": 57.6,
+          "drawdown": 30.0
+        },
+        {
+          "date_utc": "2026-03-01",
+          "trades": 5,
+          "wins": 4,
+          "equity": 59.8,
+          "drawdown": 27.8
+        },
+        {
+          "date_utc": "2026-03-02",
+          "trades": 1,
+          "wins": 1,
+          "equity": 60.6,
+          "drawdown": 27.0
+        },
+        {
+          "date_utc": "2026-03-03",
+          "trades": 7,
+          "wins": 3,
+          "equity": 59.0,
+          "drawdown": 28.6
+        },
+        {
+          "date_utc": "2026-03-04",
+          "trades": 9,
+          "wins": 8,
+          "equity": 64.4,
+          "drawdown": 23.2
+        },
+        {
+          "date_utc": "2026-03-05",
+          "trades": 10,
+          "wins": 5,
+          "equity": 63.4,
+          "drawdown": 24.2
+        },
+        {
+          "date_utc": "2026-03-06",
+          "trades": 15,
+          "wins": 7,
+          "equity": 61.0,
+          "drawdown": 26.6
+        },
+        {
+          "date_utc": "2026-03-07",
+          "trades": 37,
+          "wins": 27,
+          "equity": 72.6,
+          "drawdown": 15.0
+        },
+        {
+          "date_utc": "2026-03-08",
+          "trades": 18,
+          "wins": 9,
+          "equity": 70.8,
+          "drawdown": 16.8
+        },
+        {
+          "date_utc": "2026-03-09",
+          "trades": 5,
+          "wins": 2,
+          "equity": 69.4,
+          "drawdown": 18.2
+        },
+        {
+          "date_utc": "2026-03-10",
+          "trades": 4,
+          "wins": 2,
+          "equity": 69.0,
+          "drawdown": 18.6
+        },
+        {
+          "date_utc": "2026-03-11",
+          "trades": 3,
+          "wins": 1,
+          "equity": 67.8,
+          "drawdown": 19.8
+        },
+        {
+          "date_utc": "2026-03-12",
+          "trades": 3,
+          "wins": 1,
+          "equity": 66.6,
+          "drawdown": 21.0
+        },
+        {
+          "date_utc": "2026-03-13",
+          "trades": 19,
+          "wins": 7,
+          "equity": 60.2,
+          "drawdown": 27.4
+        },
+        {
+          "date_utc": "2026-03-14",
+          "trades": 32,
+          "wins": 18,
+          "equity": 60.6,
+          "drawdown": 27.0
+        },
+        {
+          "date_utc": "2026-03-15",
+          "trades": 8,
+          "wins": 5,
+          "equity": 61.6,
+          "drawdown": 26.0
+        },
+        {
+          "date_utc": "2026-03-16",
+          "trades": 9,
+          "wins": 8,
+          "equity": 67.0,
+          "drawdown": 20.6
+        },
+        {
+          "date_utc": "2026-03-17",
+          "trades": 0,
+          "wins": 0,
+          "equity": 67.0,
+          "drawdown": 20.6
+        },
+        {
+          "date_utc": "2026-03-18",
+          "trades": 7,
+          "wins": 2,
+          "equity": 63.6,
+          "drawdown": 24.0
+        },
+        {
+          "date_utc": "2026-03-19",
+          "trades": 0,
+          "wins": 0,
+          "equity": 63.6,
+          "drawdown": 24.0
+        },
+        {
+          "date_utc": "2026-03-20",
+          "trades": 16,
+          "wins": 10,
+          "equity": 65.6,
+          "drawdown": 22.0
+        },
+        {
+          "date_utc": "2026-03-21",
+          "trades": 27,
+          "wins": 20,
+          "equity": 74.6,
+          "drawdown": 13.0
+        },
+        {
+          "date_utc": "2026-03-22",
+          "trades": 12,
+          "wins": 6,
+          "equity": 73.4,
+          "drawdown": 14.2
+        },
+        {
+          "date_utc": "2026-03-23",
+          "trades": 1,
+          "wins": 1,
+          "equity": 74.2,
+          "drawdown": 13.4
+        },
+        {
+          "date_utc": "2026-03-24",
+          "trades": 0,
+          "wins": 0,
+          "equity": 74.2,
+          "drawdown": 13.4
+        },
+        {
+          "date_utc": "2026-03-25",
+          "trades": 2,
+          "wins": 2,
+          "equity": 75.8,
+          "drawdown": 11.8
+        },
+        {
+          "date_utc": "2026-03-26",
+          "trades": 12,
+          "wins": 6,
+          "equity": 74.6,
+          "drawdown": 13.0
+        },
+        {
+          "date_utc": "2026-03-27",
+          "trades": 1,
+          "wins": 0,
+          "equity": 73.6,
+          "drawdown": 14.0
+        },
+        {
+          "date_utc": "2026-03-28",
+          "trades": 44,
+          "wins": 31,
+          "equity": 85.4,
+          "drawdown": 2.2
+        },
+        {
+          "date_utc": "2026-03-29",
+          "trades": 8,
+          "wins": 7,
+          "equity": 90.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-30",
+          "trades": 2,
+          "wins": 2,
+          "equity": 91.6,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-31",
+          "trades": 9,
+          "wins": 9,
+          "equity": 98.8,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-01",
+          "trades": 0,
+          "wins": 0,
+          "equity": 98.8,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-02",
+          "trades": 4,
+          "wins": 3,
+          "equity": 100.2,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-03",
+          "trades": 0,
+          "wins": 0,
+          "equity": 100.2,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-04",
+          "trades": 19,
+          "wins": 16,
+          "equity": 110.0,
+          "drawdown": 0.2
+        },
+        {
+          "date_utc": "2026-04-05",
+          "trades": 34,
+          "wins": 17,
+          "equity": 106.6,
+          "drawdown": 8.2
+        },
+        {
+          "date_utc": "2026-04-06",
+          "trades": 1,
+          "wins": 0,
+          "equity": 105.6,
+          "drawdown": 9.2
+        },
+        {
+          "date_utc": "2026-04-07",
+          "trades": 0,
+          "wins": 0,
+          "equity": 105.6,
+          "drawdown": 9.2
+        },
+        {
+          "date_utc": "2026-04-08",
+          "trades": 8,
+          "wins": 6,
+          "equity": 108.4,
+          "drawdown": 6.4
+        },
+        {
+          "date_utc": "2026-04-09",
+          "trades": 2,
+          "wins": 1,
+          "equity": 108.2,
+          "drawdown": 6.6
+        },
+        {
+          "date_utc": "2026-04-10",
+          "trades": 16,
+          "wins": 5,
+          "equity": 101.2,
+          "drawdown": 13.6
+        },
+        {
+          "date_utc": "2026-04-11",
+          "trades": 32,
+          "wins": 26,
+          "equity": 116.0,
+          "drawdown": 2.0
+        },
+        {
+          "date_utc": "2026-04-12",
+          "trades": 16,
+          "wins": 6,
+          "equity": 110.8,
+          "drawdown": 7.2
+        },
+        {
+          "date_utc": "2026-04-13",
+          "trades": 7,
+          "wins": 3,
+          "equity": 109.2,
+          "drawdown": 8.8
+        },
+        {
+          "date_utc": "2026-04-14",
+          "trades": 7,
+          "wins": 5,
+          "equity": 111.2,
+          "drawdown": 6.8
+        },
+        {
+          "date_utc": "2026-04-15",
+          "trades": 10,
+          "wins": 10,
+          "equity": 119.2,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-16",
+          "trades": 14,
+          "wins": 9,
+          "equity": 121.4,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-17",
+          "trades": 16,
+          "wins": 8,
+          "equity": 119.8,
+          "drawdown": 3.0
+        },
+        {
+          "date_utc": "2026-04-18",
+          "trades": 23,
+          "wins": 12,
+          "equity": 118.4,
+          "drawdown": 4.4
+        },
+        {
+          "date_utc": "2026-04-19",
+          "trades": 23,
+          "wins": 11,
+          "equity": 115.2,
+          "drawdown": 7.6
+        },
+        {
+          "date_utc": "2026-04-20",
+          "trades": 1,
+          "wins": 1,
+          "equity": 116.0,
+          "drawdown": 6.8
+        },
+        {
+          "date_utc": "2026-04-21",
+          "trades": 6,
+          "wins": 6,
+          "equity": 120.8,
+          "drawdown": 2.0
+        },
+        {
+          "date_utc": "2026-04-22",
+          "trades": 0,
+          "wins": 0,
+          "equity": 120.8,
+          "drawdown": 2.0
+        },
+        {
+          "date_utc": "2026-04-23",
+          "trades": 9,
+          "wins": 3,
+          "equity": 117.2,
+          "drawdown": 5.6
+        },
+        {
+          "date_utc": "2026-04-24",
+          "trades": 24,
+          "wins": 11,
+          "equity": 113.0,
+          "drawdown": 9.8
+        },
+        {
+          "date_utc": "2026-04-25",
+          "trades": 23,
+          "wins": 16,
+          "equity": 118.8,
+          "drawdown": 4.0
+        },
+        {
+          "date_utc": "2026-04-26",
+          "trades": 10,
+          "wins": 6,
+          "equity": 119.6,
+          "drawdown": 3.2
+        },
+        {
+          "date_utc": "2026-04-27",
+          "trades": 0,
+          "wins": 0,
+          "equity": 119.6,
+          "drawdown": 3.2
+        },
+        {
+          "date_utc": "2026-04-28",
+          "trades": 4,
+          "wins": 3,
+          "equity": 121.0,
+          "drawdown": 1.8
+        },
+        {
+          "date_utc": "2026-04-29",
+          "trades": 2,
+          "wins": 0,
+          "equity": 119.0,
+          "drawdown": 3.8
+        },
+        {
+          "date_utc": "2026-04-30",
+          "trades": 5,
+          "wins": 2,
+          "equity": 117.6,
+          "drawdown": 5.2
+        },
+        {
+          "date_utc": "2026-05-01",
+          "trades": 13,
+          "wins": 5,
+          "equity": 113.6,
+          "drawdown": 9.2
+        },
+        {
+          "date_utc": "2026-05-02",
+          "trades": 36,
+          "wins": 27,
+          "equity": 126.2,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-03",
+          "trades": 16,
+          "wins": 14,
+          "equity": 135.4,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-04",
+          "trades": 2,
+          "wins": 1,
+          "equity": 135.2,
+          "drawdown": 0.2
+        },
+        {
+          "date_utc": "2026-05-05",
+          "trades": 22,
+          "wins": 14,
+          "equity": 138.4,
+          "drawdown": 0.2
+        },
+        {
+          "date_utc": "2026-05-06",
+          "trades": 7,
+          "wins": 7,
+          "equity": 144.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-07",
+          "trades": 12,
+          "wins": 6,
+          "equity": 142.8,
+          "drawdown": 1.2
+        },
+        {
+          "date_utc": "2026-05-08",
+          "trades": 15,
+          "wins": 14,
+          "equity": 153.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-09",
+          "trades": 35,
+          "wins": 21,
+          "equity": 155.8,
+          "drawdown": 5.0
+        },
+        {
+          "date_utc": "2026-05-10",
+          "trades": 2,
+          "wins": 2,
+          "equity": 157.4,
+          "drawdown": 3.4
+        },
+        {
+          "date_utc": "2026-05-11",
+          "trades": 0,
+          "wins": 0,
+          "equity": 157.4,
+          "drawdown": 3.4
+        },
+        {
+          "date_utc": "2026-05-12",
+          "trades": 9,
+          "wins": 9,
+          "equity": 164.6,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-13",
+          "trades": 5,
+          "wins": 2,
+          "equity": 163.2,
+          "drawdown": 2.2
+        },
+        {
+          "date_utc": "2026-05-14",
+          "trades": 13,
+          "wins": 9,
+          "equity": 166.4,
+          "drawdown": 1.0
+        },
+        {
+          "date_utc": "2026-05-15",
+          "trades": 5,
+          "wins": 5,
+          "equity": 170.4,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-16",
+          "trades": 32,
+          "wins": 16,
+          "equity": 167.2,
+          "drawdown": 10.4
+        },
+        {
+          "date_utc": "2026-05-17",
+          "trades": 21,
+          "wins": 16,
+          "equity": 175.0,
+          "drawdown": 2.6
+        },
+        {
+          "date_utc": "2026-05-18",
+          "trades": 20,
+          "wins": 10,
+          "equity": 173.0,
+          "drawdown": 4.6
+        },
+        {
+          "date_utc": "2026-05-19",
+          "trades": 1,
+          "wins": 1,
+          "equity": 173.8,
+          "drawdown": 3.8
+        },
+        {
+          "date_utc": "2026-05-20",
+          "trades": 1,
+          "wins": 0,
+          "equity": 172.8,
+          "drawdown": 4.8
+        },
+        {
+          "date_utc": "2026-05-21",
+          "trades": 3,
+          "wins": 2,
+          "equity": 173.4,
+          "drawdown": 4.2
+        },
+        {
+          "date_utc": "2026-05-22",
+          "trades": 5,
+          "wins": 4,
+          "equity": 175.6,
+          "drawdown": 2.0
+        },
+        {
+          "date_utc": "2026-05-23",
+          "trades": 59,
+          "wins": 29,
+          "equity": 168.8,
+          "drawdown": 17.8
+        },
+        {
+          "date_utc": "2026-05-24",
+          "trades": 7,
+          "wins": 7,
+          "equity": 174.4,
+          "drawdown": 12.2
+        },
+        {
+          "date_utc": "2026-05-25",
+          "trades": 0,
+          "wins": 0,
+          "equity": 174.4,
+          "drawdown": 12.2
+        },
+        {
+          "date_utc": "2026-05-26",
+          "trades": 2,
+          "wins": 1,
+          "equity": 174.2,
+          "drawdown": 12.4
+        },
+        {
+          "date_utc": "2026-05-27",
+          "trades": 11,
+          "wins": 5,
+          "equity": 172.2,
+          "drawdown": 14.4
+        },
+        {
+          "date_utc": "2026-05-28",
+          "trades": 4,
+          "wins": 3,
+          "equity": 173.6,
+          "drawdown": 13.0
+        },
+        {
+          "date_utc": "2026-05-29",
+          "trades": 11,
+          "wins": 9,
+          "equity": 178.8,
+          "drawdown": 7.8
+        },
+        {
+          "date_utc": "2026-05-30",
+          "trades": 35,
+          "wins": 28,
+          "equity": 194.2,
+          "drawdown": 0.4
+        },
+        {
+          "date_utc": "2026-05-31",
+          "trades": 8,
+          "wins": 4,
+          "equity": 193.4,
+          "drawdown": 1.6
+        },
+        {
+          "date_utc": "2026-06-01",
+          "trades": 2,
+          "wins": 1,
+          "equity": 193.2,
+          "drawdown": 1.8
+        },
+        {
+          "date_utc": "2026-06-02",
+          "trades": 6,
+          "wins": 4,
+          "equity": 194.4,
+          "drawdown": 0.6
+        },
+        {
+          "date_utc": "2026-06-03",
+          "trades": 0,
+          "wins": 0,
+          "equity": 194.4,
+          "drawdown": 0.6
+        },
+        {
+          "date_utc": "2026-06-04",
+          "trades": 14,
+          "wins": 6,
+          "equity": 191.2,
+          "drawdown": 3.8
+        },
+        {
+          "date_utc": "2026-06-05",
+          "trades": 7,
+          "wins": 3,
+          "equity": 189.6,
+          "drawdown": 5.4
+        },
+        {
+          "date_utc": "2026-06-06",
+          "trades": 13,
+          "wins": 8,
+          "equity": 191.0,
+          "drawdown": 4.0
+        },
+        {
+          "date_utc": "2026-06-07",
+          "trades": 18,
+          "wins": 11,
+          "equity": 192.8,
+          "drawdown": 2.2
+        },
+        {
+          "date_utc": "2026-06-08",
+          "trades": 3,
+          "wins": 3,
+          "equity": 195.2,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-06-09",
+          "trades": 1,
+          "wins": 1,
+          "equity": 196.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-06-10",
+          "trades": 6,
+          "wins": 2,
+          "equity": 193.6,
+          "drawdown": 2.4
+        }
+      ],
+      "feasible_candidates": 2
+    },
+    {
+      "symbol": "ETHUSDT",
+      "horizon_minutes": 30,
+      "payout": 0.85,
+      "status": "EVALUATED",
+      "rule": {
+        "lookback_days": 14,
+        "alpha_each_tail": 0.0065,
+        "training_wr": 0.6697238560462566,
+        "training_trades_per_day": 10.536764705882353
+      },
+      "holdout": {
+        "calendar_days": 161,
+        "bars": 231840,
+        "scored_bars": 231840,
+        "days_with_thresholds": 151,
+        "raw_signals": 3140,
+        "skipped_cap": 1555,
+        "skipped_end": 0,
+        "skipped_missing_expiry": 0,
+        "trades": 1585,
+        "wins": 1014,
+        "long": 833,
+        "short": 752,
+        "ties": 3,
+        "trades_per_day": 9.84472049689441,
+        "win_rate": 0.6397476340694006,
+        "wilson95": [
+          0.6158017091218339,
+          0.6630178027562194
+        ],
+        "net_ev_per_stake": 0.18353312302839114,
+        "net_pnl_stakes": 290.90000000000214,
+        "max_drawdown_stakes": 27.949999999999704
+      },
+      "curve": [
+        {
+          "date_utc": "2026-01-01",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-02",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-03",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-04",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-05",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-06",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-07",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-08",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-09",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-10",
+          "trades": 0,
+          "wins": 0,
+          "equity": 0.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-11",
+          "trades": 2,
+          "wins": 1,
+          "equity": -0.15,
+          "drawdown": 0.15
+        },
+        {
+          "date_utc": "2026-01-12",
+          "trades": 6,
+          "wins": 6,
+          "equity": 4.95,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-13",
+          "trades": 0,
+          "wins": 0,
+          "equity": 4.95,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-14",
+          "trades": 1,
+          "wins": 0,
+          "equity": 3.95,
+          "drawdown": 1.0
+        },
+        {
+          "date_utc": "2026-01-15",
+          "trades": 22,
+          "wins": 14,
+          "equity": 7.85,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-16",
+          "trades": 15,
+          "wins": 15,
+          "equity": 20.6,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-17",
+          "trades": 50,
+          "wins": 24,
+          "equity": 15.0,
+          "drawdown": 8.05
+        },
+        {
+          "date_utc": "2026-01-18",
+          "trades": 0,
+          "wins": 0,
+          "equity": 15.0,
+          "drawdown": 8.05
+        },
+        {
+          "date_utc": "2026-01-19",
+          "trades": 0,
+          "wins": 0,
+          "equity": 15.0,
+          "drawdown": 8.05
+        },
+        {
+          "date_utc": "2026-01-20",
+          "trades": 10,
+          "wins": 6,
+          "equity": 16.1,
+          "drawdown": 6.95
+        },
+        {
+          "date_utc": "2026-01-21",
+          "trades": 0,
+          "wins": 0,
+          "equity": 16.1,
+          "drawdown": 6.95
+        },
+        {
+          "date_utc": "2026-01-22",
+          "trades": 7,
+          "wins": 7,
+          "equity": 22.05,
+          "drawdown": 1.0
+        },
+        {
+          "date_utc": "2026-01-23",
+          "trades": 3,
+          "wins": 3,
+          "equity": 24.6,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-24",
+          "trades": 17,
+          "wins": 15,
+          "equity": 35.35,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-25",
+          "trades": 7,
+          "wins": 7,
+          "equity": 41.3,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-26",
+          "trades": 0,
+          "wins": 0,
+          "equity": 41.3,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-27",
+          "trades": 2,
+          "wins": 2,
+          "equity": 43.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-28",
+          "trades": 3,
+          "wins": 3,
+          "equity": 45.55,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-29",
+          "trades": 5,
+          "wins": 4,
+          "equity": 47.95,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-30",
+          "trades": 34,
+          "wins": 23,
+          "equity": 56.5,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-01-31",
+          "trades": 39,
+          "wins": 15,
+          "equity": 45.25,
+          "drawdown": 11.25
+        },
+        {
+          "date_utc": "2026-02-01",
+          "trades": 5,
+          "wins": 5,
+          "equity": 49.5,
+          "drawdown": 7.0
+        },
+        {
+          "date_utc": "2026-02-02",
+          "trades": 6,
+          "wins": 5,
+          "equity": 52.75,
+          "drawdown": 3.75
+        },
+        {
+          "date_utc": "2026-02-03",
+          "trades": 1,
+          "wins": 1,
+          "equity": 53.6,
+          "drawdown": 2.9
+        },
+        {
+          "date_utc": "2026-02-04",
+          "trades": 8,
+          "wins": 4,
+          "equity": 53.0,
+          "drawdown": 3.5
+        },
+        {
+          "date_utc": "2026-02-05",
+          "trades": 0,
+          "wins": 0,
+          "equity": 53.0,
+          "drawdown": 3.5
+        },
+        {
+          "date_utc": "2026-02-06",
+          "trades": 23,
+          "wins": 15,
+          "equity": 57.75,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-02-07",
+          "trades": 23,
+          "wins": 12,
+          "equity": 56.95,
+          "drawdown": 1.6
+        },
+        {
+          "date_utc": "2026-02-08",
+          "trades": 10,
+          "wins": 7,
+          "equity": 59.9,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-02-09",
+          "trades": 0,
+          "wins": 0,
+          "equity": 59.9,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-02-10",
+          "trades": 2,
+          "wins": 2,
+          "equity": 61.6,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-02-11",
+          "trades": 5,
+          "wins": 4,
+          "equity": 64.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-02-12",
+          "trades": 13,
+          "wins": 12,
+          "equity": 73.2,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-02-13",
+          "trades": 1,
+          "wins": 1,
+          "equity": 74.05,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-02-14",
+          "trades": 39,
+          "wins": 13,
+          "equity": 59.1,
+          "drawdown": 16.65
+        },
+        {
+          "date_utc": "2026-02-15",
+          "trades": 26,
+          "wins": 16,
+          "equity": 62.7,
+          "drawdown": 13.05
+        },
+        {
+          "date_utc": "2026-02-16",
+          "trades": 0,
+          "wins": 0,
+          "equity": 62.7,
+          "drawdown": 13.05
+        },
+        {
+          "date_utc": "2026-02-17",
+          "trades": 0,
+          "wins": 0,
+          "equity": 62.7,
+          "drawdown": 13.05
+        },
+        {
+          "date_utc": "2026-02-18",
+          "trades": 4,
+          "wins": 4,
+          "equity": 66.1,
+          "drawdown": 9.65
+        },
+        {
+          "date_utc": "2026-02-19",
+          "trades": 0,
+          "wins": 0,
+          "equity": 66.1,
+          "drawdown": 9.65
+        },
+        {
+          "date_utc": "2026-02-20",
+          "trades": 2,
+          "wins": 2,
+          "equity": 67.8,
+          "drawdown": 7.95
+        },
+        {
+          "date_utc": "2026-02-21",
+          "trades": 26,
+          "wins": 16,
+          "equity": 71.4,
+          "drawdown": 4.35
+        },
+        {
+          "date_utc": "2026-02-22",
+          "trades": 1,
+          "wins": 1,
+          "equity": 72.25,
+          "drawdown": 3.5
+        },
+        {
+          "date_utc": "2026-02-23",
+          "trades": 0,
+          "wins": 0,
+          "equity": 72.25,
+          "drawdown": 3.5
+        },
+        {
+          "date_utc": "2026-02-24",
+          "trades": 0,
+          "wins": 0,
+          "equity": 72.25,
+          "drawdown": 3.5
+        },
+        {
+          "date_utc": "2026-02-25",
+          "trades": 0,
+          "wins": 0,
+          "equity": 72.25,
+          "drawdown": 3.5
+        },
+        {
+          "date_utc": "2026-02-26",
+          "trades": 4,
+          "wins": 4,
+          "equity": 75.65,
+          "drawdown": 0.1
+        },
+        {
+          "date_utc": "2026-02-27",
+          "trades": 30,
+          "wins": 13,
+          "equity": 69.7,
+          "drawdown": 6.05
+        },
+        {
+          "date_utc": "2026-02-28",
+          "trades": 24,
+          "wins": 11,
+          "equity": 66.05,
+          "drawdown": 9.7
+        },
+        {
+          "date_utc": "2026-03-01",
+          "trades": 0,
+          "wins": 0,
+          "equity": 66.05,
+          "drawdown": 9.7
+        },
+        {
+          "date_utc": "2026-03-02",
+          "trades": 11,
+          "wins": 6,
+          "equity": 66.15,
+          "drawdown": 9.6
+        },
+        {
+          "date_utc": "2026-03-03",
+          "trades": 0,
+          "wins": 0,
+          "equity": 66.15,
+          "drawdown": 9.6
+        },
+        {
+          "date_utc": "2026-03-04",
+          "trades": 1,
+          "wins": 1,
+          "equity": 67.0,
+          "drawdown": 8.75
+        },
+        {
+          "date_utc": "2026-03-05",
+          "trades": 10,
+          "wins": 7,
+          "equity": 69.95,
+          "drawdown": 5.8
+        },
+        {
+          "date_utc": "2026-03-06",
+          "trades": 20,
+          "wins": 10,
+          "equity": 68.45,
+          "drawdown": 7.3
+        },
+        {
+          "date_utc": "2026-03-07",
+          "trades": 24,
+          "wins": 20,
+          "equity": 81.45,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-08",
+          "trades": 17,
+          "wins": 13,
+          "equity": 88.5,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-09",
+          "trades": 2,
+          "wins": 2,
+          "equity": 90.2,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-10",
+          "trades": 0,
+          "wins": 0,
+          "equity": 90.2,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-11",
+          "trades": 0,
+          "wins": 0,
+          "equity": 90.2,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-12",
+          "trades": 5,
+          "wins": 4,
+          "equity": 92.6,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-13",
+          "trades": 19,
+          "wins": 6,
+          "equity": 84.7,
+          "drawdown": 7.9
+        },
+        {
+          "date_utc": "2026-03-14",
+          "trades": 35,
+          "wins": 21,
+          "equity": 88.55,
+          "drawdown": 4.05
+        },
+        {
+          "date_utc": "2026-03-15",
+          "trades": 21,
+          "wins": 18,
+          "equity": 100.85,
+          "drawdown": 2.0
+        },
+        {
+          "date_utc": "2026-03-16",
+          "trades": 4,
+          "wins": 4,
+          "equity": 104.25,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-17",
+          "trades": 3,
+          "wins": 3,
+          "equity": 106.8,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-18",
+          "trades": 0,
+          "wins": 0,
+          "equity": 106.8,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-19",
+          "trades": 0,
+          "wins": 0,
+          "equity": 106.8,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-20",
+          "trades": 14,
+          "wins": 13,
+          "equity": 116.85,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-21",
+          "trades": 25,
+          "wins": 21,
+          "equity": 130.7,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-22",
+          "trades": 7,
+          "wins": 2,
+          "equity": 127.4,
+          "drawdown": 3.3
+        },
+        {
+          "date_utc": "2026-03-23",
+          "trades": 1,
+          "wins": 1,
+          "equity": 128.25,
+          "drawdown": 2.45
+        },
+        {
+          "date_utc": "2026-03-24",
+          "trades": 0,
+          "wins": 0,
+          "equity": 128.25,
+          "drawdown": 2.45
+        },
+        {
+          "date_utc": "2026-03-25",
+          "trades": 1,
+          "wins": 1,
+          "equity": 129.1,
+          "drawdown": 1.6
+        },
+        {
+          "date_utc": "2026-03-26",
+          "trades": 7,
+          "wins": 6,
+          "equity": 133.2,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-27",
+          "trades": 0,
+          "wins": 0,
+          "equity": 133.2,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-03-28",
+          "trades": 29,
+          "wins": 16,
+          "equity": 133.8,
+          "drawdown": 2.65
+        },
+        {
+          "date_utc": "2026-03-29",
+          "trades": 0,
+          "wins": 0,
+          "equity": 133.8,
+          "drawdown": 2.65
+        },
+        {
+          "date_utc": "2026-03-30",
+          "trades": 0,
+          "wins": 0,
+          "equity": 133.8,
+          "drawdown": 2.65
+        },
+        {
+          "date_utc": "2026-03-31",
+          "trades": 0,
+          "wins": 0,
+          "equity": 133.8,
+          "drawdown": 2.65
+        },
+        {
+          "date_utc": "2026-04-01",
+          "trades": 0,
+          "wins": 0,
+          "equity": 133.8,
+          "drawdown": 2.65
+        },
+        {
+          "date_utc": "2026-04-02",
+          "trades": 12,
+          "wins": 1,
+          "equity": 123.65,
+          "drawdown": 12.8
+        },
+        {
+          "date_utc": "2026-04-03",
+          "trades": 5,
+          "wins": 5,
+          "equity": 127.9,
+          "drawdown": 8.55
+        },
+        {
+          "date_utc": "2026-04-04",
+          "trades": 37,
+          "wins": 28,
+          "equity": 142.7,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-05",
+          "trades": 28,
+          "wins": 18,
+          "equity": 148.0,
+          "drawdown": 5.75
+        },
+        {
+          "date_utc": "2026-04-06",
+          "trades": 1,
+          "wins": 1,
+          "equity": 148.85,
+          "drawdown": 4.9
+        },
+        {
+          "date_utc": "2026-04-07",
+          "trades": 6,
+          "wins": 5,
+          "equity": 152.1,
+          "drawdown": 1.65
+        },
+        {
+          "date_utc": "2026-04-08",
+          "trades": 11,
+          "wins": 3,
+          "equity": 146.65,
+          "drawdown": 7.1
+        },
+        {
+          "date_utc": "2026-04-09",
+          "trades": 21,
+          "wins": 12,
+          "equity": 147.85,
+          "drawdown": 5.9
+        },
+        {
+          "date_utc": "2026-04-10",
+          "trades": 7,
+          "wins": 6,
+          "equity": 151.95,
+          "drawdown": 1.8
+        },
+        {
+          "date_utc": "2026-04-11",
+          "trades": 28,
+          "wins": 24,
+          "equity": 168.35,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-12",
+          "trades": 19,
+          "wins": 14,
+          "equity": 175.25,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-13",
+          "trades": 6,
+          "wins": 3,
+          "equity": 174.8,
+          "drawdown": 1.0
+        },
+        {
+          "date_utc": "2026-04-14",
+          "trades": 4,
+          "wins": 2,
+          "equity": 174.5,
+          "drawdown": 1.3
+        },
+        {
+          "date_utc": "2026-04-15",
+          "trades": 2,
+          "wins": 2,
+          "equity": 176.2,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-16",
+          "trades": 18,
+          "wins": 11,
+          "equity": 178.55,
+          "drawdown": 5.15
+        },
+        {
+          "date_utc": "2026-04-17",
+          "trades": 14,
+          "wins": 9,
+          "equity": 181.2,
+          "drawdown": 2.5
+        },
+        {
+          "date_utc": "2026-04-18",
+          "trades": 37,
+          "wins": 24,
+          "equity": 188.6,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-19",
+          "trades": 30,
+          "wins": 24,
+          "equity": 203.0,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-20",
+          "trades": 1,
+          "wins": 1,
+          "equity": 203.85,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-21",
+          "trades": 0,
+          "wins": 0,
+          "equity": 203.85,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-22",
+          "trades": 7,
+          "wins": 2,
+          "equity": 200.55,
+          "drawdown": 3.3
+        },
+        {
+          "date_utc": "2026-04-23",
+          "trades": 12,
+          "wins": 5,
+          "equity": 197.8,
+          "drawdown": 6.05
+        },
+        {
+          "date_utc": "2026-04-24",
+          "trades": 13,
+          "wins": 11,
+          "equity": 205.15,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-25",
+          "trades": 44,
+          "wins": 40,
+          "equity": 235.15,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-26",
+          "trades": 8,
+          "wins": 6,
+          "equity": 238.25,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-27",
+          "trades": 3,
+          "wins": 3,
+          "equity": 240.8,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-04-28",
+          "trades": 5,
+          "wins": 0,
+          "equity": 235.8,
+          "drawdown": 5.0
+        },
+        {
+          "date_utc": "2026-04-29",
+          "trades": 1,
+          "wins": 1,
+          "equity": 236.65,
+          "drawdown": 4.15
+        },
+        {
+          "date_utc": "2026-04-30",
+          "trades": 14,
+          "wins": 9,
+          "equity": 239.3,
+          "drawdown": 1.5
+        },
+        {
+          "date_utc": "2026-05-01",
+          "trades": 15,
+          "wins": 5,
+          "equity": 233.55,
+          "drawdown": 7.25
+        },
+        {
+          "date_utc": "2026-05-02",
+          "trades": 43,
+          "wins": 27,
+          "equity": 240.5,
+          "drawdown": 0.3
+        },
+        {
+          "date_utc": "2026-05-03",
+          "trades": 23,
+          "wins": 20,
+          "equity": 254.5,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-04",
+          "trades": 0,
+          "wins": 0,
+          "equity": 254.5,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-05",
+          "trades": 6,
+          "wins": 6,
+          "equity": 259.6,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-06",
+          "trades": 6,
+          "wins": 6,
+          "equity": 264.7,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-07",
+          "trades": 25,
+          "wins": 15,
+          "equity": 267.45,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-08",
+          "trades": 7,
+          "wins": 7,
+          "equity": 273.4,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-09",
+          "trades": 33,
+          "wins": 19,
+          "equity": 275.55,
+          "drawdown": 0.75
+        },
+        {
+          "date_utc": "2026-05-10",
+          "trades": 1,
+          "wins": 1,
+          "equity": 276.4,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-11",
+          "trades": 0,
+          "wins": 0,
+          "equity": 276.4,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-12",
+          "trades": 5,
+          "wins": 5,
+          "equity": 280.65,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-13",
+          "trades": 0,
+          "wins": 0,
+          "equity": 280.65,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-14",
+          "trades": 13,
+          "wins": 6,
+          "equity": 278.75,
+          "drawdown": 1.9
+        },
+        {
+          "date_utc": "2026-05-15",
+          "trades": 8,
+          "wins": 8,
+          "equity": 285.55,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-16",
+          "trades": 35,
+          "wins": 23,
+          "equity": 293.1,
+          "drawdown": 0.1
+        },
+        {
+          "date_utc": "2026-05-17",
+          "trades": 11,
+          "wins": 9,
+          "equity": 298.75,
+          "drawdown": 0.0
+        },
+        {
+          "date_utc": "2026-05-18",
+          "trades": 11,
+          "wins": 1,
+          "equity": 289.6,
+          "drawdown": 9.15
+        },
+        {
+          "date_utc": "2026-05-19",
+          "trades": 0,
+          "wins": 0,
+          "equity": 289.6,
+          "drawdown": 9.15
+        },
+        {
+          "date_utc": "2026-05-20",
+          "trades": 0,
+          "wins": 0,
+          "equity": 289.6,
+          "drawdown": 9.15
+        },
+        {
+          "date_utc": "2026-05-21",
+          "trades": 0,
+          "wins": 0,
+          "equity": 289.6,
+          "drawdown": 9.15
+        },
+        {
+          "date_utc": "2026-05-22",
+          "trades": 15,
+          "wins": 9,
+          "equity": 291.25,
+          "drawdown": 7.5
+        },
+        {
+          "date_utc": "2026-05-23",
+          "trades": 62,
+          "wins": 30,
+          "equity": 284.75,
+          "drawdown": 19.05
+        },
+        {
+          "date_utc": "2026-05-24",
+          "trades": 0,
+          "wins": 0,
+          "equity": 284.75,
+          "drawdown": 19.05
+        },
+        {
+          "date_utc": "2026-05-25",
+          "trades": 0,
+          "wins": 0,
+          "equity": 284.75,
+          "drawdown": 19.05
+        },
+        {
+          "date_utc": "2026-05-26",
+          "trades": 0,
+          "wins": 0,
+          "equity": 284.75,
+          "drawdown": 19.05
+        },
+        {
+          "date_utc": "2026-05-27",
+          "trades": 7,
+          "wins": 1,
+          "equity": 279.6,
+          "drawdown": 24.2
+        },
+        {
+          "date_utc": "2026-05-28",
+          "trades": 8,
+          "wins": 5,
+          "equity": 280.85,
+          "drawdown": 22.95
+        },
+        {
+          "date_utc": "2026-05-29",
+          "trades": 10,
+          "wins": 5,
+          "equity": 280.1,
+          "drawdown": 23.7
+        },
+        {
+          "date_utc": "2026-05-30",
+          "trades": 26,
+          "wins": 24,
+          "equity": 298.5,
+          "drawdown": 5.3
+        },
+        {
+          "date_utc": "2026-05-31",
+          "trades": 2,
+          "wins": 2,
+          "equity": 300.2,
+          "drawdown": 3.6
+        },
+        {
+          "date_utc": "2026-06-01",
+          "trades": 0,
+          "wins": 0,
+          "equity": 300.2,
+          "drawdown": 3.6
+        },
+        {
+          "date_utc": "2026-06-02",
+          "trades": 15,
+          "wins": 6,
+          "equity": 296.3,
+          "drawdown": 7.5
+        },
+        {
+          "date_utc": "2026-06-03",
+          "trades": 0,
+          "wins": 0,
+          "equity": 296.3,
+          "drawdown": 7.5
+        },
+        {
+          "date_utc": "2026-06-04",
+          "trades": 16,
+          "wins": 6,
+          "equity": 291.4,
+          "drawdown": 12.4
+        },
+        {
+          "date_utc": "2026-06-05",
+          "trades": 10,
+          "wins": 3,
+          "equity": 286.95,
+          "drawdown": 16.85
+        },
+        {
+          "date_utc": "2026-06-06",
+          "trades": 16,
+          "wins": 9,
+          "equity": 287.6,
+          "drawdown": 16.2
+        },
+        {
+          "date_utc": "2026-06-07",
+          "trades": 14,
+          "wins": 7,
+          "equity": 286.55,
+          "drawdown": 17.25
+        },
+        {
+          "date_utc": "2026-06-08",
+          "trades": 0,
+          "wins": 0,
+          "equity": 286.55,
+          "drawdown": 17.25
+        },
+        {
+          "date_utc": "2026-06-09",
+          "trades": 1,
+          "wins": 1,
+          "equity": 287.4,
+          "drawdown": 16.4
+        },
+        {
+          "date_utc": "2026-06-10",
+          "trades": 15,
+          "wins": 10,
+          "equity": 290.9,
+          "drawdown": 12.9
+        }
+      ],
+      "feasible_candidates": 1
+    }
+  ],
+  "joint": {
+    "status": "EVALUATED",
+    "holdout": {
+      "calendar_days": 161,
+      "trades": 3927,
+      "wins": 2415,
+      "losses": 1512,
+      "ties": 5,
+      "long": 2151,
+      "short": 1776,
+      "win_rate": 0.6149732620320856,
+      "wilson95": [
+        0.5996487483422527,
+        0.6300730579070669
+      ],
+      "trades_per_day": 24.391304347826086,
+      "net_ev_per_stake": 0.12347848230201171,
+      "net_pnl_stakes": 484.9,
+      "max_drawdown_stakes": 48.35,
+      "raw_signals": 10111,
+      "skipped_cap": 6184
+    },
+    "curve": [
+      {
+        "date_utc": "2026-01-01",
+        "trades": 0,
+        "wins": 0,
+        "equity": 0.0,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-01-02",
+        "trades": 0,
+        "wins": 0,
+        "equity": 0.0,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-01-03",
+        "trades": 0,
+        "wins": 0,
+        "equity": 0.0,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-01-04",
+        "trades": 0,
+        "wins": 0,
+        "equity": 0.0,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-01-05",
+        "trades": 0,
+        "wins": 0,
+        "equity": 0.0,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-01-06",
+        "trades": 0,
+        "wins": 0,
+        "equity": 0.0,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-01-07",
+        "trades": 0,
+        "wins": 0,
+        "equity": 0.0,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-01-08",
+        "trades": 0,
+        "wins": 0,
+        "equity": 0.0,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-01-09",
+        "trades": 0,
+        "wins": 0,
+        "equity": 0.0,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-01-10",
+        "trades": 0,
+        "wins": 0,
+        "equity": 0.0,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-01-11",
+        "trades": 10,
+        "wins": 7,
+        "equity": 2.9,
+        "drawdown": 1.35
+      },
+      {
+        "date_utc": "2026-01-12",
+        "trades": 7,
+        "wins": 7,
+        "equity": 8.85,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-01-13",
+        "trades": 1,
+        "wins": 1,
+        "equity": 9.65,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-01-14",
+        "trades": 10,
+        "wins": 7,
+        "equity": 12.3,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-01-15",
+        "trades": 40,
+        "wins": 25,
+        "equity": 18.0,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-01-16",
+        "trades": 50,
+        "wins": 35,
+        "equity": 31.7,
+        "drawdown": 1.0
+      },
+      {
+        "date_utc": "2026-01-17",
+        "trades": 112,
+        "wins": 66,
+        "equity": 40.85,
+        "drawdown": 8.85
+      },
+      {
+        "date_utc": "2026-01-18",
+        "trades": 22,
+        "wins": 16,
+        "equity": 48.05,
+        "drawdown": 1.65
+      },
+      {
+        "date_utc": "2026-01-19",
+        "trades": 5,
+        "wins": 4,
+        "equity": 50.25,
+        "drawdown": 0.2
+      },
+      {
+        "date_utc": "2026-01-20",
+        "trades": 33,
+        "wins": 23,
+        "equity": 58.85,
+        "drawdown": 1.6
+      },
+      {
+        "date_utc": "2026-01-21",
+        "trades": 22,
+        "wins": 9,
+        "equity": 53.05,
+        "drawdown": 9.8
+      },
+      {
+        "date_utc": "2026-01-22",
+        "trades": 15,
+        "wins": 15,
+        "equity": 65.65,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-01-23",
+        "trades": 16,
+        "wins": 13,
+        "equity": 73.3,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-01-24",
+        "trades": 65,
+        "wins": 46,
+        "equity": 92.35,
+        "drawdown": 0.15
+      },
+      {
+        "date_utc": "2026-01-25",
+        "trades": 59,
+        "wins": 33,
+        "equity": 93.5,
+        "drawdown": 2.45
+      },
+      {
+        "date_utc": "2026-01-26",
+        "trades": 1,
+        "wins": 1,
+        "equity": 94.3,
+        "drawdown": 1.65
+      },
+      {
+        "date_utc": "2026-01-27",
+        "trades": 23,
+        "wins": 13,
+        "equity": 94.9,
+        "drawdown": 4.4
+      },
+      {
+        "date_utc": "2026-01-28",
+        "trades": 13,
+        "wins": 5,
+        "equity": 90.95,
+        "drawdown": 8.35
+      },
+      {
+        "date_utc": "2026-01-29",
+        "trades": 11,
+        "wins": 8,
+        "equity": 94.6,
+        "drawdown": 4.7
+      },
+      {
+        "date_utc": "2026-01-30",
+        "trades": 61,
+        "wins": 45,
+        "equity": 115.9,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-01-31",
+        "trades": 63,
+        "wins": 31,
+        "equity": 109.4,
+        "drawdown": 6.5
+      },
+      {
+        "date_utc": "2026-02-01",
+        "trades": 23,
+        "wins": 19,
+        "equity": 121.1,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-02-02",
+        "trades": 15,
+        "wins": 11,
+        "equity": 126.0,
+        "drawdown": 0.7
+      },
+      {
+        "date_utc": "2026-02-03",
+        "trades": 10,
+        "wins": 8,
+        "equity": 130.75,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-02-04",
+        "trades": 13,
+        "wins": 8,
+        "equity": 132.3,
+        "drawdown": 2.45
+      },
+      {
+        "date_utc": "2026-02-05",
+        "trades": 8,
+        "wins": 6,
+        "equity": 135.3,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-02-06",
+        "trades": 52,
+        "wins": 34,
+        "equity": 145.55,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-02-07",
+        "trades": 63,
+        "wins": 28,
+        "equity": 133.65,
+        "drawdown": 11.9
+      },
+      {
+        "date_utc": "2026-02-08",
+        "trades": 36,
+        "wins": 22,
+        "equity": 137.7,
+        "drawdown": 7.85
+      },
+      {
+        "date_utc": "2026-02-09",
+        "trades": 4,
+        "wins": 4,
+        "equity": 141.0,
+        "drawdown": 4.55
+      },
+      {
+        "date_utc": "2026-02-10",
+        "trades": 16,
+        "wins": 15,
+        "equity": 152.2,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-02-11",
+        "trades": 12,
+        "wins": 7,
+        "equity": 152.95,
+        "drawdown": 0.85
+      },
+      {
+        "date_utc": "2026-02-12",
+        "trades": 23,
+        "wins": 17,
+        "equity": 161.15,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-02-13",
+        "trades": 2,
+        "wins": 2,
+        "equity": 162.8,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-02-14",
+        "trades": 79,
+        "wins": 28,
+        "equity": 134.9,
+        "drawdown": 27.9
+      },
+      {
+        "date_utc": "2026-02-15",
+        "trades": 42,
+        "wins": 18,
+        "equity": 125.9,
+        "drawdown": 36.9
+      },
+      {
+        "date_utc": "2026-02-16",
+        "trades": 12,
+        "wins": 9,
+        "equity": 130.1,
+        "drawdown": 32.7
+      },
+      {
+        "date_utc": "2026-02-17",
+        "trades": 3,
+        "wins": 3,
+        "equity": 132.5,
+        "drawdown": 30.3
+      },
+      {
+        "date_utc": "2026-02-18",
+        "trades": 17,
+        "wins": 7,
+        "equity": 128.4,
+        "drawdown": 34.4
+      },
+      {
+        "date_utc": "2026-02-19",
+        "trades": 7,
+        "wins": 2,
+        "equity": 125.0,
+        "drawdown": 37.8
+      },
+      {
+        "date_utc": "2026-02-20",
+        "trades": 12,
+        "wins": 2,
+        "equity": 116.6,
+        "drawdown": 46.2
+      },
+      {
+        "date_utc": "2026-02-21",
+        "trades": 62,
+        "wins": 34,
+        "equity": 116.6,
+        "drawdown": 46.2
+      },
+      {
+        "date_utc": "2026-02-22",
+        "trades": 12,
+        "wins": 9,
+        "equity": 120.95,
+        "drawdown": 41.85
+      },
+      {
+        "date_utc": "2026-02-23",
+        "trades": 0,
+        "wins": 0,
+        "equity": 120.95,
+        "drawdown": 41.85
+      },
+      {
+        "date_utc": "2026-02-24",
+        "trades": 7,
+        "wins": 3,
+        "equity": 119.35,
+        "drawdown": 43.45
+      },
+      {
+        "date_utc": "2026-02-25",
+        "trades": 10,
+        "wins": 7,
+        "equity": 122.05,
+        "drawdown": 40.75
+      },
+      {
+        "date_utc": "2026-02-26",
+        "trades": 10,
+        "wins": 10,
+        "equity": 130.5,
+        "drawdown": 32.3
+      },
+      {
+        "date_utc": "2026-02-27",
+        "trades": 58,
+        "wins": 37,
+        "equity": 140.55,
+        "drawdown": 22.25
+      },
+      {
+        "date_utc": "2026-02-28",
+        "trades": 54,
+        "wins": 31,
+        "equity": 142.95,
+        "drawdown": 19.85
+      },
+      {
+        "date_utc": "2026-03-01",
+        "trades": 9,
+        "wins": 6,
+        "equity": 144.75,
+        "drawdown": 18.05
+      },
+      {
+        "date_utc": "2026-03-02",
+        "trades": 12,
+        "wins": 5,
+        "equity": 141.95,
+        "drawdown": 20.85
+      },
+      {
+        "date_utc": "2026-03-03",
+        "trades": 7,
+        "wins": 2,
+        "equity": 138.55,
+        "drawdown": 24.25
+      },
+      {
+        "date_utc": "2026-03-04",
+        "trades": 15,
+        "wins": 13,
+        "equity": 147.05,
+        "drawdown": 15.75
+      },
+      {
+        "date_utc": "2026-03-05",
+        "trades": 18,
+        "wins": 13,
+        "equity": 152.9,
+        "drawdown": 9.9
+      },
+      {
+        "date_utc": "2026-03-06",
+        "trades": 45,
+        "wins": 25,
+        "equity": 154.0,
+        "drawdown": 8.8
+      },
+      {
+        "date_utc": "2026-03-07",
+        "trades": 68,
+        "wins": 49,
+        "equity": 175.55,
+        "drawdown": 0.3
+      },
+      {
+        "date_utc": "2026-03-08",
+        "trades": 40,
+        "wins": 18,
+        "equity": 168.65,
+        "drawdown": 9.75
+      },
+      {
+        "date_utc": "2026-03-09",
+        "trades": 7,
+        "wins": 4,
+        "equity": 168.9,
+        "drawdown": 9.5
+      },
+      {
+        "date_utc": "2026-03-10",
+        "trades": 8,
+        "wins": 6,
+        "equity": 171.85,
+        "drawdown": 6.55
+      },
+      {
+        "date_utc": "2026-03-11",
+        "trades": 10,
+        "wins": 5,
+        "equity": 170.85,
+        "drawdown": 7.55
+      },
+      {
+        "date_utc": "2026-03-12",
+        "trades": 8,
+        "wins": 3,
+        "equity": 168.35,
+        "drawdown": 10.05
+      },
+      {
+        "date_utc": "2026-03-13",
+        "trades": 37,
+        "wins": 13,
+        "equity": 155.05,
+        "drawdown": 23.35
+      },
+      {
+        "date_utc": "2026-03-14",
+        "trades": 85,
+        "wins": 50,
+        "equity": 161.8,
+        "drawdown": 16.6
+      },
+      {
+        "date_utc": "2026-03-15",
+        "trades": 36,
+        "wins": 21,
+        "equity": 164.4,
+        "drawdown": 14.0
+      },
+      {
+        "date_utc": "2026-03-16",
+        "trades": 10,
+        "wins": 8,
+        "equity": 168.9,
+        "drawdown": 9.5
+      },
+      {
+        "date_utc": "2026-03-17",
+        "trades": 10,
+        "wins": 9,
+        "equity": 175.3,
+        "drawdown": 3.1
+      },
+      {
+        "date_utc": "2026-03-18",
+        "trades": 15,
+        "wins": 8,
+        "equity": 174.85,
+        "drawdown": 3.55
+      },
+      {
+        "date_utc": "2026-03-19",
+        "trades": 17,
+        "wins": 14,
+        "equity": 183.45,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-03-20",
+        "trades": 33,
+        "wins": 26,
+        "equity": 198.0,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-03-21",
+        "trades": 53,
+        "wins": 35,
+        "equity": 209.1,
+        "drawdown": 8.95
+      },
+      {
+        "date_utc": "2026-03-22",
+        "trades": 28,
+        "wins": 17,
+        "equity": 211.9,
+        "drawdown": 6.15
+      },
+      {
+        "date_utc": "2026-03-23",
+        "trades": 3,
+        "wins": 3,
+        "equity": 214.35,
+        "drawdown": 3.7
+      },
+      {
+        "date_utc": "2026-03-24",
+        "trades": 0,
+        "wins": 0,
+        "equity": 214.35,
+        "drawdown": 3.7
+      },
+      {
+        "date_utc": "2026-03-25",
+        "trades": 4,
+        "wins": 4,
+        "equity": 217.6,
+        "drawdown": 0.45
+      },
+      {
+        "date_utc": "2026-03-26",
+        "trades": 19,
+        "wins": 10,
+        "equity": 216.85,
+        "drawdown": 2.35
+      },
+      {
+        "date_utc": "2026-03-27",
+        "trades": 23,
+        "wins": 12,
+        "equity": 215.95,
+        "drawdown": 4.1
+      },
+      {
+        "date_utc": "2026-03-28",
+        "trades": 97,
+        "wins": 63,
+        "equity": 234.15,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-03-29",
+        "trades": 12,
+        "wins": 10,
+        "equity": 240.2,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-03-30",
+        "trades": 3,
+        "wins": 3,
+        "equity": 242.6,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-03-31",
+        "trades": 19,
+        "wins": 14,
+        "equity": 248.8,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-04-01",
+        "trades": 0,
+        "wins": 0,
+        "equity": 248.8,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-04-02",
+        "trades": 22,
+        "wins": 6,
+        "equity": 237.85,
+        "drawdown": 10.95
+      },
+      {
+        "date_utc": "2026-04-03",
+        "trades": 9,
+        "wins": 9,
+        "equity": 245.35,
+        "drawdown": 3.45
+      },
+      {
+        "date_utc": "2026-04-04",
+        "trades": 65,
+        "wins": 46,
+        "equity": 264.8,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-04-05",
+        "trades": 59,
+        "wins": 35,
+        "equity": 269.65,
+        "drawdown": 9.15
+      },
+      {
+        "date_utc": "2026-04-06",
+        "trades": 2,
+        "wins": 1,
+        "equity": 269.5,
+        "drawdown": 9.3
+      },
+      {
+        "date_utc": "2026-04-07",
+        "trades": 11,
+        "wins": 9,
+        "equity": 275.1,
+        "drawdown": 3.7
+      },
+      {
+        "date_utc": "2026-04-08",
+        "trades": 20,
+        "wins": 7,
+        "equity": 267.85,
+        "drawdown": 10.95
+      },
+      {
+        "date_utc": "2026-04-09",
+        "trades": 27,
+        "wins": 12,
+        "equity": 263.05,
+        "drawdown": 15.75
+      },
+      {
+        "date_utc": "2026-04-10",
+        "trades": 25,
+        "wins": 10,
+        "equity": 256.4,
+        "drawdown": 22.4
+      },
+      {
+        "date_utc": "2026-04-11",
+        "trades": 74,
+        "wins": 62,
+        "equity": 295.5,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-04-12",
+        "trades": 50,
+        "wins": 34,
+        "equity": 308.15,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-04-13",
+        "trades": 13,
+        "wins": 6,
+        "equity": 306.0,
+        "drawdown": 2.95
+      },
+      {
+        "date_utc": "2026-04-14",
+        "trades": 15,
+        "wins": 11,
+        "equity": 310.9,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-04-15",
+        "trades": 22,
+        "wins": 21,
+        "equity": 327.05,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-04-16",
+        "trades": 26,
+        "wins": 16,
+        "equity": 330.3,
+        "drawdown": 2.75
+      },
+      {
+        "date_utc": "2026-04-17",
+        "trades": 37,
+        "wins": 26,
+        "equity": 341.0,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-04-18",
+        "trades": 101,
+        "wins": 61,
+        "equity": 351.5,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-04-19",
+        "trades": 67,
+        "wins": 38,
+        "equity": 353.9,
+        "drawdown": 14.9
+      },
+      {
+        "date_utc": "2026-04-20",
+        "trades": 5,
+        "wins": 5,
+        "equity": 358.0,
+        "drawdown": 10.8
+      },
+      {
+        "date_utc": "2026-04-21",
+        "trades": 9,
+        "wins": 6,
+        "equity": 359.85,
+        "drawdown": 8.95
+      },
+      {
+        "date_utc": "2026-04-22",
+        "trades": 7,
+        "wins": 2,
+        "equity": 356.55,
+        "drawdown": 12.25
+      },
+      {
+        "date_utc": "2026-04-23",
+        "trades": 21,
+        "wins": 10,
+        "equity": 353.85,
+        "drawdown": 14.95
+      },
+      {
+        "date_utc": "2026-04-24",
+        "trades": 45,
+        "wins": 24,
+        "equity": 352.6,
+        "drawdown": 16.2
+      },
+      {
+        "date_utc": "2026-04-25",
+        "trades": 82,
+        "wins": 61,
+        "equity": 382.75,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-04-26",
+        "trades": 18,
+        "wins": 13,
+        "equity": 388.5,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-04-27",
+        "trades": 3,
+        "wins": 3,
+        "equity": 391.05,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-04-28",
+        "trades": 9,
+        "wins": 2,
+        "equity": 385.65,
+        "drawdown": 5.4
+      },
+      {
+        "date_utc": "2026-04-29",
+        "trades": 4,
+        "wins": 2,
+        "equity": 385.3,
+        "drawdown": 5.75
+      },
+      {
+        "date_utc": "2026-04-30",
+        "trades": 17,
+        "wins": 10,
+        "equity": 386.75,
+        "drawdown": 4.3
+      },
+      {
+        "date_utc": "2026-05-01",
+        "trades": 24,
+        "wins": 12,
+        "equity": 384.65,
+        "drawdown": 6.4
+      },
+      {
+        "date_utc": "2026-05-02",
+        "trades": 77,
+        "wins": 46,
+        "equity": 391.95,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-05-03",
+        "trades": 44,
+        "wins": 38,
+        "equity": 417.55,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-05-04",
+        "trades": 2,
+        "wins": 1,
+        "equity": 417.35,
+        "drawdown": 0.2
+      },
+      {
+        "date_utc": "2026-05-05",
+        "trades": 33,
+        "wins": 19,
+        "equity": 418.8,
+        "drawdown": 1.55
+      },
+      {
+        "date_utc": "2026-05-06",
+        "trades": 11,
+        "wins": 11,
+        "equity": 427.8,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-05-07",
+        "trades": 26,
+        "wins": 18,
+        "equity": 435.1,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-05-08",
+        "trades": 36,
+        "wins": 30,
+        "equity": 453.55,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-05-09",
+        "trades": 69,
+        "wins": 41,
+        "equity": 459.5,
+        "drawdown": 5.95
+      },
+      {
+        "date_utc": "2026-05-10",
+        "trades": 6,
+        "wins": 3,
+        "equity": 458.95,
+        "drawdown": 6.5
+      },
+      {
+        "date_utc": "2026-05-11",
+        "trades": 0,
+        "wins": 0,
+        "equity": 458.95,
+        "drawdown": 6.5
+      },
+      {
+        "date_utc": "2026-05-12",
+        "trades": 10,
+        "wins": 10,
+        "equity": 467.1,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-05-13",
+        "trades": 12,
+        "wins": 7,
+        "equity": 467.85,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-05-14",
+        "trades": 23,
+        "wins": 11,
+        "equity": 464.9,
+        "drawdown": 4.05
+      },
+      {
+        "date_utc": "2026-05-15",
+        "trades": 31,
+        "wins": 25,
+        "equity": 479.55,
+        "drawdown": 1.3
+      },
+      {
+        "date_utc": "2026-05-16",
+        "trades": 68,
+        "wins": 39,
+        "equity": 482.95,
+        "drawdown": 9.8
+      },
+      {
+        "date_utc": "2026-05-17",
+        "trades": 32,
+        "wins": 26,
+        "equity": 498.35,
+        "drawdown": 0.0
+      },
+      {
+        "date_utc": "2026-05-18",
+        "trades": 21,
+        "wins": 5,
+        "equity": 486.4,
+        "drawdown": 11.95
+      },
+      {
+        "date_utc": "2026-05-19",
+        "trades": 2,
+        "wins": 2,
+        "equity": 488.0,
+        "drawdown": 10.35
+      },
+      {
+        "date_utc": "2026-05-20",
+        "trades": 4,
+        "wins": 2,
+        "equity": 487.65,
+        "drawdown": 10.7
+      },
+      {
+        "date_utc": "2026-05-21",
+        "trades": 6,
+        "wins": 5,
+        "equity": 490.8,
+        "drawdown": 7.55
+      },
+      {
+        "date_utc": "2026-05-22",
+        "trades": 34,
+        "wins": 19,
+        "equity": 491.55,
+        "drawdown": 8.0
+      },
+      {
+        "date_utc": "2026-05-23",
+        "trades": 96,
+        "wins": 34,
+        "equity": 457.7,
+        "drawdown": 41.85
+      },
+      {
+        "date_utc": "2026-05-24",
+        "trades": 8,
+        "wins": 8,
+        "equity": 464.1,
+        "drawdown": 35.45
+      },
+      {
+        "date_utc": "2026-05-25",
+        "trades": 0,
+        "wins": 0,
+        "equity": 464.1,
+        "drawdown": 35.45
+      },
+      {
+        "date_utc": "2026-05-26",
+        "trades": 8,
+        "wins": 2,
+        "equity": 459.7,
+        "drawdown": 39.85
+      },
+      {
+        "date_utc": "2026-05-27",
+        "trades": 20,
+        "wins": 11,
+        "equity": 459.75,
+        "drawdown": 39.8
+      },
+      {
+        "date_utc": "2026-05-28",
+        "trades": 15,
+        "wins": 12,
+        "equity": 466.65,
+        "drawdown": 32.9
+      },
+      {
+        "date_utc": "2026-05-29",
+        "trades": 29,
+        "wins": 16,
+        "equity": 466.7,
+        "drawdown": 32.85
+      },
+      {
+        "date_utc": "2026-05-30",
+        "trades": 65,
+        "wins": 48,
+        "equity": 489.5,
+        "drawdown": 10.05
+      },
+      {
+        "date_utc": "2026-05-31",
+        "trades": 19,
+        "wins": 11,
+        "equity": 490.45,
+        "drawdown": 9.1
+      },
+      {
+        "date_utc": "2026-06-01",
+        "trades": 17,
+        "wins": 10,
+        "equity": 491.7,
+        "drawdown": 7.85
+      },
+      {
+        "date_utc": "2026-06-02",
+        "trades": 21,
+        "wins": 7,
+        "equity": 483.6,
+        "drawdown": 15.95
+      },
+      {
+        "date_utc": "2026-06-03",
+        "trades": 3,
+        "wins": 2,
+        "equity": 484.3,
+        "drawdown": 15.25
+      },
+      {
+        "date_utc": "2026-06-04",
+        "trades": 22,
+        "wins": 10,
+        "equity": 480.65,
+        "drawdown": 18.9
+      },
+      {
+        "date_utc": "2026-06-05",
+        "trades": 20,
+        "wins": 8,
+        "equity": 475.25,
+        "drawdown": 24.3
+      },
+      {
+        "date_utc": "2026-06-06",
+        "trades": 28,
+        "wins": 16,
+        "equity": 476.45,
+        "drawdown": 23.1
+      },
+      {
+        "date_utc": "2026-06-07",
+        "trades": 37,
+        "wins": 18,
+        "equity": 472.1,
+        "drawdown": 27.45
+      },
+      {
+        "date_utc": "2026-06-08",
+        "trades": 8,
+        "wins": 7,
+        "equity": 476.7,
+        "drawdown": 22.85
+      },
+      {
+        "date_utc": "2026-06-09",
+        "trades": 4,
+        "wins": 4,
+        "equity": 479.95,
+        "drawdown": 19.6
+      },
+      {
+        "date_utc": "2026-06-10",
+        "trades": 19,
+        "wins": 13,
+        "equity": 484.9,
+        "drawdown": 14.65
+      }
+    ],
+    "concurrency": 5,
+    "decision_priority": [
+      "BTCUSDT-10",
+      "BTCUSDT-30",
+      "ETHUSDT-10",
+      "ETHUSDT-30"
+    ],
+    "by_lane": {
+      "BTCUSDT-10": 1007,
+      "BTCUSDT-30": 1135,
+      "ETHUSDT-10": 856,
+      "ETHUSDT-30": 929
+    }
+  }
+}

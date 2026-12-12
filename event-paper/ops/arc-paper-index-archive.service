@@ -1,0 +1,19 @@
+[Unit]
+Description=Archive retained HiBT index seconds for BTC and ETH
+After=arc-paper.service
+
+[Service]
+Type=oneshot
+User=arc-paper
+Group=arc-paper
+ExecStart=/usr/bin/python3 -B /opt/arc-paper/ops/archive_index_ticks.py
+StateDirectory=arc-paper-history
+StateDirectoryMode=0700
+UMask=0077
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+# SQLite's read-only WAL reader may need to initialize the shared-memory sidecar.
+ReadWritePaths=/var/lib/arc-paper
+ReadOnlyPaths=/var/lib/arc-paper/ledger.sqlite

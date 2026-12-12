@@ -1,0 +1,23 @@
+[Unit]
+Description=Arc Paper HTTPS listener
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=arc-paper
+Group=arc-paper
+RuntimeDirectory=arc-paper-proxy
+RuntimeDirectoryMode=0750
+ExecStart=/usr/sbin/nginx -p /run/arc-paper-proxy/ -c /etc/arc-paper/https.conf -g "daemon off;"
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+
+[Install]
+WantedBy=multi-user.target
+

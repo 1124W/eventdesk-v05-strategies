@@ -1,0 +1,29 @@
+[Unit]
+Description=Arc Paper event contract simulator
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=arc-paper
+Group=arc-paper
+WorkingDirectory=/opt/arc-paper/server
+StateDirectory=arc-paper
+StateDirectoryMode=0750
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=-/etc/arc-paper-news.conf
+EnvironmentFile=-/etc/arc-paper/paper.env
+ExecStart=/opt/arc-paper/venv/bin/python /opt/arc-paper/server/server.py --host 127.0.0.1 --port 18746 --db /var/lib/arc-paper/ledger.sqlite
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictSUIDSGID=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

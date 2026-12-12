@@ -1,0 +1,425 @@
+<!-- Lucian UX/UI Prompt #047 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#047 -->
+<!-- Lucian UX/UI Prompt #031 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#031 -->
+<!-- Lucian UX/UI Prompt #096 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#096 -->
+<!-- Lucian UX/UI Prompt #062 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#062 -->
+<!-- Lucian UX/UI Prompt #039 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#039 -->
+<!-- Lucian UX/UI Prompt #433 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#433 -->
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f5f8">
+  <title>弧线 · 事件合约管理台</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main id="auth" class="auth">
+    <div class="auth-top"><div class="brand"><i class="brand-mark" aria-hidden="true"></i><span>弧线 <b>ARC</b></span></div><button id="auth-theme-toggle" data-theme-button class="theme-button" type="button" aria-pressed="false">深色模式</button></div>
+    <div class="auth-layout">
+      <section class="auth-intro"><p class="eyebrow">ARC / EVENT CONTRACTS</p><h1>每一次决策，<br>都有迹可循。</h1><p class="auth-description">查看行情、量化策略与模拟交易记录。<br>欢迎回到弧线事件合约管理台。</p><div class="auth-orbit" aria-hidden="true"><i></i><i></i><i></i><span>ARC</span></div><div class="auth-tags"><span>行情跟踪</span><span>多策略量化</span><span>模拟盘</span></div></section>
+      <section class="ux u062" aria-label="登录管理台">
+        <form id="login-form" class="u062-pane u062-login">
+          <i class="brand-mark u062-logo" aria-hidden="true"></i>
+          <h3>欢迎回来</h3><p>登录弧线管理台，查看账户与策略。</p>
+          <div class="u062-f"><label for="login-user">用户名</label><div class="u062-box"><input id="login-user" name="username" autocomplete="username" placeholder="输入用户名" required maxlength="128"></div></div>
+          <div class="u062-f u062-pw"><label for="login-pass">密码</label><span class="u062-caps" aria-live="polite">大写锁定已开启</span><div class="u062-box"><input id="login-pass" name="password" type="password" autocomplete="current-password" placeholder="输入密码" aria-describedby="login-message" required maxlength="128"><button id="password-toggle" class="u062-eye" type="button" aria-pressed="false" aria-label="显示密码"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="u062-lid"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></g><path class="u062-slash" d="M4 4l16 16"/></svg></button></div></div>
+          <p id="login-message" class="feedback" role="status">正在检查登录状态…</p>
+          <button class="u062-go" id="login-button" type="submit" disabled><span>登录管理台</span><i aria-hidden="true"></i><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 13.5l4.5 4.5L20 8.5"/></svg></button>
+        </form>
+      </section>
+    </div>
+    <p class="auth-footer">弧线 · 事件合约管理台</p>
+  </main>
+  <div id="app" hidden>
+    <header class="mast"><div class="mast-inner">
+      <div class="brand"><i class="brand-mark" aria-hidden="true"></i><span>弧线 <b>ARC</b></span></div>
+      <span class="mast-product">事件合约管理台</span>
+      <div class="session"><a href="./ios/" target="_blank" rel="noopener" class="theme-button" style="text-decoration:none">手机端</a><button id="theme-toggle" data-theme-button class="theme-button" type="button" aria-pressed="false">深色模式</button><span class="session-avatar" aria-hidden="true">A</span><span id="user-name"></span><button type="button" id="logout">退出登录</button></div>
+    </div></header>
+    <div class="nav-bar"><div class="wrap"><nav class="ux u039-tabs main-tabs" aria-label="管理台导航"><span class="u039-pill" aria-hidden="true"></span>
+      <button class="u039-tab" type="button" data-page="overview" aria-current="page">总览</button><button class="u039-tab" type="button" data-page="orders">订单</button>
+      <button class="u039-tab" type="button" data-page="strategy">策略</button>
+      <button class="u039-tab" type="button" data-page="research">历史研究</button><button class="u039-tab" type="button" data-page="settings">账户设置</button>
+    </nav></div></div>
+    <main class="wrap workspace">
+      <div class="page-heading"><div><p class="eyebrow" id="page-kicker">WORKSPACE / OVERVIEW</p><h1 id="page-title" tabindex="-1">账户总览</h1><p class="page-description" id="page-description">账户表现、实时行情与运行状态。</p></div>
+        <div class="heading-actions"><div class="sync"><i id="sync-dot"></i><span id="last-sync">等待同步</span></div><button class="secondary" type="button" id="refresh"><span aria-hidden="true">↻</span> 刷新数据</button></div>
+      </div>
+      <p class="global-message" id="global-message" role="status" hidden></p>
+      <section id="view-overview" aria-label="账户总览">
+        <div id="overview-drawdown-alert" class="drawdown-alert-banner" role="alert" hidden></div>
+        <div class="metrics">
+          <article class="metric hero"><h2>可用余额 <span>U</span></h2><strong id="balance">—</strong><small>账户总额 <span id="equity">—</span> U</small></article>
+          <article class="metric"><h2>持仓占用 <span>U</span></h2><strong id="locked">—</strong><small>当前持仓 <span id="open-count">—</span> 笔</small></article>
+          <article class="metric"><h2>累计盈亏 <span>U</span></h2><strong id="pnl">—</strong><small>已结算订单的净额</small></article>
+          <article class="metric"><h2>订单总数 <span>笔</span></h2><strong id="total-count">—</strong><small>已平仓 <span id="closed-count">—</span> 笔</small></article>
+        </div>
+        <article class="panel home-research-panel" aria-label="实时模拟盘收益曲线">
+          <div class="panel-heading home-equity-heading">
+            <div><h2>实时模拟盘收益曲线</h2><p class="hint" id="home-research-model">默认展示当前收益最高的策略，可手动切换查看各策略或综合收益</p></div>
+            <div class="home-equity-controls">
+              <label class="home-equity-picker"><span>收益分类</span><select id="home-equity-select" aria-label="切换策略收益曲线" disabled><option value="all">全部策略综合</option></select></label>
+            </div>
+          </div>
+          <p id="home-research-status" class="feedback" role="status"></p>
+          <div id="home-research-empty" class="empty">正在读取模拟盘已结算订单收益…</div>
+          <div id="home-research-chart" class="ux u096 home-research" hidden>
+            <div class="u096-h"><small id="home-research-caption">模拟盘实时累计净盈亏</small><b class="u096-p" id="home-research-value">—</b><div class="u096-d"><b id="home-research-dd"></b><span id="home-research-date"></span></div></div>
+            <div class="u096-ch" id="home-research-touch" tabindex="0" role="slider" aria-label="实时模拟盘收益曲线，左右方向键查看结算节点" aria-valuemin="0">
+              <svg viewBox="0 0 900 236" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="home-research-gradient" class="u096-gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".3"/><stop offset="1" stop-opacity="0"/></linearGradient><clipPath id="home-research-clip"><rect id="home-research-clip-rect" x="0" y="-20" width="900" height="276"/></clipPath></defs><line class="u096-ref" x1="0" x2="900"/><path class="u096-base"/><g class="u096-clip" clip-path="url(#home-research-clip)"><path class="u096-area" fill="url(#home-research-gradient)"/><path class="u096-line"/></g><line class="u096-cur" y1="0" y2="236"/><circle class="u096-ring" r="5"/><circle class="u096-dot" r="5.5"/></svg><span class="u096-tag"></span>
+            </div><div class="chart-axis"><span id="home-research-start"></span><span id="home-research-end"></span></div>
+          </div>
+          <div class="home-research-footer"><p id="home-research-note" class="hint">按模拟盘实际已结算订单实时累计，从 0 U 起算。</p><div><button type="button" id="home-research-retry" class="text-button" hidden>重新读取</button><button type="button" id="home-research-open" class="text-button" disabled>查看对应订单 →</button></div></div>
+        </article>
+        <div class="overview-grid">
+          <article class="panel"><div class="panel-heading"><h2>指数行情</h2><span class="muted">USDT</span></div><div id="quotes" class="quote-list"></div></article>
+          <article class="panel"><div class="panel-heading"><h2>自动开单</h2><span id="auto-pill" class="pill">—</span></div>
+            <dl class="key-values"><div><dt id="auto-volume-label">自动开仓数量</dt><dd id="today-orders">—</dd></div>
+              <div><dt id="strategy-time-label">上次策略评估</dt><dd id="last-decision">—</dd></div><div><dt id="strategy-info-label">评估结果</dt><dd id="strategy-message">—</dd></div></dl>
+          </article>
+        </div>
+        <article class="panel"><div class="panel-heading"><h2>最近持仓</h2><button class="text-button" type="button" id="see-orders">查看订单 ›</button></div><div id="overview-positions"></div></article>
+        <details id="mfpi-observation-fold" class="panel research-method"><summary>MFPI L2 最新分钟预测</summary>
+          <div class="panel-heading"><h2 id="mfpi-predictions-title">MFPI L2 · 30 分钟模拟预测</h2><button class="text-button" type="button" data-stream="meeting_mfpi">已结算订单 ›</button></div>
+          <p id="mfpi-run-status" class="hint" role="status">正在读取模型状态…</p>
+          <div class="automation-grid" id="mfpi-observations"></div>
+          <div id="mfpi-stats"></div>
+          <details class="research-method"><summary>模型怎样判断开仓方向</summary><p class="hint">模型把每根已收盘的币安现货 1 分钟 K 线转换为 53 项输入，涵盖价格在近期区间的位置、均线偏离和动能等。固定的两组权重分别计算未来 30 分钟的看涨、看跌分数。页面同时显示上一分钟与本分钟的分数，只有一个方向从 60% 或以下升到 60% 以上时才触发。连续高于阈值会等待下一次穿越，两边同时触发则跳过。两项分数独立计算，60% 是触发阈值，实际胜率见该模式的已结算订单。</p></details>
+        </details>
+      </section>
+      <section id="view-orders" hidden aria-label="订单">
+        <article class="panel"><div class="panel-heading split-heading">
+          <div class="segmented" aria-label="订单状态"><button id="tab-open" aria-pressed="true">当前持仓</button><button id="tab-history" aria-pressed="false">已平仓</button></div>
+          <span class="muted" id="order-total"></span></div>
+          <div class="filter-toolbar"><p id="order-filter-summary" class="hint">全部品种 · 全部来源 · 全部日期</p><div><button type="button" class="text-button" id="clear-order-filters" hidden>清除筛选</button><button type="button" class="secondary" id="open-order-filters" aria-haspopup="dialog">筛选订单 <span id="order-filter-count"></span></button></div></div>
+          <div id="order-stats" class="order-stats-host" aria-live="polite" hidden></div>
+
+          <p id="orders-message" class="feedback" role="status"></p><div id="order-list"></div>
+          <div class="pagination"><span id="page-number"></span><div><button class="secondary" id="previous" disabled>上一页</button><button class="secondary" id="next" disabled>下一页</button></div></div>
+        </article>
+      </section>
+      <section id="view-strategy" hidden aria-label="策略" class="page-stack">
+        <p id="strategy-load-message" class="feedback" role="status"></p>
+
+        <!-- 第一梯队 #1：留出期最高胜率王牌策略 -->
+        <article class="panel extreme-card priority-tier-card" aria-labelledby="eth10-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">TOP TIER · 优选王牌 #1</p>
+              <h2 id="eth10-title">10min/30min 极值策略（LightGBM 五模型分位数）</h2>
+            </div>
+            <div class="strategy-head-actions">
+              <span class="pill good">ETH 30m 63.97% · 10m 61.85%</span>
+              <button class="text-button" type="button" data-stream="eth10_selective">已结算模拟单 ›</button>
+            </div>
+          </div>
+          <p>使用币安 USDT 本位永续合约分钟行情。10 分钟和 30 分钟各训练五个 LightGBM 模型，合并 BTC 与 ETH 样本。每分钟收盘按品种和期限计算平均得分，达到此前自然日得分的上阈值看涨，达到下阈值看跌。</p>
+          <label class="ux u433-row u433-sw-row switch-row"><span><strong>极值策略模拟开仓 <span class="pill good">主力推荐</span></strong><small>BTC 和 ETH 的 10、30 分钟合约共用每单金额及五个持仓名额。10 分钟胜单净收益 80%（平衡线 55.56%），30 分钟 85%（平衡线 54.05%）。留出期四个组合胜率 58.67%–63.97%。</small></span><input class="u433-in" type="checkbox" id="eth10_selective_enabled" role="switch" disabled><span class="u433-sw" aria-hidden="true"></span></label>
+          <form class="strategy-stake" data-strategy-amount="eth10_selective"></form>
+          <p id="eth10-mode-feedback" class="feedback" role="status"></p>
+          <div class="panel-heading extreme-analysis"><h3>留出期回测</h3>
+            <div class="research-controls"><label>品种<select id="extreme-symbol"><option value="ETHUSDT">ETH</option><option value="BTCUSDT">BTC</option><option value="joint">BTC + ETH 联合</option></select></label><label>期限<select id="extreme-horizon"><option value="10">10 分钟</option><option value="30" selected>30 分钟</option></select></label></div>
+          </div>
+          <p id="eth10-live-status" class="hint" role="status"></p>
+          <p id="eth10-report" class="hint" role="status"></p>
+          <div id="extreme-metrics" class="research-metrics"></div>
+          <div id="extreme-chart" hidden>
+            <div class="panel-heading"><h3>累计净收益与回撤</h3><output id="extreme-point" aria-live="off"></output></div>
+            <div class="extreme-legend"><span>日终净收益</span><span>日终回撤（负轴）</span></div>
+            <svg id="extreme-lines" viewBox="0 0 640 196" preserveAspectRatio="none" role="img" aria-label="留出期日终累计净收益和日终回撤"></svg>
+            <div class="chart-axis"><span id="extreme-start"></span><span id="extreme-end"></span></div>
+            <label class="extreme-cursor">观察日期<input id="extreme-day" type="range" min="0" step="1"></label>
+          </div>
+        </article>
+
+        <!-- 第一梯队 #1B：Claude 2026 重训版 AQT 极值策略（与原版分别记录模拟结果） -->
+        <article class="panel extreme-card priority-tier-card" aria-labelledby="aqt-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">PARALLEL BENCHMARK · 并排对比王牌 #1B（2026重训版）</p>
+              <h2 id="aqt-title">10min/30min 极值 · AQT 2026重训版（49因子纯永续1m自适应分位数）</h2>
+            </div>
+            <div class="strategy-head-actions">
+              <span class="pill good">ETH 10m 60.27% · 30m 59.50%</span>
+              <button class="text-button" type="button" data-stream="aqt_selective">已结算模拟单 ›</button>
+            </div>
+          </div>
+          <p>按论文独立复现并基于截至 2026 年最新币安 U 本位永续 1 分钟 K 线训练（仅需 1m K 线 49 项微观波动、主动买卖失衡与时间相位特征，零多空比延迟依赖）。BTC/ETH × 10m/30m 四个独立五种子 LightGBM 子模型按 28 天滚动分位数双尾触发，可与上方原版极值策略同时开启并排赛马对比。</p>
+          <label class="ux u433-row u433-sw-row switch-row"><span><strong>AQT 2026重训版模拟开仓 <span class="pill good">并排对比</span></strong><small>四个子模型各自独立维护 28 天评分簿与最多 5 笔并发上限（合计最多 20 笔并发），不挤占上方原版极值策略名额。2026-04 至 2026-12 样本外测试四个子模型胜率 57.39%–60.27%，日均合计约 43.6 笔。</small></span><input class="u433-in" type="checkbox" id="aqt_selective_enabled" role="switch" disabled><span class="u433-sw" aria-hidden="true"></span></label>
+          <form class="strategy-stake" data-strategy-amount="aqt_selective"></form>
+          <p id="aqt-mode-feedback" class="feedback" role="status"></p>
+          <div class="panel-heading extreme-analysis"><h3>2026 样本外测试与实时阈值</h3>
+            <div class="research-controls"><label>品种<select id="aqt-symbol"><option value="ETHUSDT">ETH</option><option value="BTCUSDT">BTC</option><option value="joint">四模型汇总</option></select></label><label>期限<select id="aqt-horizon"><option value="10" selected>10 分钟</option><option value="30">30 分钟</option></select></label></div>
+          </div>
+          <p id="aqt-live-status" class="hint" role="status"></p>
+          <p id="aqt-report" class="hint" role="status"></p>
+          <div id="aqt-metrics" class="research-metrics"></div>
+        </article>
+
+        <!-- 第一梯队 #2：30m 事件合约实测正期望策略组 + 双联柱状图与总表 -->
+        <article class="panel kit30m-priority-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">VERIFIED POSITIVE EDGE · 实测正期望（> 54.05% 盈亏线）</p>
+              <h2>优选 30 分钟震荡极值回归与市况策略组</h2>
+              <p class="hint">按无重叠回测实测胜率从高到低优先展示；信号触发后严格执行 30 分钟非重叠冷却防连亏。负期望基线（S2 强趋势回踩、S3 顺势突破）已自动拦截屏蔽。</p>
+            </div>
+            <button class="text-button" id="strategy-settings" type="button">账户设置 ›</button>
+          </div>
+          <div class="standby"><span id="strategy-standby" class="pill">读取中</span><p id="mode-summary"></p></div>
+
+          <label class="ux u433-row u433-sw-row switch-row">
+            <span>
+              <strong>S1 震荡极值回归 · 美盘尾盘精选 <span class="pill good">ETH 59.35% / BTC 56.85% · 尾盘 80.0%</span></strong>
+              <small>仅在 UTC 14:00–23:59（北京时间 22:00–次日 07:59）且 30m ADX &lt; 20 震荡市况下，当 30m 涨跌幅突破 48h 滚动 ±2.20σ 且近 10m 同向过冲时反向开 30 分钟单。</small>
+            </span>
+            <input class="u433-in" type="checkbox" id="kit30m_s1_us_enabled" role="switch" disabled><span class="u433-sw" aria-hidden="true"></span>
+          </label>
+          <div class="strategy-stake-wrap"><form class="strategy-stake" data-strategy-amount="kit30m_s1_us"></form><button class="text-button" type="button" data-stream="kit30m_s1_us">已结算单 ›</button></div>
+
+          <label class="ux u433-row u433-sw-row switch-row">
+            <span>
+              <strong>七因子 · 冻结版 <span class="pill good">BTC 57.89%</span></strong>
+              <small>按 5 分钟已收盘行情识别牛熊震荡市况，评估 BTC 的 30 分钟机会。</small>
+            </span>
+            <input class="u433-in" type="checkbox" id="factor7_enabled" role="switch" disabled><span class="u433-sw" aria-hidden="true"></span>
+          </label>
+          <div class="strategy-stake-wrap"><form class="strategy-stake" data-strategy-amount="factor7"></form><button class="text-button" type="button" data-stream="factor7">已结算单 ›</button></div>
+
+          <label class="ux u433-row u433-sw-row switch-row">
+            <span>
+              <strong>S1 震荡极值均值回归（全天候） <span class="pill good">ETH 56.86% / BTC 55.05%</span></strong>
+              <small>全天 24 小时监控 BTC 与 ETH：30m ADX &lt; 20 无趋势低波动体制下，48h 滚动 |Z_30m| &gt; 2.20 过冲衰竭反向入场，单品种 30 分钟严格无重叠冷却。</small>
+            </span>
+            <input class="u433-in" type="checkbox" id="kit30m_s1_enabled" role="switch" disabled><span class="u433-sw" aria-hidden="true"></span>
+          </label>
+          <div class="strategy-stake-wrap"><form class="strategy-stake" data-strategy-amount="kit30m_s1"></form><button class="text-button" type="button" data-stream="kit30m_s1">已结算单 ›</button></div>
+
+          <label class="ux u433-row u433-sw-row switch-row">
+            <span>
+              <strong>S3 压缩假突破反向回归（ETH 专项） <span class="pill good">ETH 55.35% · 最大连亏 5</span></strong>
+              <small>仅交易 ETH（自动屏蔽负期望的 BTC）：30m 布林带宽处于近 100 根底部 20% 极窄蓄势后，10m 急拉/急跌超 0.35% 时反向博弈假突破回归。</small>
+            </span>
+            <input class="u433-in" type="checkbox" id="kit30m_s3_rev_enabled" role="switch" disabled><span class="u433-sw" aria-hidden="true"></span>
+          </label>
+          <div class="strategy-stake-wrap"><form class="strategy-stake" data-strategy-amount="kit30m_s3_rev"></form><button class="text-button" type="button" data-stream="kit30m_s3_rev">已结算单 ›</button></div>
+
+          <label class="ux u433-row u433-sw-row switch-row">
+            <span>
+              <strong>S4 双币同步极值共振 <span class="pill good">BTC &amp; ETH 54.39%</span></strong>
+              <small>BTC 与 ETH 同时出现同向 48h 滚动 |Z_30m| &gt; 2.00 恐慌抛售或逼空过冲时双币同步反向开 30 分钟单，过滤单币独立假信号。</small>
+            </span>
+            <input class="u433-in" type="checkbox" id="kit30m_s4_enabled" role="switch" disabled><span class="u433-sw" aria-hidden="true"></span>
+          </label>
+          <div class="strategy-stake-wrap"><form class="strategy-stake" data-strategy-amount="kit30m_s4"></form><button class="text-button" type="button" data-stream="kit30m_s4">已结算单 ›</button></div>
+
+          <p class="feedback" id="mode-feedback" role="status"></p>
+
+          <!-- 嵌入 30m 事件合约回测双柱状图与时段速查、总表 -->
+          <div id="kit30m-strategy-report" class="kit30m-report-card">
+            <div class="panel-heading">
+              <div>
+                <h3>30 分钟事件合约多策略无重叠胜率与 UTC 时段拆解</h3>
+                <p class="hint">赔付率 0.85（盈亏平衡胜率 54.05%）· 严格因果防未来函数 · 同品种 30 分钟无重叠冷却</p>
+              </div>
+              <span class="pill good">尾盘胜率 80.0%</span>
+            </div>
+            <div class="kit30m-session-strip" aria-label="S1策略各时段实测胜率速查">
+              <div class="kit30m-session-chip best">
+                <small>黄金尾盘 · 北京 05:00–07:59 (UTC 21–23)</small>
+                <strong>BTC 80.0% · ETH 80.0%</strong>
+              </div>
+              <div class="kit30m-session-chip good">
+                <small>美盘主力 · 北京 22:00–04:59 (UTC 14–20)</small>
+                <strong>ETH 57.1% · BTC 53.2%</strong>
+              </div>
+              <div class="kit30m-session-chip muted-chip">
+                <small>亚欧盘过滤 · 北京 08:00–21:59 (UTC 00–13)</small>
+                <strong>51.2%–52.5%（S1精选自动避开）</strong>
+              </div>
+            </div>
+            <figure class="kit30m-figure">
+              <img src="./backtest_30m_baseline.png" alt="30分钟事件合约多策略无重叠胜率对比与S1分UTC时段胜率图" class="kit30m-chart-img" loading="lazy">
+              <figcaption class="hint">左图：6 组 30m 策略无重叠实测胜率对比（红虚线 54.05% 为盈亏平衡线，S1 美盘尾盘精选与 S1 震荡极值回归显著跑赢，S2 追涨回踩与 S3 顺势突破均在平衡线下方）；右图：S1 极值回归分 UTC 时段胜率。</figcaption>
+            </figure>
+            <details class="research-method" id="kit30m-table-fold" open>
+              <summary>查看 30m 策略完整回测汇总表（含已屏蔽的负期望对照基线）</summary>
+              <p id="kit30m-report-message" class="hint" role="status"></p>
+              <div class="table-scroll" id="kit30m-table-host"></div>
+            </details>
+          </div>
+        </article>
+
+        <!-- 次选与观察策略折叠区（避免低胜率或未稳定策略干扰首选视线） -->
+        <details id="secondary-strategy-fold" class="panel research-archive secondary-strategy-fold">
+          <summary>
+            <span>
+              <strong>展开次选与观察策略（MFPI L2 / 三指标共振 / 常规市况）</strong>
+              <small>历史胜率低于上方优选梯队或仅特定单所达标，默认收起以防误开，可按需展开供模拟观察</small>
+            </span>
+            <span aria-hidden="true">＋</span>
+          </summary>
+          <div class="archive-content">
+            <label class="ux u433-row u433-sw-row switch-row"><span><strong>MFPI L2 模拟预测 <span class="pill">观察</span></strong><small>每分钟收盘后评估 BTC 和 ETH。单个方向的分数由 60% 或以下升至 60% 以上时，按账户规则开 30 分钟模拟单。</small></span><input class="u433-in" type="checkbox" id="meeting_mfpi_enabled" role="switch" disabled><span class="u433-sw" aria-hidden="true"></span></label>
+            <form class="strategy-stake" data-strategy-amount="meeting_mfpi"></form>
+            <label class="ux u433-row u433-sw-row switch-row"><span><strong>布林通道、CCI 与 MACD 共振 <span class="pill">次选</span></strong><small>每分钟检查 HiBT 的 BTC、ETH 指数；三指标同向且双均线确认交叉时开 10 或 30 分钟模拟单（币安现货样本胜率偏低，建议仅模拟观察）。</small></span><input class="u433-in" type="checkbox" id="resonance_enabled" role="switch" disabled><span class="u433-sw" aria-hidden="true"></span></label>
+            <form class="strategy-stake" data-strategy-amount="resonance"></form>
+            <p id="resonance-mode-feedback" class="feedback" role="status"></p>
+            <p class="hint"><strong>常规策略</strong>采用 BTC 指数的已收盘行情评估方向，按账户设定的市况规则开模拟单。</p>
+            <form class="strategy-stake" data-strategy-amount="regular"></form>
+          </div>
+        </details>
+      </section>
+      <section id="view-research" hidden aria-label="历史研究" class="page-stack">
+        <article class="panel research-selector">
+          <div class="panel-heading"><div><p class="eyebrow">RESEARCH LAB</p><h2>策略研究工作台</h2></div><span class="pill">历史回测</span></div>
+          <div class="research-selection"><label>行情来源<select data-custom id="rd-market" disabled><option>读取中</option></select></label><label>策略<select data-custom id="rd-model" disabled><option>读取中</option></select></label><label>代表方案<select data-custom id="rd-run" disabled><option>读取中</option></select></label></div>
+          <label class="rd-all-runs"><input id="rd-all-runs" type="checkbox">显示该策略的全部归档方案 <span id="rd-run-count"></span></label>
+          <div class="ux u047 research-period" id="rd-period">
+            <div class="u047-seg" role="radiogroup" aria-label="研究时间范围" aria-describedby="rd-range-note">
+              <span class="u047-knob" aria-hidden="true"></span>
+              <button class="u047-opt" type="button" role="radio" aria-checked="false" tabindex="-1" data-period="1m" disabled>近1个月</button>
+              <button class="u047-opt" type="button" role="radio" aria-checked="true" data-period="6m" disabled>近半年</button>
+              <button class="u047-opt" type="button" role="radio" aria-checked="false" tabindex="-1" data-period="1y" disabled>近1年</button>
+              <button class="u047-opt" type="button" role="radio" aria-checked="false" tabindex="-1" data-period="all" disabled>全部</button>
+              <button class="u047-opt" type="button" role="radio" aria-checked="false" tabindex="-1" data-period="custom" disabled>自定义</button>
+            </div>
+          </div>
+          <p id="rd-range-note" class="hint period-note">默认近半年，按所选研究方案的真实最后入场日期回推。</p>
+          <div class="filter-toolbar"><p id="rd-scope" class="hint">读取研究目录…</p><div><button type="button" id="rd-clear" class="text-button" hidden>恢复默认</button><button type="button" class="secondary" id="open-research-filters" aria-haspopup="dialog" disabled>筛选范围</button></div></div>
+          <p id="rd-status" class="feedback" role="status"></p>
+        </article>
+        <div id="rd-body" aria-busy="false">
+          <div id="rd-summary" class="research-metrics"></div>
+          <article class="panel research-equity-panel">
+            <div class="panel-heading"><div><h2>累计净收益曲线</h2><p class="hint">按所选订单的结算时间累计，从 0 U 开始。</p></div><span class="pill" id="rd-payout">—</span></div>
+            <div id="rd-chart-empty" class="empty">选择研究方案后显示收益曲线</div>
+            <div id="rd-chart" class="ux u096 research-chart" hidden>
+              <div class="u096-h"><small>当前观察点 · 累计净盈亏</small><b class="u096-p" id="rd-chart-value">—</b><div class="u096-d"><b id="rd-chart-dd"></b><span id="rd-chart-date"></span></div></div>
+              <div class="u096-ch" id="rd-chart-touch" tabindex="0" role="slider" aria-label="累计净收益曲线，使用左右方向键查看观察点" aria-valuemin="0">
+                <svg viewBox="0 0 900 236" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="rd-area-gradient" class="u096-gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".3"/><stop offset="1" stop-opacity="0"/></linearGradient><clipPath id="rd-curve-clip"><rect class="rd-clip-rect" x="0" y="-20" width="900" height="276"/></clipPath></defs><g class="rd-grid"></g><line class="u096-ref" x1="0" x2="900"/><path class="u096-base"/><g class="u096-clip" clip-path="url(#rd-curve-clip)"><path class="u096-area" fill="url(#rd-area-gradient)"/><path class="u096-line"/></g><line class="u096-cur" y1="0" y2="236"/><circle class="u096-dot" r="5.5"/></svg><span class="u096-tag"></span>
+              </div><div class="chart-axis"><span id="rd-chart-start"></span><span id="rd-chart-end"></span></div>
+            </div>
+            <p id="rd-chart-note" class="hint chart-note"></p>
+            <details class="research-method"><summary>按月查看收益</summary><div id="rd-monthly"></div></details>
+          </article>
+          <div class="research-support"><article class="panel"><div class="panel-heading"><h2>结果分布</h2><span class="muted">所选全部订单</span></div><div id="rd-distribution"></div></article><article class="panel"><div class="panel-heading"><h2>研究口径</h2><span id="rd-cadence" class="muted"></span></div><div id="rd-method"></div></article></div>
+          <article class="panel"><div class="panel-heading"><div><h2>回测订单</h2><p class="hint">与上方曲线使用相同的模型和筛选条件。</p></div><span class="muted" id="rd-total"></span></div><div id="rd-orders"></div><div class="pagination"><span id="rd-page"></span><div><button type="button" class="secondary" id="rd-previous" disabled>上一页</button><button type="button" class="secondary" id="rd-next" disabled>下一页</button></div></div></article>
+        </div>
+        <details class="panel research-method" id="kit30m-research-fold" open>
+          <summary><strong>30 分钟事件合约多策略无重叠回测与 UTC 时段胜率拆解（S1–S4 对照归档）</strong></summary>
+          <p class="hint">合约周期 30 分钟 · 赔付率 0.85 · 盈亏平衡胜率 54.05% · 同币种严格 30 分钟非重叠冷却 · 数据集与脚本归档于 research/event_contract_30m/</p>
+          <figure class="kit30m-figure">
+            <img src="./backtest_30m_baseline.png" alt="30分钟事件合约多策略无重叠胜率与UTC时段拆解图" class="kit30m-chart-img" loading="lazy">
+          </figure>
+          <div class="table-scroll" id="kit30m-research-table"></div>
+        </details>
+        <details class="research-method" id="resonance-backtest"><summary>三指标共振 · 10 分钟与 30 分钟回测</summary>
+          <div class="research-controls"><label>回测窗口<select id="resonance-window"><option value="30">近 30 天</option><option value="180">近 180 天</option><option value="365">近 365 天</option></select></label></div>
+          <p id="resonance-report-message" class="hint" role="status"></p><div class="table-scroll" id="resonance-results"></div><p id="resonance-report-params" class="hint"></p>
+        </details>
+        <details id="archived-comparison" class="research-archive"><summary><strong>择时与模型对照实验</strong></summary><div class="page-stack archive-content">
+        <article class="panel"><div class="panel-heading"><h2>Logistic＋GBM 双模型同向确认</h2><span id="dual-model-status" class="pill">读取中</span></div>
+          <div id="dual-model"></div>
+          <div id="dual-forward"></div>
+          <details class="research-method" id="dual-history"><summary>查看历史信号与跨平台结算</summary>
+            <div class="research-controls"><label>信号品种<select id="dual-symbol"><option value="all">所有品种</option><option value="BTCUSDT">BTCUSDT</option><option value="ETHUSDT">ETHUSDT</option></select></label></div>
+            <p id="dual-history-message" class="feedback" role="status"></p><div id="dual-history-results"></div>
+          </details></article>
+        <article class="panel"><div class="panel-heading"><h2>按市况分配因子权重</h2><span class="pill">研究实验</span></div>
+          <div id="mix-observation"></div><div id="mix-results"></div></article>
+        <article class="panel"><div class="panel-heading"><h2>入场时点对比</h2><span class="pill">研究实验</span></div>
+          <div class="research-controls">
+            <label>冻结策略<select id="timing-model"></select></label>
+            <label>行情与检验方式<select id="timing-market"><option value="hibt_transfer">HiBT 指数 · 迁移检验</option><option value="spot_walk_forward">BTC 现货 · 滚动检验</option></select></label>
+            <label>市场状态<select id="timing-regime"><option value="all">全部市况</option><option value="bull">短周期牛市</option><option value="bear">短周期熊市</option><option value="range">震荡</option></select></label>
+          </div><div id="timing-results"></div>
+          <details class="research-method"><summary>查看 11 月上半月 HiBT 独立窗口复核</summary><div id="timing-early"></div></details>
+          <details class="research-method"><summary>查看三种入场方式的线上前瞻验证</summary><div id="timing-forward"></div></details></article>
+        <article class="panel"><div class="panel-heading"><h2>策略样本外对比</h2><span id="comparison-symbol" class="muted"></span></div>
+          <div class="research-controls">
+            <label>行情与检验方式<select id="comparison-market"><option value="hibt_transfer">HiBT 指数 · 迁移检验</option><option value="spot_walk_forward">BTC 现货 · 滚动检验</option></select></label>
+            <label>市场状态<select id="comparison-regime"><option value="all">全部市况</option><option value="bull">短周期牛市</option><option value="bear">短周期熊市</option><option value="range">震荡</option></select></label>
+          </div><p id="comparison-message" class="feedback" role="status"></p><div id="strategy-comparison"></div></article>
+        </div></details>
+        <details id="legacy-research" class="research-archive"><summary><span><strong>其他历史研究</strong><small>原始择时归档、30 分钟市况分组与旧版逐笔明细</small></span><span aria-hidden="true">＋</span></summary><div class="page-stack archive-content">
+        <article id="timing-archive" class="panel"><div class="panel-heading"><h2>择时回测逐笔明细</h2><span id="archive-total" class="muted"></span></div>
+          <button type="button" class="secondary" id="archive-november">查看 2026 年 11 月 1–27 日币安现货七因子回测</button>
+          <div class="research-controls">
+            <label>行情来源<select id="archive-market"><option value="hibt">HiBT 指数</option><option value="spot">币安现货</option></select></label>
+            <label>冻结策略<select id="archive-model"><option value="library">原分市况策略</option><option value="factor_mix">七因子权重组合</option></select></label>
+            <label>入场方案<select id="archive-scheme"><option value="grid_00">整点与半点</option><option value="grid_15">每小时 15 / 45 分</option><option value="first_m5">每 5 分钟首个信号</option><option value="grid_05">每小时 05 / 35 分</option><option value="grid_10">每小时 10 / 40 分</option><option value="grid_20">每小时 20 / 50 分</option><option value="grid_25">每小时 25 / 55 分</option></select></label>
+            <label>入场市况<select id="archive-regime"><option value="all">全部市况</option><option value="bull">短周期牛市</option><option value="bear">短周期熊市</option><option value="range">震荡</option></select></label>
+            <label>入场起点（含）<input type="datetime-local" id="archive-from"></label>
+            <label>入场终点（不含）<input type="datetime-local" id="archive-to"></label>
+          </div><p class="hint">BTC 历史回测 · 30 分钟 · 每笔 250 U · 按分钟开盘价折算，筛选和明细均使用北京时间。 <button type="button" class="text-button" id="archive-clear-dates">清除时段</button></p>
+          <p id="archive-summary" class="model-note"></p>
+          <p id="archive-message" class="feedback" role="status"></p><div id="archive-table"></div>
+          <div class="pagination archive-pages"><span id="archive-page-number"></span>
+            <form id="archive-pagination"><button type="button" class="secondary" id="archive-previous" disabled>上一页</button>
+              <button type="button" class="secondary" id="archive-next" disabled>下一页</button>
+              <input id="archive-jump" type="number" min="1" step="1" aria-label="目标页码" required disabled><button id="archive-go" class="secondary" disabled>跳页</button>
+            </form></div></article>
+        <article class="panel research-panel"><div class="panel-heading"><h2>30 分钟回测表现</h2><span class="muted">BTCUSDT</span></div>
+          <div class="research-controls">
+            <label>行情与检验方式<select id="research-market"><option value="hibt_transfer">HiBT 指数 · 迁移检验</option><option value="spot_walk_forward">BTC 现货 · 滚动检验</option></select></label>
+            <label>分组依据<select id="research-scope"><option value="intraday">24 小时市况</option><option value="macro">200 日周期</option></select></label>
+            <label>市场状态<select id="research-regime"><option value="all">全部市况</option><option value="bull">短周期牛市</option><option value="bear">短周期熊市</option><option value="range">震荡</option></select></label>
+          </div><p id="research-message" class="feedback" role="status"></p><div id="research-results"></div></article>
+        <article class="panel"><div class="panel-heading"><h2>回测订单明细</h2><span id="research-order-total" class="muted"></span></div>
+          <div class="news-filters"><label>订单方向<select id="research-direction"><option value="">全部方向</option><option value="up">看涨</option><option value="down">看跌</option></select></label>
+            <label>结算结果<select id="research-outcome"><option value="">全部结果</option><option value="win">胜</option><option value="loss">负</option><option value="tie">平</option><option value="unknown">缺价</option></select></label></div>
+          <p id="research-order-message" class="feedback" role="status"></p><div id="research-orders"></div>
+          <div class="pagination"><span id="research-page-number"></span><div><button type="button" class="secondary" id="research-previous" disabled>上一页</button><button type="button" class="secondary" id="research-next" disabled>下一页</button></div></div>
+        </article>
+        </div></details>
+      </section>
+
+      <section id="view-settings" hidden aria-label="账户设置">
+        <article class="panel"><details class="research-method"><summary>三指标共振参数</summary><form id="resonance-form"><div class="form-grid" id="resonance-fields"></div><button class="primary" type="submit" id="resonance-save" disabled>保存参数</button><p id="resonance-config-message" class="feedback" role="status"></p></form></details><p id="resonance-live-status" class="hint" role="status"></p></article>
+        <article class="panel form-panel"><div class="panel-heading"><h2>模拟账户与风控熔断设置</h2><span class="pill good">保存后生效</span></div>
+          <div id="settings-drawdown-banner" class="drawdown-status-box" aria-live="polite"></div>
+          <form id="settings-form"><fieldset id="settings-fields" disabled>
+            <label class="ux u433-row u433-sw-row switch-row"><span><strong>模拟盘自动开单总开关</strong><small>开启并保存后，服务器 24 小时按已启用的量化行情策略评估机会；达到下方设定的回撤百分比时将自动停止熔断。</small></span><input class="u433-in" type="checkbox" id="setting-auto" role="switch"><span class="u433-sw" aria-hidden="true"></span></label>
+            <div class="form-grid">
+              <label><span id="cap-label">每日自动开仓数量（笔，默认 200，填 0 无上限）</span><input type="number" id="setting-cap" min="0" step="1" required></label>
+              <label>风控回撤自动熔断百分比（%，填 0 不限）<input type="number" id="setting-dd-pct" min="0" max="99.9" step="0.1" placeholder="例如 10 表示回撤 10% 自动停止" required></label>
+              <label>风控基准资金（U，填 0 按总净值峰值算回撤%，也可填实际本金如 2000）<input type="number" id="setting-risk-capital" min="0" max="1000000000" step="0.01" required></label>
+              <label>手动默认金额（5–2,000 U）<input type="number" id="setting-amount" min="5" max="2000" step=".01" required></label>
+            </div>
+            <p class="hint" id="cap-hint"></p>
+            <div class="save-bar">
+              <p class="feedback" id="settings-message" role="status"></p>
+              <div class="settings-btn-group">
+                <button type="button" class="secondary" id="btn-cap-unlimited">单量设为无上限 (0)</button>
+                <button class="primary" id="save-settings">保存账户与风控设置</button>
+              </div>
+            </div>
+          </fieldset></form>
+        </article>
+      </section>
+    </main>
+    <footer class="wrap"><span><b>ARC</b> 弧线 · 北京时间（UTC+8）</span><span>本管理台记录模拟交易。</span></footer>
+    <dialog id="order-filter-dialog" class="filter-dialog" aria-labelledby="order-filter-title"><div class="sheet-grip" aria-hidden="true"></div><div class="dialog-heading"><div><h2 id="order-filter-title">筛选订单</h2><p class="hint">时间按北京时间，起日和止日均包含。</p></div><button type="button" class="secondary" id="close-order-filters" aria-label="关闭订单筛选">关闭</button></div>
+          <form id="filter-form" class="filters sheet-fields">
+            <label>品种<select data-custom id="filter-symbol"><option value="">全部品种</option><option>BTCUSDT</option><option>ETHUSDT</option></select></label>
+            <label>订单来源<select data-custom id="filter-kind"><option value="">全部来源</option><option value="eth10_selective">10min/30min极值</option><option value="aqt_selective">10min/30min极值·AQT重训</option><option value="kit30m_s1_us">S1极值回归·美盘尾盘</option><option value="factor7">七因子</option><option value="kit30m_s1">S1震荡极值回归</option><option value="kit30m_s3_rev">S3压缩假突破(ETH)</option><option value="kit30m_s4">S4双币极值共振</option><option value="factor7_replay">七因子历史回放</option><option value="meeting_mfpi">MFPI L2 模拟预测</option><option value="resonance">三指标共振</option><option value="regular">常规策略</option><option value="manual">手动开单</option><option value="legacy_auto">历史自动开单</option></select></label>
+            <label>开仓起日<input type="date" id="filter-from"></label><label>开仓止日<input type="date" id="filter-to"></label>
+            <div class="sheet-footer filter-buttons"><button class="primary" id="apply-order-filters">应用筛选</button><button class="secondary" type="button" id="reset-filters">重置条件</button></div>
+          <p id="order-filter-feedback" class="feedback" role="status"></p></form><button type="button" class="text-button sheet-cancel" id="cancel-order-filters">取消，不修改筛选</button></dialog>
+    <dialog id="research-filter-dialog" class="filter-dialog" aria-labelledby="research-filter-title"><div class="sheet-grip" aria-hidden="true"></div><div class="dialog-heading"><div><h2 id="research-filter-title">筛选研究范围</h2><p class="hint">同时更新汇总、曲线和订单。</p></div><button type="button" class="secondary" id="research-filter-close" aria-label="关闭研究筛选">关闭</button></div>
+      <form id="rd-filter-form" class="sheet-fields"><label>入场市况<select data-custom id="rd-regime"><option value="all">全部市况</option></select></label><label>开仓方向<select data-custom id="rd-direction"><option value="all">全部方向</option><option value="up">看涨</option><option value="down">看跌</option></select></label><label>结算结果<select data-custom id="rd-outcome"><option value="all">全部结果</option><option value="win">胜</option><option value="loss">负</option><option value="tie">平</option><option value="unknown">缺价</option></select></label><label>入场起日（含）<input type="date" id="rd-from"></label><label>入场止日（含）<input type="date" id="rd-to"></label><p class="hint sheet-full">按北京时间筛选开仓日；选中订单的到期时间可能跨到次日。筛选盈亏结果后，曲线仅反映该子集。</p><p class="feedback sheet-full" id="rd-filter-feedback" role="status"></p><div class="sheet-footer"><button type="button" class="secondary" id="rd-reset">重置条件</button><button class="primary" id="rd-apply">应用筛选</button></div></form><button type="button" class="text-button sheet-cancel" id="research-filter-cancel">取消，不修改筛选</button></dialog>
+    <dialog id="order-dialog" aria-labelledby="detail-title"><div class="dialog-heading"><h2 id="detail-title">订单详情</h2><button type="button" class="secondary" id="close-detail">关闭</button></div><dl id="order-detail" class="key-values"></dl></dialog>
+    <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-effect">
+      <h2 id="delete-title">撤销整笔手动订单？</h2>
+      <dl id="delete-detail" class="key-values"></dl>
+      <p class="hint" id="delete-effect"></p>
+      <p class="feedback" id="delete-message" role="status"></p>
+      <div class="delete-actions"><button type="button" class="secondary" id="cancel-delete" autofocus>取消</button><button type="button" class="primary delete-primary" id="confirm-delete">确认撤销</button></div>
+    </dialog>
+  </div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+[Unit]
+Description=Check renewal of Arc Events iPhone public IP certificate
+After=network-online.target nginx.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/root/.acme.sh/acme.sh --cron --home /root/.acme.sh --config-home /etc/arc-paper-ios/acme --cert-home /etc/arc-paper-ios/acme/certs
+UMask=0077

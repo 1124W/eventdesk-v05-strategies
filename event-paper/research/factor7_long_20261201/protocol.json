@@ -1,0 +1,68 @@
+{
+  "study_id": "factor7-duration-comparison-m5-20261201",
+  "frozen_before_results": true,
+  "strategy_version": "btc-regime-factor-mix-30m-v1",
+  "current_model_sha256": "be4fb3fb47eb3a5695cfcf757b5f9c724a187c15d55220d4b32afce49cdebafa",
+  "market": "Binance BTCUSDT spot M1 price proxy",
+  "timezone": "Asia/Shanghai",
+  "cadence_minutes": 5,
+  "horizons_minutes": [10, 30],
+  "signal_input": "Exactly 288 consecutive, fully closed M5 candles. M30 groups aligned backwards from each decision, unchanged seven-factor production definitions.",
+  "factor_families": ["trend", "breakout", "reversion", "momentum", "williams_reentry", "keltner_break", "wick_reversal"],
+  "threshold": 0.55,
+  "model_modes": {
+    "walk_forward": {
+      "start_beijing": "2020-01-01T00:00:00+08:00",
+      "model_schedule": "Use the existing annual_folds regime_policy from adaptive30/regime_mix.json for 2020-2026, switch to current 2026-11-01 frozen model at that timestamp.",
+      "training": "Previously frozen policies only: preceding18 months fit, following6 months validation. No refitting, relabeling or parameter selection in this study.",
+      "label": "Chronological walk-forward historical replay; each fold's weight estimation uses pre-cutoff data. Factor architecture was developed retrospectively, not a prospective live test."
+    },
+    "current_frozen": {
+      "start_beijing": "2018-01-01T00:00:00+08:00",
+      "model_schedule": "One current production model at all historical timestamps. Includes that model's own fit/validation periods; explicitly not out-of-sample. Research-only backcast bypasses inference cutoff guard without changing coefficients."
+    },
+    "post_freeze": {
+      "start_beijing": "2026-11-01T00:00:00+08:00",
+      "model_schedule": "Subset of current_frozen orders after actual model cutoff; cross-boundary position check retained."
+    }
+  },
+  "capital": {
+    "stake_u": 250,
+    "winning_net_bonus_assumption": 0.853,
+    "win_cents": 21325,
+    "loss_cents": -25000,
+    "tie_cents": 0,
+    "positions": 1,
+    "compounding": false,
+    "payout_sensitivity": [0.75, 0.8, 0.853, 0.9, 1.0]
+  },
+  "execution": {
+    "entry_price": "M1 opening price at decision timestamp",
+    "expiry_price": "M1 opening price exactly horizon minutes after entry",
+    "admission": "Each horizon independently takes first signal while flat; expiry same-time reentry allowed. Carry positions across years and model updates. No daily target forcing orders.",
+    "missing": "Do not fill gaps. Input history incomplete: no signal. Missing entry/expiry/path: unknown outcome, still occupy full horizon.",
+    "research_end": "Freeze official server time to completed-minute boundary. Exclude trades whose expiry is at or after end-exclusive. Report latest omitted decisions separately."
+  },
+  "metrics": {
+    "win_rate": "wins/(wins+losses); ties and unknown excluded",
+    "pnl": "Fixed stake cashflow in integer cents. No platform fees, compounding or extra execution latency.",
+    "max_drawdown": "Peak-to-trough known-result cumulative PnL, starting from zero; unknown contributes no assumed PnL.",
+    "grouping": "By entry timestamp in Beijing time; calendar-year/month/day panels include zero-order calendar periods.",
+    "regime": "Unchanged short-term production bull/bear/range classifier, not a long-term economic cycle label.",
+    "uncertainty": "Wilson95 descriptive interval and weekly calendar-cluster bootstrap for overall decisive win rate; resample joint win/loss weekly counts, 2000 draws, fixed seed20261201; not a future guarantee."
+  },
+  "verification": [
+    "Validate verified long source hash and join overlap with verified monthly snapshot.",
+    "Check causal vectorized factors against original adaptive30.facts on sampled and near-threshold windows.",
+    "Compare 30m walk_forward prior period to existing timing_comparison first_m5, and explain any source-data correction.",
+    "Compare every prior accepted 30m trade against existing read-only timing_trades.sqlite.",
+    "Reconcile November current30m with57 orders,34 wins22 losses1 tie,+1750.50U.",
+    "Check each admitted entry/expiry price and entire minute path, no overlap and no timestamp duplicates."
+  ],
+  "limitations": [
+    "The existing coefficients were trained using30-minute outcomes.10-minute testing is unchanged-signal horizon transfer, not a newly trained10-minute model.",
+    "85.3% winning net bonus is an assumption shared for comparability, not verified current Binance or HiBT10-minute payout.",
+    "Minute price proxies cannot establish actual target-platform second-level entry/settlement or realized account PnL.",
+    "Production model, server, switches, balances and orders are not modified."
+  ]
+}

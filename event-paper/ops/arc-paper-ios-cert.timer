@@ -1,0 +1,10 @@
+[Unit]
+Description=Check Arc Events iPhone certificate every six hours
+
+[Timer]
+OnCalendar=*-*-* 00,06,12,18:15:00
+RandomizedDelaySec=180
+Persistent=true
+
+[Install]
+WantedBy=timers.target

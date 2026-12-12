@@ -1,0 +1,21 @@
+[Unit]
+Description=Evaluate BTC and ETH paired consensus observation
+After=network-online.target arc-paper.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=arc-paper
+Group=arc-paper
+WorkingDirectory=/opt/arc-paper
+ExecStart=/usr/bin/python3 -B -m consensus30.worker
+StateDirectory=arc-paper-consensus
+StateDirectoryMode=0700
+UMask=0077
+TimeoutStartSec=50s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/arc-paper
+ReadOnlyPaths=/var/lib/arc-paper/ledger.sqlite

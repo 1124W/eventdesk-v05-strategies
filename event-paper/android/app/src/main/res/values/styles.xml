@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">弧线模拟盘</string>
+    <style name="ArcTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#305AD3</item>
+        <item name="android:windowBackground">#F4F6FA</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#F4F6FA</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+    </style>
+</resources>

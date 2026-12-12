@@ -1,0 +1,11 @@
+[Unit]
+Description=Preserve HiBT settlement price history every five minutes
+
+[Timer]
+OnCalendar=*-*-* *:00/5:20
+AccuracySec=2s
+Persistent=true
+Unit=arc-paper-index-archive.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,34 @@
+{
+    admin off
+    persist_config off
+    auto_https off
+    default_sni 198.51.100.10
+    storage file_system {
+        root "@@STATE@@/legacy-android/storage"
+    }
+    log default {
+        output file "@@STATE@@/logs/legacy-android.log"
+    }
+}
+
+https://198.51.100.10:18443 {
+    tls "@@STATE@@/legacy-android/android-cert.pem" "@@STATE@@/legacy-android/android-key.pem"
+    @native path /api/login /api/logout /api/state /api/orders /api/settings /api/candles /api/password /api/health
+    handle @native {
+        request_body {
+            max_size 8KB
+        }
+        reverse_proxy 127.0.0.1:18746 {
+            header_up X-Real-IP {http.request.remote.host}
+        }
+    }
+    redir /admin /admin/ 308
+    handle /admin/* {
+        reverse_proxy 127.0.0.1:18747 {
+            header_up X-Real-IP {http.request.remote.host}
+        }
+    }
+    handle {
+        respond 404
+    }
+}

@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.p12
+*.key
+*.jks
+*.dpapi
+.env
+.env.*
+!.env.example
+android/.idea/
+android/local.properties
+android/.gradle/
+android/**/build/
+*.sqlite-journal

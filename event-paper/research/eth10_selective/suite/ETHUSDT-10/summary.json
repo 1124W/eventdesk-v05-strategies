@@ -1,0 +1,64 @@
+{
+  "symbol": "ETHUSDT",
+  "horizon_minutes": 10,
+  "concurrency": 5,
+  "stake": 1,
+  "payout": 0.8,
+  "round_trip_cost_per_stake": 0.0,
+  "break_even": 0.5555555555555556,
+  "train_start": "2023-05-25T00:00:00+00:00",
+  "cut": "2026-01-01T00:00:00+00:00",
+  "end_exclusive": "2026-06-11T00:00:00+00:00",
+  "model_seeds": [
+    7,
+    108,
+    209,
+    310,
+    411
+  ],
+  "training_rows": {
+    "BTCUSDT": 1369964,
+    "ETHUSDT": 1369949
+  },
+  "feature_count": 75,
+  "input_panel_sha256": "046ba98186c4c355731235d6a5a148e5f3f37321af8a07cd71c461a1ad720ca8",
+  "feature_version": "reconstructed-75-v1",
+  "model_sha256": {
+    "model-7.txt": "ced10ebe86e4f89eb8d3c1ec08ec3a26aec78014d845695c3f8be33ec3008ce6",
+    "model-108.txt": "6d78dfe811349165baf49d33754f1b463a144aef2d09e8f12754c266f7425cc7",
+    "model-209.txt": "8e0762cb66c0c72343b7ef89c94e050a9442e0966dd16e46fce3fcfca4ac4a64",
+    "model-310.txt": "12139c09ee98a42d376d1e5f7034fd2a29b90548ecee5e0190e78aba0eeb1ec8",
+    "model-411.txt": "5f84791c779d72d18dbda340470d9a3c4fe4f90e946175faaeccbe44f21b338a"
+  },
+  "status": "EVALUATED",
+  "rule": {
+    "lookback_days": 14,
+    "alpha_each_tail": 0.0041396926268129205,
+    "training_wr": 0.658392101551481,
+    "training_trades_per_day": 11.171218487394958
+  },
+  "holdout": {
+    "calendar_days": 161,
+    "bars": 231840,
+    "scored_bars": 231840,
+    "days_with_thresholds": 151,
+    "raw_signals": 1902,
+    "skipped_cap": 193,
+    "skipped_end": 0,
+    "skipped_missing_expiry": 0,
+    "trades": 1709,
+    "wins": 1057,
+    "long": 837,
+    "short": 872,
+    "ties": 0,
+    "trades_per_day": 10.614906832298137,
+    "win_rate": 0.6184903452311293,
+    "wilson95": [
+      0.595218782422746,
+      0.6412304218596201
+    ],
+    "net_ev_per_stake": 0.11328262141603275,
+    "net_pnl_stakes": 193.60000000000116,
+    "max_drawdown_stakes": 41.00000000000027
+  }
+}

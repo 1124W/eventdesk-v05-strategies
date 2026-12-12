@@ -1,0 +1,25 @@
+[Unit]
+Description=Arc Paper browser administration
+After=network.target arc-paper.service
+
+[Service]
+Type=simple
+User=arc-paper-admin
+DynamicUser=yes
+StateDirectory=arc-paper-admin
+StateDirectoryMode=0700
+WorkingDirectory=/opt/arc-paper-admin
+Environment=ARC_ADMIN_RESEARCH=/opt/arc-paper-admin/summary_web.json
+Environment=ARC_ADMIN_STRATEGY_COMPARISON=/opt/arc-paper-admin/comparison.json
+EnvironmentFile=-/etc/arc-paper-admin.conf
+ExecStart=/usr/bin/python3 -B /opt/arc-paper-admin/admin_server.py
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

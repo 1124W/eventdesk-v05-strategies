@@ -1,0 +1,10 @@
+[Unit]
+Description=Evaluate completed market minutes for the Arc consensus strategy
+
+[Timer]
+OnCalendar=*-*-* *:*:03
+AccuracySec=200ms
+Unit=arc-paper-consensus.service
+
+[Install]
+WantedBy=timers.target

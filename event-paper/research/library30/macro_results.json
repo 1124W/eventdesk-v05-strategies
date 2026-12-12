@@ -1,0 +1,2332 @@
+{
+  "method": {
+    "day": "UTC 00:00–24:00; changes at 08:00 Asia/Shanghai",
+    "daily_close_minutes": "exact 23:59 UTC M1 close",
+    "mean": "200 consecutive calendar closes ending on prior UTC day",
+    "bull": "previous close > 1.05 * SMA200",
+    "bear": "previous close < 0.95 * SMA200",
+    "transition": "inclusive band [0.95, 1.05]",
+    "unknown": "one or more required daily closes missing",
+    "outcome_unknown": "selected trade without complete minute price path",
+    "coverage_minutes": "wall-clock time in test window, including warm-up and missing intraday signals"
+  },
+  "hashes": {
+    "spot": "1b14e8804d02e15b97144ceaaafe9bee0270c537f124cf6fd04b5723e91d8d9a",
+    "index": "95cd100cb3405d0ab91050f3ae79cbc80739cef3c3690ce3809932e398529059",
+    "index_daily": "1eef9a9adbdfa41cc4bf358300456ca8e865a63acce911793be1497c4ac13f24",
+    "spot_results": "feb63722517681ba1b0d6999fe0eaae89a973b4d0f7a70bb37bca0bb860b6931",
+    "index_results": "333b3a396fccff574300fd60e7327fd4f4ff024beb4dfafd666db9bfbefaee51",
+    "model": "216c41d36538a165a7fb7b79ba9870281e789c5fa881fc43940e3fa4b33c5aee"
+  },
+  "hibt_daily_source": {
+    "endpoint": "https://fapi.hibt0.com/open-api/v2/market/indexCandle",
+    "symbol": "btc_usdt",
+    "type": "D1",
+    "limit": 500,
+    "start": 1795564800000,
+    "first_open_ms_utc": 1777507200000,
+    "last_open_ms_utc": 1795564800000,
+    "count": 210,
+    "m1_crosscheck": [
+      {
+        "utc_open_ms": 1794787200000,
+        "daily_close": "64875.949",
+        "m1_close": "64875.949",
+        "difference": "0.000"
+      },
+      {
+        "utc_open_ms": 1794873600000,
+        "daily_close": "64942.929",
+        "m1_close": "64942.929",
+        "difference": "0.000"
+      },
+      {
+        "utc_open_ms": 1794960000000,
+        "daily_close": "63064.314",
+        "m1_close": "63064.314",
+        "difference": "0.000"
+      },
+      {
+        "utc_open_ms": 1795046400000,
+        "daily_close": "61980.261",
+        "m1_close": "61980.261",
+        "difference": "0.000"
+      },
+      {
+        "utc_open_ms": 1795132800000,
+        "daily_close": "58947.338",
+        "m1_close": "58947.338",
+        "difference": "0.000"
+      },
+      {
+        "utc_open_ms": 1795219200000,
+        "daily_close": "60209.767",
+        "m1_close": "60209.767",
+        "difference": "0.000"
+      },
+      {
+        "utc_open_ms": 1795305600000,
+        "daily_close": "61265.038",
+        "m1_close": "61265.038",
+        "difference": "0.000"
+      },
+      {
+        "utc_open_ms": 1795392000000,
+        "daily_close": "61276.822",
+        "m1_close": "61276.822",
+        "difference": "0.000"
+      },
+      {
+        "utc_open_ms": 1795478400000,
+        "daily_close": "59824.868",
+        "m1_close": "59824.868",
+        "difference": "0.000"
+      },
+      {
+        "utc_open_ms": 1795564800000,
+        "daily_close": "60452.568",
+        "m1_close": "60452.568",
+        "difference": "0.000"
+      }
+    ]
+  },
+  "spot_walk_forward": {
+    "start": "2020-01-01T00:00+08:00",
+    "end_exclusive": "2026-11-01T00:00+08:00",
+    "all": {
+      "orders": 16758,
+      "up": 8206,
+      "down": 8552,
+      "wins": 9645,
+      "losses": 7108,
+      "ties": 0,
+      "unknown": 5,
+      "win_rate": 0.5757177818898108,
+      "net_u": 279796.25,
+      "net_per_order_u": 16.701262460454846,
+      "max_drawdown_u": 6072.0,
+      "max_loss_streak": 10,
+      "first": "2020-01-01T00:00+08:00",
+      "last": "2025-12-31T23:00+08:00",
+      "coverage_minutes": 3594240,
+      "opportunities": 118967,
+      "flat": 102209,
+      "distinct_utc_days_with_opportunities": 2497,
+      "first_opportunity": "2020-01-01T00:00+08:00",
+      "last_opportunity": "2026-10-31T23:00+08:00"
+    },
+    "cycles": {
+      "bull": {
+        "orders": 11090,
+        "up": 5408,
+        "down": 5682,
+        "wins": 6388,
+        "losses": 4699,
+        "ties": 0,
+        "unknown": 3,
+        "win_rate": 0.5761702895282763,
+        "net_u": 187491.0,
+        "net_per_order_u": 16.910886623974022,
+        "max_drawdown_u": 6470.0,
+        "max_loss_streak": 10,
+        "first": "2020-01-29T08:00+08:00",
+        "last": "2025-10-28T07:00+08:00",
+        "coverage_minutes": 1973760,
+        "opportunities": 65153,
+        "flat": 54063,
+        "distinct_utc_days_with_opportunities": 1371,
+        "first_opportunity": "2020-01-29T08:00+08:00",
+        "last_opportunity": "2026-10-31T23:00+08:00"
+      },
+      "bear": {
+        "orders": 3461,
+        "up": 1721,
+        "down": 1740,
+        "wins": 1983,
+        "losses": 1477,
+        "ties": 0,
+        "unknown": 1,
+        "win_rate": 0.573121387283237,
+        "net_u": 53624.75,
+        "net_per_order_u": 15.498482658959537,
+        "max_drawdown_u": 6094.75,
+        "max_loss_streak": 8,
+        "first": "2020-01-01T00:00+08:00",
+        "last": "2025-12-31T23:00+08:00",
+        "coverage_minutes": 1210080,
+        "opportunities": 40231,
+        "flat": 36770,
+        "distinct_utc_days_with_opportunities": 841,
+        "first_opportunity": "2020-01-01T00:00+08:00",
+        "last_opportunity": "2026-08-20T07:30+08:00"
+      },
+      "transition": {
+        "orders": 2207,
+        "up": 1077,
+        "down": 1130,
+        "wins": 1274,
+        "losses": 932,
+        "ties": 0,
+        "unknown": 1,
+        "win_rate": 0.5775158658204895,
+        "net_u": 38680.5,
+        "net_per_order_u": 17.534224841341796,
+        "max_drawdown_u": 6562.75,
+        "max_loss_streak": 8,
+        "first": "2020-01-15T08:30+08:00",
+        "last": "2025-11-11T21:00+08:00",
+        "coverage_minutes": 410400,
+        "opportunities": 13583,
+        "flat": 11376,
+        "distinct_utc_days_with_opportunities": 285,
+        "first_opportunity": "2020-01-15T08:00+08:00",
+        "last_opportunity": "2026-08-21T07:30+08:00"
+      },
+      "unknown": {
+        "orders": 0,
+        "up": 0,
+        "down": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "unknown": 0,
+        "win_rate": null,
+        "net_u": 0.0,
+        "net_per_order_u": null,
+        "max_drawdown_u": 0.0,
+        "max_loss_streak": 0,
+        "first": null,
+        "last": null,
+        "coverage_minutes": 0,
+        "opportunities": 0,
+        "flat": 0,
+        "distinct_utc_days_with_opportunities": 0,
+        "first_opportunity": null,
+        "last_opportunity": null
+      }
+    },
+    "ranges": [
+      {
+        "state": "bear",
+        "start": "2020-01-01T00:00+08:00",
+        "end_exclusive": "2020-01-15T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2020-01-15T08:00+08:00",
+        "end_exclusive": "2020-01-24T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2020-01-24T08:00+08:00",
+        "end_exclusive": "2020-01-27T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2020-01-27T08:00+08:00",
+        "end_exclusive": "2020-01-29T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2020-01-29T08:00+08:00",
+        "end_exclusive": "2020-01-30T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2020-01-30T08:00+08:00",
+        "end_exclusive": "2020-01-31T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2020-01-31T08:00+08:00",
+        "end_exclusive": "2020-02-04T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2020-02-04T08:00+08:00",
+        "end_exclusive": "2020-02-06T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2020-02-06T08:00+08:00",
+        "end_exclusive": "2020-02-27T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2020-02-27T08:00+08:00",
+        "end_exclusive": "2020-03-09T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2020-03-09T08:00+08:00",
+        "end_exclusive": "2020-04-27T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2020-04-27T08:00+08:00",
+        "end_exclusive": "2020-04-30T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2020-04-30T08:00+08:00",
+        "end_exclusive": "2021-05-20T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2021-05-20T08:00+08:00",
+        "end_exclusive": "2021-05-21T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2021-05-21T08:00+08:00",
+        "end_exclusive": "2021-05-22T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2021-05-22T08:00+08:00",
+        "end_exclusive": "2021-05-25T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2021-05-25T08:00+08:00",
+        "end_exclusive": "2021-05-26T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2021-05-26T08:00+08:00",
+        "end_exclusive": "2021-05-27T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2021-05-27T08:00+08:00",
+        "end_exclusive": "2021-05-28T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2021-05-28T08:00+08:00",
+        "end_exclusive": "2021-06-15T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2021-06-15T08:00+08:00",
+        "end_exclusive": "2021-06-16T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2021-06-16T08:00+08:00",
+        "end_exclusive": "2021-08-07T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2021-08-07T08:00+08:00",
+        "end_exclusive": "2021-08-14T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2021-08-14T08:00+08:00",
+        "end_exclusive": "2021-08-15T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2021-08-15T08:00+08:00",
+        "end_exclusive": "2021-08-21T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2021-08-21T08:00+08:00",
+        "end_exclusive": "2021-08-25T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2021-08-25T08:00+08:00",
+        "end_exclusive": "2021-08-26T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2021-08-26T08:00+08:00",
+        "end_exclusive": "2021-08-27T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2021-08-27T08:00+08:00",
+        "end_exclusive": "2021-08-28T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2021-08-28T08:00+08:00",
+        "end_exclusive": "2021-08-31T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2021-08-31T08:00+08:00",
+        "end_exclusive": "2021-09-02T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2021-09-02T08:00+08:00",
+        "end_exclusive": "2021-09-08T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2021-09-08T08:00+08:00",
+        "end_exclusive": "2021-09-19T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2021-09-19T08:00+08:00",
+        "end_exclusive": "2021-09-20T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2021-09-20T08:00+08:00",
+        "end_exclusive": "2021-09-21T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2021-09-21T08:00+08:00",
+        "end_exclusive": "2021-09-23T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2021-09-23T08:00+08:00",
+        "end_exclusive": "2021-09-25T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2021-09-25T08:00+08:00",
+        "end_exclusive": "2021-10-01T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2021-10-01T08:00+08:00",
+        "end_exclusive": "2021-10-02T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2021-10-02T08:00+08:00",
+        "end_exclusive": "2021-12-10T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2021-12-10T08:00+08:00",
+        "end_exclusive": "2021-12-12T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2021-12-12T08:00+08:00",
+        "end_exclusive": "2021-12-14T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2021-12-14T08:00+08:00",
+        "end_exclusive": "2021-12-24T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2021-12-24T08:00+08:00",
+        "end_exclusive": "2021-12-29T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2021-12-29T08:00+08:00",
+        "end_exclusive": "2022-01-06T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2022-01-06T08:00+08:00",
+        "end_exclusive": "2022-03-28T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2022-03-28T08:00+08:00",
+        "end_exclusive": "2022-04-01T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2022-04-01T08:00+08:00",
+        "end_exclusive": "2022-04-02T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2022-04-02T08:00+08:00",
+        "end_exclusive": "2022-04-03T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2022-04-03T08:00+08:00",
+        "end_exclusive": "2022-04-04T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2022-04-04T08:00+08:00",
+        "end_exclusive": "2022-04-06T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2022-04-06T08:00+08:00",
+        "end_exclusive": "2023-01-13T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2023-01-13T08:00+08:00",
+        "end_exclusive": "2023-01-15T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2023-01-15T08:00+08:00",
+        "end_exclusive": "2023-03-10T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2023-03-10T08:00+08:00",
+        "end_exclusive": "2023-03-13T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2023-03-13T08:00+08:00",
+        "end_exclusive": "2023-08-18T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2023-08-18T08:00+08:00",
+        "end_exclusive": "2023-08-27T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2023-08-27T08:00+08:00",
+        "end_exclusive": "2023-08-28T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2023-08-28T08:00+08:00",
+        "end_exclusive": "2023-09-01T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2023-09-01T08:00+08:00",
+        "end_exclusive": "2023-09-08T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2023-09-08T08:00+08:00",
+        "end_exclusive": "2023-09-09T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2023-09-09T08:00+08:00",
+        "end_exclusive": "2023-09-15T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2023-09-15T08:00+08:00",
+        "end_exclusive": "2023-09-25T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2023-09-25T08:00+08:00",
+        "end_exclusive": "2023-09-29T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2023-09-29T08:00+08:00",
+        "end_exclusive": "2023-10-21T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2023-10-21T08:00+08:00",
+        "end_exclusive": "2024-06-25T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2024-06-25T08:00+08:00",
+        "end_exclusive": "2024-06-26T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2024-06-26T08:00+08:00",
+        "end_exclusive": "2024-06-29T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2024-06-29T08:00+08:00",
+        "end_exclusive": "2024-06-30T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2024-06-30T08:00+08:00",
+        "end_exclusive": "2024-07-04T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2024-07-04T08:00+08:00",
+        "end_exclusive": "2024-07-16T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2024-07-16T08:00+08:00",
+        "end_exclusive": "2024-08-03T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2024-08-03T08:00+08:00",
+        "end_exclusive": "2024-08-05T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2024-08-05T08:00+08:00",
+        "end_exclusive": "2024-08-09T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2024-08-09T08:00+08:00",
+        "end_exclusive": "2024-08-12T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2024-08-12T08:00+08:00",
+        "end_exclusive": "2024-08-13T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2024-08-13T08:00+08:00",
+        "end_exclusive": "2024-08-15T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2024-08-15T08:00+08:00",
+        "end_exclusive": "2024-08-18T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2024-08-18T08:00+08:00",
+        "end_exclusive": "2024-08-19T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2024-08-19T08:00+08:00",
+        "end_exclusive": "2024-08-22T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2024-08-22T08:00+08:00",
+        "end_exclusive": "2024-08-28T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2024-08-28T08:00+08:00",
+        "end_exclusive": "2024-09-19T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2024-09-19T08:00+08:00",
+        "end_exclusive": "2024-10-16T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2024-10-16T08:00+08:00",
+        "end_exclusive": "2025-02-27T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2025-02-27T08:00+08:00",
+        "end_exclusive": "2025-03-03T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2025-03-03T08:00+08:00",
+        "end_exclusive": "2025-03-04T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2025-03-04T08:00+08:00",
+        "end_exclusive": "2025-03-05T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2025-03-05T08:00+08:00",
+        "end_exclusive": "2025-03-08T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2025-03-08T08:00+08:00",
+        "end_exclusive": "2025-03-11T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2025-03-11T08:00+08:00",
+        "end_exclusive": "2025-03-12T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2025-03-12T08:00+08:00",
+        "end_exclusive": "2025-04-07T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2025-04-07T08:00+08:00",
+        "end_exclusive": "2025-04-12T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2025-04-12T08:00+08:00",
+        "end_exclusive": "2025-04-23T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2025-04-23T08:00+08:00",
+        "end_exclusive": "2025-05-05T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2025-05-05T08:00+08:00",
+        "end_exclusive": "2025-05-07T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2025-05-07T08:00+08:00",
+        "end_exclusive": "2025-09-26T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2025-09-26T08:00+08:00",
+        "end_exclusive": "2025-09-27T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2025-09-27T08:00+08:00",
+        "end_exclusive": "2025-10-12T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2025-10-12T08:00+08:00",
+        "end_exclusive": "2025-10-13T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2025-10-13T08:00+08:00",
+        "end_exclusive": "2025-10-16T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2025-10-16T08:00+08:00",
+        "end_exclusive": "2025-10-27T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2025-10-27T08:00+08:00",
+        "end_exclusive": "2025-10-28T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2025-10-28T08:00+08:00",
+        "end_exclusive": "2025-11-05T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2025-11-05T08:00+08:00",
+        "end_exclusive": "2025-11-11T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2025-11-11T08:00+08:00",
+        "end_exclusive": "2025-11-12T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2025-11-12T08:00+08:00",
+        "end_exclusive": "2026-05-05T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2026-05-05T08:00+08:00",
+        "end_exclusive": "2026-05-18T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2026-05-18T08:00+08:00",
+        "end_exclusive": "2026-05-21T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2026-05-21T08:00+08:00",
+        "end_exclusive": "2026-05-23T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2026-05-23T08:00+08:00",
+        "end_exclusive": "2026-05-24T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2026-05-24T08:00+08:00",
+        "end_exclusive": "2026-05-27T08:00+08:00"
+      },
+      {
+        "state": "bear",
+        "start": "2026-05-27T08:00+08:00",
+        "end_exclusive": "2026-08-20T08:00+08:00"
+      },
+      {
+        "state": "transition",
+        "start": "2026-08-20T08:00+08:00",
+        "end_exclusive": "2026-08-21T08:00+08:00"
+      },
+      {
+        "state": "bull",
+        "start": "2026-08-21T08:00+08:00",
+        "end_exclusive": "2026-11-01T00:00+08:00"
+      }
+    ]
+  },
+  "spot_folds": [
+    {
+      "start": "2020-01-01T00:00+08:00",
+      "end_exclusive": "2021-01-01T00:00+08:00",
+      "all": {
+        "orders": 2514,
+        "up": 1001,
+        "down": 1513,
+        "wins": 1517,
+        "losses": 996,
+        "ties": 0,
+        "unknown": 1,
+        "win_rate": 0.6036609629924393,
+        "net_u": 74500.25,
+        "net_per_order_u": 29.645941106247513,
+        "max_drawdown_u": 3999.5,
+        "max_loss_streak": 10,
+        "first": "2020-01-01T00:00+08:00",
+        "last": "2020-12-31T21:00+08:00",
+        "coverage_minutes": 527040,
+        "opportunities": 17148,
+        "flat": 14634,
+        "distinct_utc_days_with_opportunities": 367,
+        "first_opportunity": "2020-01-01T00:00+08:00",
+        "last_opportunity": "2020-12-31T23:00+08:00"
+      },
+      "cycles": {
+        "bull": {
+          "orders": 1866,
+          "up": 757,
+          "down": 1109,
+          "wins": 1132,
+          "losses": 733,
+          "ties": 0,
+          "unknown": 1,
+          "win_rate": 0.606970509383378,
+          "net_u": 58149.0,
+          "net_per_order_u": 31.179088471849866,
+          "max_drawdown_u": 3999.5,
+          "max_loss_streak": 10,
+          "first": "2020-01-29T08:00+08:00",
+          "last": "2020-12-31T21:00+08:00",
+          "coverage_minutes": 391200,
+          "opportunities": 12724,
+          "flat": 10858,
+          "distinct_utc_days_with_opportunities": 272,
+          "first_opportunity": "2020-01-29T08:00+08:00",
+          "last_opportunity": "2020-12-31T23:00+08:00"
+        },
+        "bear": {
+          "orders": 461,
+          "up": 171,
+          "down": 290,
+          "wins": 272,
+          "losses": 189,
+          "ties": 0,
+          "unknown": 0,
+          "win_rate": 0.5900216919739696,
+          "net_u": 10754.0,
+          "net_per_order_u": 23.327548806941433,
+          "max_drawdown_u": 1823.5,
+          "max_loss_streak": 5,
+          "first": "2020-01-01T00:00+08:00",
+          "last": "2020-04-27T07:30+08:00",
+          "coverage_minutes": 95520,
+          "opportunities": 3132,
+          "flat": 2671,
+          "distinct_utc_days_with_opportunities": 67,
+          "first_opportunity": "2020-01-01T00:00+08:00",
+          "last_opportunity": "2020-04-27T07:30+08:00"
+        },
+        "transition": {
+          "orders": 187,
+          "up": 73,
+          "down": 114,
+          "wins": 113,
+          "losses": 74,
+          "ties": 0,
+          "unknown": 0,
+          "win_rate": 0.6042780748663101,
+          "net_u": 5597.25,
+          "net_per_order_u": 29.931818181818183,
+          "max_drawdown_u": 2573.5,
+          "max_loss_streak": 8,
+          "first": "2020-01-15T08:30+08:00",
+          "last": "2020-04-30T06:30+08:00",
+          "coverage_minutes": 40320,
+          "opportunities": 1292,
+          "flat": 1105,
+          "distinct_utc_days_with_opportunities": 28,
+          "first_opportunity": "2020-01-15T08:00+08:00",
+          "last_opportunity": "2020-04-30T07:30+08:00"
+        },
+        "unknown": {
+          "orders": 0,
+          "up": 0,
+          "down": 0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 0,
+          "unknown": 0,
+          "win_rate": null,
+          "net_u": 0.0,
+          "net_per_order_u": null,
+          "max_drawdown_u": 0.0,
+          "max_loss_streak": 0,
+          "first": null,
+          "last": null,
+          "coverage_minutes": 0,
+          "opportunities": 0,
+          "flat": 0,
+          "distinct_utc_days_with_opportunities": 0,
+          "first_opportunity": null,
+          "last_opportunity": null
+        }
+      },
+      "ranges": [
+        {
+          "state": "bear",
+          "start": "2020-01-01T00:00+08:00",
+          "end_exclusive": "2020-01-15T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2020-01-15T08:00+08:00",
+          "end_exclusive": "2020-01-24T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2020-01-24T08:00+08:00",
+          "end_exclusive": "2020-01-27T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2020-01-27T08:00+08:00",
+          "end_exclusive": "2020-01-29T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2020-01-29T08:00+08:00",
+          "end_exclusive": "2020-01-30T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2020-01-30T08:00+08:00",
+          "end_exclusive": "2020-01-31T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2020-01-31T08:00+08:00",
+          "end_exclusive": "2020-02-04T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2020-02-04T08:00+08:00",
+          "end_exclusive": "2020-02-06T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2020-02-06T08:00+08:00",
+          "end_exclusive": "2020-02-27T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2020-02-27T08:00+08:00",
+          "end_exclusive": "2020-03-09T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2020-03-09T08:00+08:00",
+          "end_exclusive": "2020-04-27T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2020-04-27T08:00+08:00",
+          "end_exclusive": "2020-04-30T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2020-04-30T08:00+08:00",
+          "end_exclusive": "2021-01-01T00:00+08:00"
+        }
+      ]
+    },
+    {
+      "start": "2021-01-01T00:00+08:00",
+      "end_exclusive": "2022-01-01T00:00+08:00",
+      "all": {
+        "orders": 4076,
+        "up": 2091,
+        "down": 1985,
+        "wins": 2319,
+        "losses": 1753,
+        "ties": 0,
+        "unknown": 4,
+        "win_rate": 0.5694990176817288,
+        "net_u": 56276.75,
+        "net_per_order_u": 13.820419941060903,
+        "max_drawdown_u": 5578.25,
+        "max_loss_streak": 8,
+        "first": "2021-01-01T01:00+08:00",
+        "last": "2021-12-31T19:00+08:00",
+        "coverage_minutes": 525600,
+        "opportunities": 17154,
+        "flat": 13078,
+        "distinct_utc_days_with_opportunities": 366,
+        "first_opportunity": "2021-01-01T00:00+08:00",
+        "last_opportunity": "2021-12-31T23:00+08:00"
+      },
+      "cycles": {
+        "bull": {
+          "orders": 2590,
+          "up": 1358,
+          "down": 1232,
+          "wins": 1494,
+          "losses": 1094,
+          "ties": 0,
+          "unknown": 2,
+          "win_rate": 0.5772797527047914,
+          "net_u": 45095.5,
+          "net_per_order_u": 17.42484544049459,
+          "max_drawdown_u": 4926.0,
+          "max_loss_streak": 8,
+          "first": "2021-01-01T01:00+08:00",
+          "last": "2021-12-29T06:30+08:00",
+          "coverage_minutes": 333120,
+          "opportunities": 10834,
+          "flat": 8244,
+          "distinct_utc_days_with_opportunities": 232,
+          "first_opportunity": "2021-01-01T00:00+08:00",
+          "last_opportunity": "2021-12-29T07:30+08:00"
+        },
+        "bear": {
+          "orders": 897,
+          "up": 437,
+          "down": 460,
+          "wins": 492,
+          "losses": 404,
+          "ties": 0,
+          "unknown": 1,
+          "win_rate": 0.5491071428571429,
+          "net_u": 3919.0,
+          "net_per_order_u": 4.373883928571429,
+          "max_drawdown_u": 6094.75,
+          "max_loss_streak": 8,
+          "first": "2021-05-20T08:00+08:00",
+          "last": "2021-10-01T06:30+08:00",
+          "coverage_minutes": 119520,
+          "opportunities": 3933,
+          "flat": 3036,
+          "distinct_utc_days_with_opportunities": 83,
+          "first_opportunity": "2021-05-20T08:00+08:00",
+          "last_opportunity": "2021-10-01T07:30+08:00"
+        },
+        "transition": {
+          "orders": 589,
+          "up": 296,
+          "down": 293,
+          "wins": 333,
+          "losses": 255,
+          "ties": 0,
+          "unknown": 1,
+          "win_rate": 0.5663265306122449,
+          "net_u": 7262.25,
+          "net_per_order_u": 12.35076530612245,
+          "max_drawdown_u": 5499.5,
+          "max_loss_streak": 5,
+          "first": "2021-05-21T10:30+08:00",
+          "last": "2021-12-31T19:00+08:00",
+          "coverage_minutes": 72960,
+          "opportunities": 2387,
+          "flat": 1798,
+          "distinct_utc_days_with_opportunities": 51,
+          "first_opportunity": "2021-05-21T08:00+08:00",
+          "last_opportunity": "2021-12-31T23:00+08:00"
+        },
+        "unknown": {
+          "orders": 0,
+          "up": 0,
+          "down": 0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 0,
+          "unknown": 0,
+          "win_rate": null,
+          "net_u": 0.0,
+          "net_per_order_u": null,
+          "max_drawdown_u": 0.0,
+          "max_loss_streak": 0,
+          "first": null,
+          "last": null,
+          "coverage_minutes": 0,
+          "opportunities": 0,
+          "flat": 0,
+          "distinct_utc_days_with_opportunities": 0,
+          "first_opportunity": null,
+          "last_opportunity": null
+        }
+      },
+      "ranges": [
+        {
+          "state": "bull",
+          "start": "2021-01-01T00:00+08:00",
+          "end_exclusive": "2021-05-20T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2021-05-20T08:00+08:00",
+          "end_exclusive": "2021-05-21T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2021-05-21T08:00+08:00",
+          "end_exclusive": "2021-05-22T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2021-05-22T08:00+08:00",
+          "end_exclusive": "2021-05-25T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2021-05-25T08:00+08:00",
+          "end_exclusive": "2021-05-26T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2021-05-26T08:00+08:00",
+          "end_exclusive": "2021-05-27T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2021-05-27T08:00+08:00",
+          "end_exclusive": "2021-05-28T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2021-05-28T08:00+08:00",
+          "end_exclusive": "2021-06-15T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2021-06-15T08:00+08:00",
+          "end_exclusive": "2021-06-16T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2021-06-16T08:00+08:00",
+          "end_exclusive": "2021-08-07T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2021-08-07T08:00+08:00",
+          "end_exclusive": "2021-08-14T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2021-08-14T08:00+08:00",
+          "end_exclusive": "2021-08-15T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2021-08-15T08:00+08:00",
+          "end_exclusive": "2021-08-21T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2021-08-21T08:00+08:00",
+          "end_exclusive": "2021-08-25T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2021-08-25T08:00+08:00",
+          "end_exclusive": "2021-08-26T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2021-08-26T08:00+08:00",
+          "end_exclusive": "2021-08-27T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2021-08-27T08:00+08:00",
+          "end_exclusive": "2021-08-28T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2021-08-28T08:00+08:00",
+          "end_exclusive": "2021-08-31T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2021-08-31T08:00+08:00",
+          "end_exclusive": "2021-09-02T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2021-09-02T08:00+08:00",
+          "end_exclusive": "2021-09-08T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2021-09-08T08:00+08:00",
+          "end_exclusive": "2021-09-19T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2021-09-19T08:00+08:00",
+          "end_exclusive": "2021-09-20T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2021-09-20T08:00+08:00",
+          "end_exclusive": "2021-09-21T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2021-09-21T08:00+08:00",
+          "end_exclusive": "2021-09-23T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2021-09-23T08:00+08:00",
+          "end_exclusive": "2021-09-25T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2021-09-25T08:00+08:00",
+          "end_exclusive": "2021-10-01T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2021-10-01T08:00+08:00",
+          "end_exclusive": "2021-10-02T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2021-10-02T08:00+08:00",
+          "end_exclusive": "2021-12-10T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2021-12-10T08:00+08:00",
+          "end_exclusive": "2021-12-12T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2021-12-12T08:00+08:00",
+          "end_exclusive": "2021-12-14T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2021-12-14T08:00+08:00",
+          "end_exclusive": "2021-12-24T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2021-12-24T08:00+08:00",
+          "end_exclusive": "2021-12-29T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2021-12-29T08:00+08:00",
+          "end_exclusive": "2022-01-01T00:00+08:00"
+        }
+      ]
+    },
+    {
+      "start": "2022-01-01T00:00+08:00",
+      "end_exclusive": "2023-01-01T00:00+08:00",
+      "all": {
+        "orders": 1158,
+        "up": 645,
+        "down": 513,
+        "wins": 670,
+        "losses": 488,
+        "ties": 0,
+        "unknown": 0,
+        "win_rate": 0.5785837651122625,
+        "net_u": 20877.5,
+        "net_per_order_u": 18.028929188255614,
+        "max_drawdown_u": 3315.25,
+        "max_loss_streak": 8,
+        "first": "2022-01-01T03:00+08:00",
+        "last": "2022-12-31T22:30+08:00",
+        "coverage_minutes": 525600,
+        "opportunities": 17519,
+        "flat": 16361,
+        "distinct_utc_days_with_opportunities": 366,
+        "first_opportunity": "2022-01-01T00:00+08:00",
+        "last_opportunity": "2022-12-31T23:00+08:00"
+      },
+      "cycles": {
+        "bull": {
+          "orders": 0,
+          "up": 0,
+          "down": 0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 0,
+          "unknown": 0,
+          "win_rate": null,
+          "net_u": 0.0,
+          "net_per_order_u": null,
+          "max_drawdown_u": 0.0,
+          "max_loss_streak": 0,
+          "first": null,
+          "last": null,
+          "coverage_minutes": 0,
+          "opportunities": 0,
+          "flat": 0,
+          "distinct_utc_days_with_opportunities": 0,
+          "first_opportunity": null,
+          "last_opportunity": null
+        },
+        "bear": {
+          "orders": 1125,
+          "up": 628,
+          "down": 497,
+          "wins": 649,
+          "losses": 476,
+          "ties": 0,
+          "unknown": 0,
+          "win_rate": 0.5768888888888889,
+          "net_u": 19399.25,
+          "net_per_order_u": 17.243777777777776,
+          "max_drawdown_u": 4116.0,
+          "max_loss_streak": 8,
+          "first": "2022-01-06T10:30+08:00",
+          "last": "2022-12-31T22:30+08:00",
+          "coverage_minutes": 507840,
+          "opportunities": 16927,
+          "flat": 15802,
+          "distinct_utc_days_with_opportunities": 353,
+          "first_opportunity": "2022-01-06T08:00+08:00",
+          "last_opportunity": "2022-12-31T23:00+08:00"
+        },
+        "transition": {
+          "orders": 33,
+          "up": 17,
+          "down": 16,
+          "wins": 21,
+          "losses": 12,
+          "ties": 0,
+          "unknown": 0,
+          "win_rate": 0.6363636363636364,
+          "net_u": 1478.25,
+          "net_per_order_u": 44.79545454545455,
+          "max_drawdown_u": 500.0,
+          "max_loss_streak": 2,
+          "first": "2022-01-01T03:00+08:00",
+          "last": "2022-04-06T07:30+08:00",
+          "coverage_minutes": 17760,
+          "opportunities": 592,
+          "flat": 559,
+          "distinct_utc_days_with_opportunities": 13,
+          "first_opportunity": "2022-01-01T00:00+08:00",
+          "last_opportunity": "2022-04-06T07:30+08:00"
+        },
+        "unknown": {
+          "orders": 0,
+          "up": 0,
+          "down": 0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 0,
+          "unknown": 0,
+          "win_rate": null,
+          "net_u": 0.0,
+          "net_per_order_u": null,
+          "max_drawdown_u": 0.0,
+          "max_loss_streak": 0,
+          "first": null,
+          "last": null,
+          "coverage_minutes": 0,
+          "opportunities": 0,
+          "flat": 0,
+          "distinct_utc_days_with_opportunities": 0,
+          "first_opportunity": null,
+          "last_opportunity": null
+        }
+      },
+      "ranges": [
+        {
+          "state": "transition",
+          "start": "2022-01-01T00:00+08:00",
+          "end_exclusive": "2022-01-06T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2022-01-06T08:00+08:00",
+          "end_exclusive": "2022-03-28T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2022-03-28T08:00+08:00",
+          "end_exclusive": "2022-04-01T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2022-04-01T08:00+08:00",
+          "end_exclusive": "2022-04-02T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2022-04-02T08:00+08:00",
+          "end_exclusive": "2022-04-03T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2022-04-03T08:00+08:00",
+          "end_exclusive": "2022-04-04T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2022-04-04T08:00+08:00",
+          "end_exclusive": "2022-04-06T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2022-04-06T08:00+08:00",
+          "end_exclusive": "2023-01-01T00:00+08:00"
+        }
+      ]
+    },
+    {
+      "start": "2023-01-01T00:00+08:00",
+      "end_exclusive": "2024-01-01T00:00+08:00",
+      "all": {
+        "orders": 3131,
+        "up": 1517,
+        "down": 1614,
+        "wins": 1872,
+        "losses": 1259,
+        "ties": 0,
+        "unknown": 0,
+        "win_rate": 0.597892047269243,
+        "net_u": 84454.0,
+        "net_per_order_u": 26.973490897476843,
+        "max_drawdown_u": 5418.25,
+        "max_loss_streak": 8,
+        "first": "2023-01-01T06:00+08:00",
+        "last": "2023-12-31T21:00+08:00",
+        "coverage_minutes": 525600,
+        "opportunities": 17469,
+        "flat": 14338,
+        "distinct_utc_days_with_opportunities": 366,
+        "first_opportunity": "2023-01-01T00:00+08:00",
+        "last_opportunity": "2023-12-31T23:00+08:00"
+      },
+      "cycles": {
+        "bull": {
+          "orders": 2471,
+          "up": 1201,
+          "down": 1270,
+          "wins": 1446,
+          "losses": 1025,
+          "ties": 0,
+          "unknown": 0,
+          "win_rate": 0.585188182921894,
+          "net_u": 52109.5,
+          "net_per_order_u": 21.08842573856738,
+          "max_drawdown_u": 5617.0,
+          "max_loss_streak": 8,
+          "first": "2023-01-15T16:30+08:00",
+          "last": "2023-12-31T21:00+08:00",
+          "coverage_minutes": 408480,
+          "opportunities": 13565,
+          "flat": 11094,
+          "distinct_utc_days_with_opportunities": 284,
+          "first_opportunity": "2023-01-15T08:00+08:00",
+          "last_opportunity": "2023-12-31T23:00+08:00"
+        },
+        "bear": {
+          "orders": 239,
+          "up": 104,
+          "down": 135,
+          "wins": 157,
+          "losses": 82,
+          "ties": 0,
+          "unknown": 0,
+          "win_rate": 0.6569037656903766,
+          "net_u": 12980.25,
+          "net_per_order_u": 54.31066945606695,
+          "max_drawdown_u": 1654.25,
+          "max_loss_streak": 4,
+          "first": "2023-01-01T06:00+08:00",
+          "last": "2023-09-29T05:30+08:00",
+          "coverage_minutes": 43680,
+          "opportunities": 1456,
+          "flat": 1217,
+          "distinct_utc_days_with_opportunities": 31,
+          "first_opportunity": "2023-01-01T00:00+08:00",
+          "last_opportunity": "2023-09-29T07:30+08:00"
+        },
+        "transition": {
+          "orders": 421,
+          "up": 212,
+          "down": 209,
+          "wins": 269,
+          "losses": 152,
+          "ties": 0,
+          "unknown": 0,
+          "win_rate": 0.6389548693586699,
+          "net_u": 19364.25,
+          "net_per_order_u": 45.9958432304038,
+          "max_drawdown_u": 1610.25,
+          "max_loss_streak": 4,
+          "first": "2023-01-13T12:00+08:00",
+          "last": "2023-10-21T07:30+08:00",
+          "coverage_minutes": 73440,
+          "opportunities": 2448,
+          "flat": 2027,
+          "distinct_utc_days_with_opportunities": 51,
+          "first_opportunity": "2023-01-13T08:00+08:00",
+          "last_opportunity": "2023-10-21T07:30+08:00"
+        },
+        "unknown": {
+          "orders": 0,
+          "up": 0,
+          "down": 0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 0,
+          "unknown": 0,
+          "win_rate": null,
+          "net_u": 0.0,
+          "net_per_order_u": null,
+          "max_drawdown_u": 0.0,
+          "max_loss_streak": 0,
+          "first": null,
+          "last": null,
+          "coverage_minutes": 0,
+          "opportunities": 0,
+          "flat": 0,
+          "distinct_utc_days_with_opportunities": 0,
+          "first_opportunity": null,
+          "last_opportunity": null
+        }
+      },
+      "ranges": [
+        {
+          "state": "bear",
+          "start": "2023-01-01T00:00+08:00",
+          "end_exclusive": "2023-01-13T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2023-01-13T08:00+08:00",
+          "end_exclusive": "2023-01-15T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2023-01-15T08:00+08:00",
+          "end_exclusive": "2023-03-10T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2023-03-10T08:00+08:00",
+          "end_exclusive": "2023-03-13T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2023-03-13T08:00+08:00",
+          "end_exclusive": "2023-08-18T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2023-08-18T08:00+08:00",
+          "end_exclusive": "2023-08-27T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2023-08-27T08:00+08:00",
+          "end_exclusive": "2023-08-28T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2023-08-28T08:00+08:00",
+          "end_exclusive": "2023-09-01T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2023-09-01T08:00+08:00",
+          "end_exclusive": "2023-09-08T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2023-09-08T08:00+08:00",
+          "end_exclusive": "2023-09-09T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2023-09-09T08:00+08:00",
+          "end_exclusive": "2023-09-15T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2023-09-15T08:00+08:00",
+          "end_exclusive": "2023-09-25T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2023-09-25T08:00+08:00",
+          "end_exclusive": "2023-09-29T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2023-09-29T08:00+08:00",
+          "end_exclusive": "2023-10-21T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2023-10-21T08:00+08:00",
+          "end_exclusive": "2024-01-01T00:00+08:00"
+        }
+      ]
+    },
+    {
+      "start": "2024-01-01T00:00+08:00",
+      "end_exclusive": "2025-01-01T00:00+08:00",
+      "all": {
+        "orders": 3038,
+        "up": 1470,
+        "down": 1568,
+        "wins": 1721,
+        "losses": 1317,
+        "ties": 0,
+        "unknown": 0,
+        "win_rate": 0.5664911125740619,
+        "net_u": 37753.25,
+        "net_per_order_u": 12.427007899934168,
+        "max_drawdown_u": 4881.0,
+        "max_loss_streak": 7,
+        "first": "2024-01-01T06:00+08:00",
+        "last": "2024-12-31T21:30+08:00",
+        "coverage_minutes": 527040,
+        "opportunities": 17567,
+        "flat": 14529,
+        "distinct_utc_days_with_opportunities": 367,
+        "first_opportunity": "2024-01-01T00:00+08:00",
+        "last_opportunity": "2024-12-31T23:00+08:00"
+      },
+      "cycles": {
+        "bull": {
+          "orders": 2321,
+          "up": 1124,
+          "down": 1197,
+          "wins": 1305,
+          "losses": 1016,
+          "ties": 0,
+          "unknown": 0,
+          "win_rate": 0.5622576475657044,
+          "net_u": 24291.25,
+          "net_per_order_u": 10.465855234812581,
+          "max_drawdown_u": 6470.0,
+          "max_loss_streak": 7,
+          "first": "2024-01-01T06:00+08:00",
+          "last": "2024-12-31T21:30+08:00",
+          "coverage_minutes": 400320,
+          "opportunities": 13343,
+          "flat": 11022,
+          "distinct_utc_days_with_opportunities": 279,
+          "first_opportunity": "2024-01-01T00:00+08:00",
+          "last_opportunity": "2024-12-31T23:00+08:00"
+        },
+        "bear": {
+          "orders": 283,
+          "up": 140,
+          "down": 143,
+          "wins": 167,
+          "losses": 116,
+          "ties": 0,
+          "unknown": 0,
+          "win_rate": 0.5901060070671378,
+          "net_u": 6612.75,
+          "net_per_order_u": 23.36660777385159,
+          "max_drawdown_u": 1727.75,
+          "max_loss_streak": 4,
+          "first": "2024-08-05T08:00+08:00",
+          "last": "2024-09-19T07:30+08:00",
+          "coverage_minutes": 47520,
+          "opportunities": 1584,
+          "flat": 1301,
+          "distinct_utc_days_with_opportunities": 33,
+          "first_opportunity": "2024-08-05T08:00+08:00",
+          "last_opportunity": "2024-09-19T07:30+08:00"
+        },
+        "transition": {
+          "orders": 434,
+          "up": 206,
+          "down": 228,
+          "wins": 249,
+          "losses": 185,
+          "ties": 0,
+          "unknown": 0,
+          "win_rate": 0.5737327188940092,
+          "net_u": 6849.25,
+          "net_per_order_u": 15.78168202764977,
+          "max_drawdown_u": 3838.0,
+          "max_loss_streak": 5,
+          "first": "2024-06-25T11:00+08:00",
+          "last": "2024-10-16T05:00+08:00",
+          "coverage_minutes": 79200,
+          "opportunities": 2640,
+          "flat": 2206,
+          "distinct_utc_days_with_opportunities": 55,
+          "first_opportunity": "2024-06-25T08:00+08:00",
+          "last_opportunity": "2024-10-16T07:30+08:00"
+        },
+        "unknown": {
+          "orders": 0,
+          "up": 0,
+          "down": 0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 0,
+          "unknown": 0,
+          "win_rate": null,
+          "net_u": 0.0,
+          "net_per_order_u": null,
+          "max_drawdown_u": 0.0,
+          "max_loss_streak": 0,
+          "first": null,
+          "last": null,
+          "coverage_minutes": 0,
+          "opportunities": 0,
+          "flat": 0,
+          "distinct_utc_days_with_opportunities": 0,
+          "first_opportunity": null,
+          "last_opportunity": null
+        }
+      },
+      "ranges": [
+        {
+          "state": "bull",
+          "start": "2024-01-01T00:00+08:00",
+          "end_exclusive": "2024-06-25T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2024-06-25T08:00+08:00",
+          "end_exclusive": "2024-06-26T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2024-06-26T08:00+08:00",
+          "end_exclusive": "2024-06-29T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2024-06-29T08:00+08:00",
+          "end_exclusive": "2024-06-30T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2024-06-30T08:00+08:00",
+          "end_exclusive": "2024-07-04T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2024-07-04T08:00+08:00",
+          "end_exclusive": "2024-07-16T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2024-07-16T08:00+08:00",
+          "end_exclusive": "2024-08-03T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2024-08-03T08:00+08:00",
+          "end_exclusive": "2024-08-05T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2024-08-05T08:00+08:00",
+          "end_exclusive": "2024-08-09T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2024-08-09T08:00+08:00",
+          "end_exclusive": "2024-08-12T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2024-08-12T08:00+08:00",
+          "end_exclusive": "2024-08-13T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2024-08-13T08:00+08:00",
+          "end_exclusive": "2024-08-15T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2024-08-15T08:00+08:00",
+          "end_exclusive": "2024-08-18T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2024-08-18T08:00+08:00",
+          "end_exclusive": "2024-08-19T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2024-08-19T08:00+08:00",
+          "end_exclusive": "2024-08-22T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2024-08-22T08:00+08:00",
+          "end_exclusive": "2024-08-28T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2024-08-28T08:00+08:00",
+          "end_exclusive": "2024-09-19T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2024-09-19T08:00+08:00",
+          "end_exclusive": "2024-10-16T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2024-10-16T08:00+08:00",
+          "end_exclusive": "2025-01-01T00:00+08:00"
+        }
+      ]
+    },
+    {
+      "start": "2025-01-01T00:00+08:00",
+      "end_exclusive": "2026-01-01T00:00+08:00",
+      "all": {
+        "orders": 2841,
+        "up": 1482,
+        "down": 1359,
+        "wins": 1546,
+        "losses": 1295,
+        "ties": 0,
+        "unknown": 0,
+        "win_rate": 0.5441745864132348,
+        "net_u": 5934.5,
+        "net_per_order_u": 2.0888771559310104,
+        "max_drawdown_u": 6072.0,
+        "max_loss_streak": 8,
+        "first": "2025-01-01T01:30+08:00",
+        "last": "2025-12-31T23:00+08:00",
+        "coverage_minutes": 525600,
+        "opportunities": 17519,
+        "flat": 14678,
+        "distinct_utc_days_with_opportunities": 366,
+        "first_opportunity": "2025-01-01T00:00+08:00",
+        "last_opportunity": "2025-12-31T23:00+08:00"
+      },
+      "cycles": {
+        "bull": {
+          "orders": 1842,
+          "up": 968,
+          "down": 874,
+          "wins": 1011,
+          "losses": 831,
+          "ties": 0,
+          "unknown": 0,
+          "win_rate": 0.5488599348534202,
+          "net_u": 7845.75,
+          "net_per_order_u": 4.259364820846906,
+          "max_drawdown_u": 5793.0,
+          "max_loss_streak": 8,
+          "first": "2025-01-01T01:30+08:00",
+          "last": "2025-10-28T07:00+08:00",
+          "coverage_minutes": 337440,
+          "opportunities": 11248,
+          "flat": 9406,
+          "distinct_utc_days_with_opportunities": 235,
+          "first_opportunity": "2025-01-01T00:00+08:00",
+          "last_opportunity": "2025-10-28T07:30+08:00"
+        },
+        "bear": {
+          "orders": 456,
+          "up": 241,
+          "down": 215,
+          "wins": 246,
+          "losses": 210,
+          "ties": 0,
+          "unknown": 0,
+          "win_rate": 0.5394736842105263,
+          "net_u": -40.5,
+          "net_per_order_u": -0.08881578947368421,
+          "max_drawdown_u": 5785.25,
+          "max_loss_streak": 7,
+          "first": "2025-03-11T08:00+08:00",
+          "last": "2025-12-31T23:00+08:00",
+          "coverage_minutes": 88800,
+          "opportunities": 2959,
+          "flat": 2503,
+          "distinct_utc_days_with_opportunities": 62,
+          "first_opportunity": "2025-03-11T08:00+08:00",
+          "last_opportunity": "2025-12-31T23:00+08:00"
+        },
+        "transition": {
+          "orders": 543,
+          "up": 273,
+          "down": 270,
+          "wins": 289,
+          "losses": 254,
+          "ties": 0,
+          "unknown": 0,
+          "win_rate": 0.5322283609576427,
+          "net_u": -1870.75,
+          "net_per_order_u": -3.4452117863720075,
+          "max_drawdown_u": 6562.75,
+          "max_loss_streak": 7,
+          "first": "2025-02-27T09:00+08:00",
+          "last": "2025-11-11T21:00+08:00",
+          "coverage_minutes": 99360,
+          "opportunities": 3312,
+          "flat": 2769,
+          "distinct_utc_days_with_opportunities": 69,
+          "first_opportunity": "2025-02-27T08:00+08:00",
+          "last_opportunity": "2025-11-12T07:30+08:00"
+        },
+        "unknown": {
+          "orders": 0,
+          "up": 0,
+          "down": 0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 0,
+          "unknown": 0,
+          "win_rate": null,
+          "net_u": 0.0,
+          "net_per_order_u": null,
+          "max_drawdown_u": 0.0,
+          "max_loss_streak": 0,
+          "first": null,
+          "last": null,
+          "coverage_minutes": 0,
+          "opportunities": 0,
+          "flat": 0,
+          "distinct_utc_days_with_opportunities": 0,
+          "first_opportunity": null,
+          "last_opportunity": null
+        }
+      },
+      "ranges": [
+        {
+          "state": "bull",
+          "start": "2025-01-01T00:00+08:00",
+          "end_exclusive": "2025-02-27T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2025-02-27T08:00+08:00",
+          "end_exclusive": "2025-03-03T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2025-03-03T08:00+08:00",
+          "end_exclusive": "2025-03-04T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2025-03-04T08:00+08:00",
+          "end_exclusive": "2025-03-05T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2025-03-05T08:00+08:00",
+          "end_exclusive": "2025-03-08T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2025-03-08T08:00+08:00",
+          "end_exclusive": "2025-03-11T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2025-03-11T08:00+08:00",
+          "end_exclusive": "2025-03-12T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2025-03-12T08:00+08:00",
+          "end_exclusive": "2025-04-07T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2025-04-07T08:00+08:00",
+          "end_exclusive": "2025-04-12T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2025-04-12T08:00+08:00",
+          "end_exclusive": "2025-04-23T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2025-04-23T08:00+08:00",
+          "end_exclusive": "2025-05-05T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2025-05-05T08:00+08:00",
+          "end_exclusive": "2025-05-07T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2025-05-07T08:00+08:00",
+          "end_exclusive": "2025-09-26T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2025-09-26T08:00+08:00",
+          "end_exclusive": "2025-09-27T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2025-09-27T08:00+08:00",
+          "end_exclusive": "2025-10-12T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2025-10-12T08:00+08:00",
+          "end_exclusive": "2025-10-13T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2025-10-13T08:00+08:00",
+          "end_exclusive": "2025-10-16T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2025-10-16T08:00+08:00",
+          "end_exclusive": "2025-10-27T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2025-10-27T08:00+08:00",
+          "end_exclusive": "2025-10-28T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2025-10-28T08:00+08:00",
+          "end_exclusive": "2025-11-05T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2025-11-05T08:00+08:00",
+          "end_exclusive": "2025-11-11T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2025-11-11T08:00+08:00",
+          "end_exclusive": "2025-11-12T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2025-11-12T08:00+08:00",
+          "end_exclusive": "2026-01-01T00:00+08:00"
+        }
+      ]
+    },
+    {
+      "start": "2026-01-01T00:00+08:00",
+      "end_exclusive": "2026-11-01T00:00+08:00",
+      "all": {
+        "orders": 0,
+        "up": 0,
+        "down": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "unknown": 0,
+        "win_rate": null,
+        "net_u": 0.0,
+        "net_per_order_u": null,
+        "max_drawdown_u": 0.0,
+        "max_loss_streak": 0,
+        "first": null,
+        "last": null,
+        "coverage_minutes": 437760,
+        "opportunities": 14591,
+        "flat": 14591,
+        "distinct_utc_days_with_opportunities": 305,
+        "first_opportunity": "2026-01-01T00:00+08:00",
+        "last_opportunity": "2026-10-31T23:00+08:00"
+      },
+      "cycles": {
+        "bull": {
+          "orders": 0,
+          "up": 0,
+          "down": 0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 0,
+          "unknown": 0,
+          "win_rate": null,
+          "net_u": 0.0,
+          "net_per_order_u": null,
+          "max_drawdown_u": 0.0,
+          "max_loss_streak": 0,
+          "first": null,
+          "last": null,
+          "coverage_minutes": 103200,
+          "opportunities": 3439,
+          "flat": 3439,
+          "distinct_utc_days_with_opportunities": 72,
+          "first_opportunity": "2026-08-21T08:00+08:00",
+          "last_opportunity": "2026-10-31T23:00+08:00"
+        },
+        "bear": {
+          "orders": 0,
+          "up": 0,
+          "down": 0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 0,
+          "unknown": 0,
+          "win_rate": null,
+          "net_u": 0.0,
+          "net_per_order_u": null,
+          "max_drawdown_u": 0.0,
+          "max_loss_streak": 0,
+          "first": null,
+          "last": null,
+          "coverage_minutes": 307200,
+          "opportunities": 10240,
+          "flat": 10240,
+          "distinct_utc_days_with_opportunities": 214,
+          "first_opportunity": "2026-01-01T00:00+08:00",
+          "last_opportunity": "2026-08-20T07:30+08:00"
+        },
+        "transition": {
+          "orders": 0,
+          "up": 0,
+          "down": 0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 0,
+          "unknown": 0,
+          "win_rate": null,
+          "net_u": 0.0,
+          "net_per_order_u": null,
+          "max_drawdown_u": 0.0,
+          "max_loss_streak": 0,
+          "first": null,
+          "last": null,
+          "coverage_minutes": 27360,
+          "opportunities": 912,
+          "flat": 912,
+          "distinct_utc_days_with_opportunities": 19,
+          "first_opportunity": "2026-05-05T08:00+08:00",
+          "last_opportunity": "2026-08-21T07:30+08:00"
+        },
+        "unknown": {
+          "orders": 0,
+          "up": 0,
+          "down": 0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 0,
+          "unknown": 0,
+          "win_rate": null,
+          "net_u": 0.0,
+          "net_per_order_u": null,
+          "max_drawdown_u": 0.0,
+          "max_loss_streak": 0,
+          "first": null,
+          "last": null,
+          "coverage_minutes": 0,
+          "opportunities": 0,
+          "flat": 0,
+          "distinct_utc_days_with_opportunities": 0,
+          "first_opportunity": null,
+          "last_opportunity": null
+        }
+      },
+      "ranges": [
+        {
+          "state": "bear",
+          "start": "2026-01-01T00:00+08:00",
+          "end_exclusive": "2026-05-05T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2026-05-05T08:00+08:00",
+          "end_exclusive": "2026-05-18T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2026-05-18T08:00+08:00",
+          "end_exclusive": "2026-05-21T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2026-05-21T08:00+08:00",
+          "end_exclusive": "2026-05-23T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2026-05-23T08:00+08:00",
+          "end_exclusive": "2026-05-24T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2026-05-24T08:00+08:00",
+          "end_exclusive": "2026-05-27T08:00+08:00"
+        },
+        {
+          "state": "bear",
+          "start": "2026-05-27T08:00+08:00",
+          "end_exclusive": "2026-08-20T08:00+08:00"
+        },
+        {
+          "state": "transition",
+          "start": "2026-08-20T08:00+08:00",
+          "end_exclusive": "2026-08-21T08:00+08:00"
+        },
+        {
+          "state": "bull",
+          "start": "2026-08-21T08:00+08:00",
+          "end_exclusive": "2026-11-01T00:00+08:00"
+        }
+      ]
+    }
+  ],
+  "hibt_transfer": {
+    "start": "2026-11-16T09:01+08:00",
+    "end_exclusive": "2026-11-26T09:01+08:00",
+    "all": {
+      "orders": 23,
+      "up": 14,
+      "down": 9,
+      "wins": 12,
+      "losses": 11,
+      "ties": 0,
+      "unknown": 0,
+      "win_rate": 0.5217391304347826,
+      "net_u": -191.0,
+      "net_per_order_u": -8.304347826086957,
+      "max_drawdown_u": 1610.25,
+      "max_loss_streak": 6,
+      "first": "2026-11-18T04:30+08:00",
+      "last": "2026-11-25T22:00+08:00",
+      "coverage_minutes": 14400,
+      "opportunities": 431,
+      "flat": 408,
+      "distinct_utc_days_with_opportunities": 10,
+      "first_opportunity": "2026-11-17T09:30+08:00",
+      "last_opportunity": "2026-11-26T08:30+08:00"
+    },
+    "cycles": {
+      "bull": {
+        "orders": 0,
+        "up": 0,
+        "down": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "unknown": 0,
+        "win_rate": null,
+        "net_u": 0.0,
+        "net_per_order_u": null,
+        "max_drawdown_u": 0.0,
+        "max_loss_streak": 0,
+        "first": null,
+        "last": null,
+        "coverage_minutes": 0,
+        "opportunities": 0,
+        "flat": 0,
+        "distinct_utc_days_with_opportunities": 0,
+        "first_opportunity": null,
+        "last_opportunity": null
+      },
+      "bear": {
+        "orders": 23,
+        "up": 14,
+        "down": 9,
+        "wins": 12,
+        "losses": 11,
+        "ties": 0,
+        "unknown": 0,
+        "win_rate": 0.5217391304347826,
+        "net_u": -191.0,
+        "net_per_order_u": -8.304347826086957,
+        "max_drawdown_u": 1610.25,
+        "max_loss_streak": 6,
+        "first": "2026-11-18T04:30+08:00",
+        "last": "2026-11-25T22:00+08:00",
+        "coverage_minutes": 14400,
+        "opportunities": 431,
+        "flat": 408,
+        "distinct_utc_days_with_opportunities": 10,
+        "first_opportunity": "2026-11-17T09:30+08:00",
+        "last_opportunity": "2026-11-26T08:30+08:00"
+      },
+      "transition": {
+        "orders": 0,
+        "up": 0,
+        "down": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "unknown": 0,
+        "win_rate": null,
+        "net_u": 0.0,
+        "net_per_order_u": null,
+        "max_drawdown_u": 0.0,
+        "max_loss_streak": 0,
+        "first": null,
+        "last": null,
+        "coverage_minutes": 0,
+        "opportunities": 0,
+        "flat": 0,
+        "distinct_utc_days_with_opportunities": 0,
+        "first_opportunity": null,
+        "last_opportunity": null
+      },
+      "unknown": {
+        "orders": 0,
+        "up": 0,
+        "down": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "unknown": 0,
+        "win_rate": null,
+        "net_u": 0.0,
+        "net_per_order_u": null,
+        "max_drawdown_u": 0.0,
+        "max_loss_streak": 0,
+        "first": null,
+        "last": null,
+        "coverage_minutes": 0,
+        "opportunities": 0,
+        "flat": 0,
+        "distinct_utc_days_with_opportunities": 0,
+        "first_opportunity": null,
+        "last_opportunity": null
+      }
+    },
+    "ranges": [
+      {
+        "state": "bear",
+        "start": "2026-11-16T09:01+08:00",
+        "end_exclusive": "2026-11-26T09:01+08:00"
+      }
+    ]
+  }
+}

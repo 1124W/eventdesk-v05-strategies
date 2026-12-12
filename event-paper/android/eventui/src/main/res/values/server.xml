@@ -1,0 +1,3 @@
+<resources>
+    <string name="server_url" translatable="false">https://paper.example.com/mobile</string>
+</resources>

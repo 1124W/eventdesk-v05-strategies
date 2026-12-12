@@ -1,0 +1,8 @@
+{
+  "model_sha256": "89830cf5d2f5d7c312f4b30cbc11bafe7472e4a4c5dca400b5f1c4a3afe7fae7",
+  "file_sha256": "d0714c95a1a5cea2afc0206751445cec68833b79240e74d7588d4b9748ff899c",
+  "first": "2026-11-10T00:00:00+00:00",
+  "end_exclusive": "2026-12-08T00:00:00+00:00",
+  "scores": 40320,
+  "input_panel_sha256": "68db2996d89e366ebe790551e045c9e97e027bd56d5748b9d420238ffee91342"
+}

@@ -1,0 +1,80 @@
+{
+  "strategy_id": "sr-volume-reclaim-m3-v1",
+  "status": "research_only_not_deployed",
+  "frozen_before_first_backtest": true,
+  "source": {
+    "image": "C:/Users/23977/AppData/Local/Temp/codex-clipboard-0d535842-710f-48c4-9c58-6ca318934bdb.png",
+    "author": "酷酷的腾事件的神",
+    "published_at_beijing": "2026-08-26T20:40:00+08:00",
+    "idea": "3分钟关键支撑压力处放量反转，收盘确认后开10分钟事件合约"
+  },
+  "parameters": {
+    "bar_minutes": 3,
+    "level_lookback_bars": 60,
+    "atr_bars": 14,
+    "touch_atr": 0.15,
+    "volume_lookback_bars": 5,
+    "volume_multiple": 1.5,
+    "wick_range_min": 0.4,
+    "wick_body_multiple": 1.5,
+    "body_range_min": 0.15,
+    "strong_body_range_min": 0.6,
+    "strong_body_atr_min": 0.8,
+    "signal_range_atr_min": 0.8,
+    "signal_range_atr_max": 3.0,
+    "channel_width_atr_min": 4.0,
+    "edge_channel_fraction": 0.35,
+    "exclude_node_minutes_inclusive": 3
+  },
+  "rules": {
+    "levels": "R=max(high of previous 60 complete M3); S=min(low of previous 60 complete M3). Current bar excluded.",
+    "atr": "Mean of previous 14 true ranges, current bar excluded; true range=max(high-low,abs(high-previous close),abs(low-previous close)).",
+    "volume": "Current volume >=1.5 * arithmetic mean of previous 5 M3 volumes. Exclude current volume from denominator.",
+    "long": "low<=S+0.15ATR; close>S; close<=S+0.35(R-S); lower wick>=40% range and >=1.5*body OR bullish body>=60% range and >=0.8ATR.",
+    "short": "high>=R-0.15ATR; close<R; close>=R-0.35(R-S); upper wick>=40% range and >=1.5*body OR bearish body>=60% range and >=0.8ATR.",
+    "filters": "body>=15% range; 0.8ATR<=range<=3ATR; R-S>=4ATR; exclude decision times within 3 minutes inclusive of each hour/half-hour (00,03,27,30,33,57 on M3 grid). Cancel ambiguous two-sided signals.",
+    "missing": "Require every source M1 in current and complete prior lookback M3 bars. No interpolation or forward filling. An admitted order with missing entry/path/expiry is unknown, occupying the full contract horizon.",
+    "execution": "Decision at M3 close; baseline entry uses M1 open at decision time, expiry uses M1 open entry+10/30 minutes. Single position, no compounding; allow reentry at expiry timestamp; reject orders expiring at or beyond end-exclusive.",
+    "scope": "BTCUSDT Binance spot M1 price and actual BTC volume proxy. Not target-platform execution, not reconstruction of author's real discretionary orders."
+  },
+  "capital": {
+    "stake_u": 250,
+    "winning_net_bonus_assumption": 0.853,
+    "win_u": 213.25,
+    "loss_u": -250,
+    "tie_u": 0,
+    "win_rate_denominator": "wins+losses",
+    "bonus_sensitivity": [0.75, 0.8, 0.853, 0.9, 1.0]
+  },
+  "periods_beijing": {
+    "all_start": "2018-01-01T00:00:00+08:00",
+    "development_end": "2020-01-01T00:00:00+08:00",
+    "validation_end": "2023-01-01T00:00:00+08:00",
+    "publication_replay_start": "2026-08-27T00:00:00+08:00",
+    "end_exclusive": "2026-11-28T08:00:00+08:00",
+    "note": "Chronological retrospective partitions of one continuous fixed-rule replay. No threshold selection based on results. Publication-after is not a prospective independent test. All historical periods were available when this model was specified."
+  },
+  "prespecified_comparisons": {
+    "primary_horizons_minutes": [10, 30],
+    "one_at_a_time_variants": {
+      "level30": {"level_lookback_bars": 30},
+      "level120": {"level_lookback_bars": 120},
+      "volume125": {"volume_multiple": 1.25},
+      "volume175": {"volume_multiple": 1.75},
+      "node_exact_only": {"exclude_node_minutes_inclusive": 0},
+      "no_node_filter": {"exclude_node_minutes_inclusive": -1}
+    },
+    "execution_lag_minutes": [1],
+    "comparators": ["same_admitted_times_always_long", "same_admitted_times_always_short"],
+    "macro_regime": "Previous 200 fully observed UTC daily closing prices; previous day's close >1.05*SMA200 bull, <0.95*SMA200 bear, otherwise transition; no optimization or regime restriction.",
+    "uncertainty": "Wilson95 descriptive interval plus 2000 calendar-week-cluster resamples of publication-after orders; no claim that trades are independent."
+  },
+  "limitations": [
+    "All numeric thresholds are our modeling assumptions, not values stated by the source author.",
+    "M3 aggregate volume does not reveal volume specifically during reversal; M1/M3 cannot verify tick-level spike speed.",
+    "Rolling high/low levels are one reproducible interpretation of discretionary key zones.",
+    "85.3% net bonus is an existing project assumption, not a verified current 10-minute payout.",
+    "Data freeze ends at 2026-11-28 07:59 Beijing M1; no invented more recent history.",
+    "No production strategy, balance, order, server configuration or notification is changed."
+  ]
+}

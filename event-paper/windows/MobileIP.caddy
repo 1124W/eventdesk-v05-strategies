@@ -1,0 +1,27 @@
+# The previous iPhone web app supported both a dedicated hostname and an IP URL.
+mobile.paper.example.com {
+    reverse_proxy 127.0.0.1:18749 {
+        header_up X-Real-IP {http.request.remote.host}
+    }
+}
+
+https://198.51.100.10:18444 {
+    tls {
+        issuer acme https://acme-v02.api.letsencrypt.org/directory {
+            profile shortlived
+            disable_tlsalpn_challenge
+        }
+    }
+    redir / /ios/ 302
+    redir /admin /admin/ 308
+    handle /admin/* {
+        reverse_proxy 127.0.0.1:18747 {
+            header_up X-Real-IP {http.request.remote.host}
+        }
+    }
+    handle {
+        reverse_proxy 127.0.0.1:18749 {
+            header_up X-Real-IP {http.request.remote.host}
+        }
+    }
+}

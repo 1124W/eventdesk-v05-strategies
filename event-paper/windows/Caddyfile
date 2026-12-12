@@ -1,0 +1,58 @@
+{
+    admin off
+    persist_config off
+    import mobile-options*.caddy
+    storage file_system {
+        root "@@STATE@@/tls"
+    }
+    log default {
+        output file "@@STATE@@/logs/gateway.log" {
+            roll_size 3MiB
+            roll_keep 3
+        }
+    }
+}
+
+paper.example.com {
+    redir / /admin/ 302
+    redir /admin /admin/ 308
+    redir /ios /ios/ 308
+    handle /ios/* {
+        reverse_proxy 127.0.0.1:18749 {
+            header_up X-Real-IP {http.request.remote.host}
+        }
+    }
+    @native path /mobile/api/login /mobile/api/logout /mobile/api/state /mobile/api/orders /mobile/api/settings /mobile/api/candles /mobile/api/password
+    handle @native {
+        uri strip_prefix /mobile
+        request_body {
+            max_size 8KB
+        }
+        reverse_proxy 127.0.0.1:18746 {
+            header_up X-Real-IP {http.request.remote.host}
+        }
+    }
+    @desktop path /desktop/api/login /desktop/api/logout /desktop/api/strategy-orders
+    handle @desktop {
+        uri strip_prefix /desktop
+        request_body {
+            max_size 8KB
+        }
+        reverse_proxy 127.0.0.1:18746 {
+            header_up X-Real-IP {http.request.remote.host}
+        }
+    }
+    handle /admin/* {
+        request_body {
+            max_size 128KB
+        }
+        reverse_proxy 127.0.0.1:18747 {
+            header_up X-Real-IP {http.request.remote.host}
+        }
+    }
+    handle {
+        respond 404
+    }
+}
+
+import mobile-sites*.caddy

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light"><meta name="referrer" content="same-origin">
+  <title>弧线模拟盘 · 管理后台</title>
+  <link rel="stylesheet" href="/admin/app.css"><script defer src="/admin/app.js"></script>
+</head>
+<body>
+  <div id="loading" class="boot">正在连接管理后台…</div>
+  <main id="auth" class="auth" hidden>
+    <section class="login-card">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>弧线模拟盘</span></div>
+      <h1>管理员登录</h1>
+      <p class="muted login-intro">使用 Web 管理员账户查看账本和调整模拟策略。</p>
+      <form id="login-form">
+        <label>管理用户名<input id="username" name="username" autocomplete="username" required maxlength="128" autocapitalize="none" spellcheck="false"></label>
+        <label>密码<input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256"></label>
+        <p id="login-error" class="form-error" role="alert" hidden></p>
+        <button id="login-btn" class="primary login-submit" type="submit">登录后台</button>
+      </form>
+    </section>
+  </main>
+  <div id="shell" class="shell" hidden>
+    <aside class="sidebar">
+      <a class="brand side-brand" href="#overview"><span class="brand-mark" aria-hidden="true"></span><span>弧线模拟盘<small>管理后台</small></span></a>
+      <nav aria-label="后台导航">
+        <a href="#overview" data-view="overview"><i class="nav-ico icon-overview" aria-hidden="true"></i>账户总览</a>
+        <a href="#orders" data-view="orders"><i class="nav-ico icon-list" aria-hidden="true"></i>订单记录</a>
+        <a href="#strategy" data-view="strategy"><i class="nav-ico icon-tune" aria-hidden="true"></i>自动策略</a>
+        <a href="#account" data-view="account"><i class="nav-ico icon-wallet" aria-hidden="true"></i>账本管理</a>
+      </nav>
+      <div class="identity"><span class="avatar" aria-hidden="true">管</span><div><small>管理员</small><strong id="who">—</strong></div><button id="logout" class="side-link" type="button">退出</button></div>
+    </aside>
+    <main class="workspace">
+      <header class="page-head"><div><p id="today" class="eyebrow"></p><h1 id="page-title">账户总览</h1></div><div class="refresh-tools"><span class="fresh" id="updated">等待同步</span><button class="plain-btn" id="refresh" type="button">刷新</button></div></header>
+      <p id="net-error" class="alert" role="alert" hidden></p>
+      <p id="notice" class="notice" role="status" hidden></p>
+      <section data-panel="overview" aria-label="账户总览">
+        <div class="account-grid">
+          <article class="balance-card"><div class="card-label">模拟账户净值 <span>USDT</span></div>
+            <strong id="equity" class="hero-number">—</strong>
+            <div class="balance-details"><div><span>可用余额</span><b id="available">—</b></div><div><span>持仓冻结</span><b id="locked">—</b></div></div>
+          </article>
+          <article class="card stats"><h2>账户表现</h2>
+            <div class="fact"><span>累计已结算盈亏</span><strong id="pnl">—</strong></div>
+            <div class="fact"><span>已结束订单</span><b id="finished">—</b></div>
+            <div class="fact"><span>有效胜率</span><b id="winrate" title="胜单数 ÷ 胜负单总数">—</b></div>
+          </article>
+        </div>
+        <section class="card quotes"><div class="section-heading"><h2>实时指数</h2><span class="subtle">HiBT U 本位合约指数 · USDT</span></div><div id="quotes" class="quote-grid"></div></section>
+        <section class="card"><div class="section-heading"><h2>当前持仓 <span class="quantity" id="open-count">—</span></h2><a href="#orders/open">查看全部</a></div><div id="open-orders"></div></section>
+        <section class="card"><div class="section-heading"><h2>最近结算</h2><a href="#orders/history">查看全部</a></div><div id="recent-orders"></div></section>
+      </section>
+      <section data-panel="orders" aria-label="订单记录" hidden>
+        <section class="card">
+          <div class="order-tools"><div class="seg" role="group" aria-label="订单状态"><button id="mode-history" type="button" aria-pressed="true">已结束</button><button id="mode-open" type="button" aria-pressed="false">当前持仓</button></div>
+            <div class="filter-row"><label>品种<select id="order-symbol"><option value="">全部品种</option><option value="BTCUSDT">BTC / USDT</option><option value="ETHUSDT">ETH / USDT</option></select></label><label>开仓时间<select id="order-range"><option value="all">全部时间</option><option value="today">今天</option><option value="yesterday">昨天</option><option value="month">近 30 天</option></select></label></div>
+          </div>
+          <p id="order-summary" class="order-summary"></p><div id="orders-list"></div>
+          <div class="pagination"><span id="page-info"></span><div><button id="prev-page" class="plain-btn" type="button">上一页</button><button id="next-page" class="plain-btn" type="button">下一页</button></div></div>
+        </section>
+      </section>
+      <section data-panel="strategy" aria-label="自动策略" hidden>
+        <section class="card strategy-status"><h2>当前策略</h2><dl id="strategy-meta" class="meta-list"></dl></section>
+        <section class="card"><div class="section-heading"><h2>随机策略参数</h2><span id="draft" class="subtle" hidden>有未保存的修改</span></div>
+          <form id="strategy-form">
+            <div id="strategy-fields" class="form-grid"></div>
+            <div class="form-actions"><button id="strategy-submit" class="primary" type="submit">保存参数</button><button id="strategy-discard" class="plain-btn" type="button" hidden>放弃修改</button></div>
+          </form>
+        </section>
+      </section>
+      <section data-panel="account" aria-label="账本管理" hidden>
+        <section class="card"><h2>调整可用模拟余额</h2><p class="muted">金额单位为 USDT。保存后会同步到已登录的客户端，当前持仓的冻结金额单独保留。</p>
+          <div class="account-current">当前可用余额<strong id="account-value">—</strong></div>
+          <form id="balance-form" class="compact-form"><label>新的可用余额<input id="new-balance" type="number" inputmode="decimal" min="0" step=".01" max="1000000000" placeholder="输入 USDT 金额" required></label><button class="primary" id="balance-submit" type="submit">调整余额</button></form>
+        </section>
+        <section class="card reset-card"><div><h2>清空模拟订单</h2><p class="muted">备份账本后，清空持仓、历史订单和累计盈亏，将可用余额恢复为 1,000,000 USDT，并暂停自动开单。</p></div><button id="open-reset" class="danger-outline" type="button">清空并初始化</button></section>
+      </section>
+    </main>
+  </div>
+  <dialog id="detail-dialog"><div class="dialog-head"><h2>模拟订单详情</h2><button id="detail-close" class="plain-btn" type="button">关闭</button></div><dl class="meta-list order-detail" id="order-detail"></dl></dialog>
+  <dialog id="reset-dialog"><form id="reset-form"><h2>清空模拟订单并初始化？</h2>
+    <p class="muted">所有客户端将同步看到空账本。此操作包含正在持仓的模拟订单。</p>
+    <label>输入“清空模拟订单”确认<input id="reset-phrase" name="confirmation" type="text" required autocomplete="off"></label>
+    <p id="reset-error" class="form-error" role="alert" hidden></p>
+    <div class="form-actions"><button class="plain-btn" id="reset-cancel" type="button">取消</button><button class="danger-btn" id="reset-submit" type="submit" disabled>确认初始化</button></div>
+  </form></dialog>
+  <dialog id="balance-dialog"><h2>确认调整可用余额？</h2><p id="balance-plan" class="muted"></p><div class="form-actions"><button type="button" id="balance-cancel" class="plain-btn">取消</button><button type="button" id="balance-confirm" class="primary">确认调整</button></div></dialog>
+</body>
+</html>
+

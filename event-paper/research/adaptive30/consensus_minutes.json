@@ -1,0 +1,268 @@
+{
+  "endpoint": "https://fapi.hibt0.com/open-api/v2/market/indexCandle",
+  "retrieved_at": "2026-11-26T14:11:24+08:00",
+  "local_archives": {
+    "BTCUSDT-index-M1-recent.csv.gz": "95cd100cb3405d0ab91050f3ae79cbc80739cef3c3690ce3809932e398529059",
+    "BTCUSDT-index-M1-target-seconds-20261126.csv.gz": "af53a6eccff49d59ebb9ada9781935abfb84d1adc30b93a568545c1710beb401"
+  },
+  "minutes": [
+    {
+      "symbol": "BTCUSDT",
+      "time": 1794623340000,
+      "open": "67202.293",
+      "source": "official_api"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "time": 1794625140000,
+      "open": "67692.234",
+      "source": "official_api"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "time": 1794627660000,
+      "open": "66971.891",
+      "source": "official_api"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "time": 1794629460000,
+      "open": "66792.871",
+      "source": "official_api"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "time": 1794633480000,
+      "open": "67231.306",
+      "source": "official_api"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "time": 1794635280000,
+      "open": "66941.099",
+      "source": "official_api"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "time": 1794897300000,
+      "open": "64369.61",
+      "source": "BTCUSDT-index-M1-recent.csv.gz"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "time": 1794899100000,
+      "open": "64630.139",
+      "source": "BTCUSDT-index-M1-recent.csv.gz"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "time": 1795189320000,
+      "open": "60071.998",
+      "source": "BTCUSDT-index-M1-recent.csv.gz"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "time": 1795191120000,
+      "open": "59480.241",
+      "source": "BTCUSDT-index-M1-recent.csv.gz"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "time": 1795232040000,
+      "open": "56969.267",
+      "source": "BTCUSDT-index-M1-recent.csv.gz"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "time": 1795233840000,
+      "open": "56393.388",
+      "source": "BTCUSDT-index-M1-recent.csv.gz"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "time": 1795234260000,
+      "open": "55971.431",
+      "source": "BTCUSDT-index-M1-recent.csv.gz"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "time": 1795236060000,
+      "open": "55916.746",
+      "source": "BTCUSDT-index-M1-recent.csv.gz"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "time": 1795241100000,
+      "open": "55745.939",
+      "source": "BTCUSDT-index-M1-recent.csv.gz"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "time": 1795242900000,
+      "open": "56443.339",
+      "source": "BTCUSDT-index-M1-recent.csv.gz"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "time": 1795244700000,
+      "open": "57957.333",
+      "source": "BTCUSDT-index-M1-recent.csv.gz"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "time": 1795247580000,
+      "open": "58010.983",
+      "source": "BTCUSDT-index-M1-recent.csv.gz"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "time": 1795249380000,
+      "open": "57666.291",
+      "source": "BTCUSDT-index-M1-recent.csv.gz"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "time": 1794640740000,
+      "open": "1897.7889",
+      "source": "official_api"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "time": 1794642540000,
+      "open": "1894.4589",
+      "source": "official_api"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "time": 1794660480000,
+      "open": "1905.604",
+      "source": "official_api"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "time": 1794662280000,
+      "open": "1892.0989",
+      "source": "official_api"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "time": 1794664980000,
+      "open": "1873.9637",
+      "source": "official_api"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "time": 1794666780000,
+      "open": "1858.8735",
+      "source": "official_api"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "time": 1794703800000,
+      "open": "1749.7124",
+      "source": "official_api"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "time": 1794705600000,
+      "open": "1741.5324",
+      "source": "official_api"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "time": 1794764340000,
+      "open": "1805.868",
+      "source": "official_api"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "time": 1794766140000,
+      "open": "1817.6581",
+      "source": "official_api"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "time": 1794831240000,
+      "open": "1793.6429",
+      "source": "official_api"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "time": 1794833040000,
+      "open": "1798.9729",
+      "source": "official_api"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "time": 1794886200000,
+      "open": "1829.5532",
+      "source": "official_api"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "time": 1794888000000,
+      "open": "1832.8333",
+      "source": "official_api"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "time": 1795260600000,
+      "open": "1640.8664",
+      "source": "official_api"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "time": 1795262400000,
+      "open": "1652.6615",
+      "source": "official_api"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "time": 1795298880000,
+      "open": "1682.4318",
+      "source": "official_api"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "time": 1795300680000,
+      "open": "1682.3468",
+      "source": "official_api"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "time": 1795300800000,
+      "open": "1681.5468",
+      "source": "official_api"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "time": 1795302600000,
+      "open": "1682.7368",
+      "source": "official_api"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "time": 1795324860000,
+      "open": "1652.3065",
+      "source": "official_api"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "time": 1795326660000,
+      "open": "1657.6365",
+      "source": "official_api"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "time": 1795651860000,
+      "open": "1695.0269",
+      "source": "official_api"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "time": 1795653660000,
+      "open": "1699.8269",
+      "source": "official_api"
+    }
+  ]
+}

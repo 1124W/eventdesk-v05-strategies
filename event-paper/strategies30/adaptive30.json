@@ -1,0 +1,40 @@
+{
+  "version": "btc-adaptive-30m-v2",
+  "regimes": {
+    "bull": {
+      "candidate": "reversion_20",
+      "confidence": 0.5916666666666667,
+      "train_candidate": "reversion_20",
+      "validation_n": 360,
+      "strategy": "reversion",
+      "params": {
+        "lookback_m5": 20,
+        "deviations": 1.75
+      }
+    },
+    "bear": {
+      "candidate": "reversion_36",
+      "confidence": 0.6101694915254238,
+      "train_candidate": "reversion_36",
+      "validation_n": 236,
+      "strategy": "reversion",
+      "params": {
+        "lookback_m5": 36,
+        "deviations": 2.0
+      }
+    },
+    "range": {
+      "candidate": "cash",
+      "confidence": null,
+      "train_candidate": "reversion_36",
+      "validation_n": 823,
+      "strategy": "cash",
+      "params": {}
+    }
+  },
+  "fit_start": "2024-11-01T00:00+08:00",
+  "validation_start": "2026-05-01T00:00+08:00",
+  "cutoff": "2026-11-01T00:00+08:00",
+  "source_sha256": "1b14e8804d02e15b97144ceaaafe9bee0270c537f124cf6fd04b5723e91d8d9a",
+  "protocol_sha256": "6091d53b1d37a10355c6c5c7702a49ba314a911d8e26150d185dc42b5d957233"
+}

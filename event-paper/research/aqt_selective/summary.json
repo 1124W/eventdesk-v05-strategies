@@ -1,0 +1,1151 @@
+{
+ "strategy": "AQT 自适应分位数阈值选择性预测（事件合约 涨/跌）",
+ "paper": {
+  "title": "Coverage-Constrained Selective Prediction for Short-Horizon Cryptocurrency Event Contracts via Adaptive Quantile Thresholds",
+  "authors": "Zehui Hao, Hang Chen, Rui Qi",
+  "journal": "Algorithms 2026, 19(8), 704",
+  "doi": "10.3390/a19080704",
+  "url": "https://www.mdpi.com/1999-4893/19/8/704"
+ },
+ "generated_utc": "2026-12-11 05:16",
+ "data_source": "币安 U 本位永续 1 分钟 K 线（fapi /fapi/v1/klines；历史 data.binance.vision futures/um）",
+ "contract": {
+  "payout_ratio": 0.8,
+  "breakeven_win_rate": 0.555556,
+  "entry": "信号 K 线（ts）收盘后下单，入场价 = 下一根开盘价 open[ts+1m]",
+  "settlement": "结算价 = open[ts+1m+horizon]；严格高于入场价算涨，平价对做多做空都算输",
+  "ev_per_unit": "1.8 × 胜率 − 1"
+ },
+ "execution": {
+  "max_concurrent_orders": 5,
+  "max_new_orders_per_bar": 1,
+  "when_full": "满仓时的信号直接丢弃，不排队",
+  "recommended_risk": {
+   "stake": "固定金额，资金的 0.25%（2000 资金 → 5 USDT）",
+   "daily_max_orders": 24,
+   "daily_loss_limit_units": 12,
+   "max_consecutive_losses": 12,
+   "cooldown_min": 120,
+   "max_drawdown_units": 80,
+   "sprt_edge_monitor": {
+    "p1": "0.585（BTC 10m 用 0.57）",
+    "p0": 0.5556,
+    "alpha": 0.05,
+    "beta": 0.05,
+    "pause_min": 1440
+   }
+  }
+ },
+ "models": {
+  "BTCUSDT_10m": {
+   "symbol": "BTCUSDT",
+   "horizon_min": 10,
+   "dir": "BTCUSDT_10m",
+   "files": [
+    "model-7.txt",
+    "model-108.txt",
+    "model-209.txt",
+    "model-310.txt",
+    "model-411.txt",
+    "model_meta.json",
+    "score_seed.csv"
+   ],
+   "pooled_training_with": [],
+   "split": {
+    "data_first": "2023-06-01",
+    "data_last": "2026-12-09",
+    "train": [
+     "2023-06-01",
+     "2025-06-30"
+    ],
+    "validation": [
+     "2025-07-01",
+     "2026-03-31"
+    ],
+    "test": [
+     "2026-04-01",
+     "2026-12-09"
+    ],
+    "final_model": "在 train+validation（2026-04-01 之前、且标签在此前结算的样本）上重训；ℓ 与 q 在验证集上选定；测试集只评估一次"
+   },
+   "trigger": {
+    "type": "rolling_quantile_daily_utc",
+    "lookback_days": 28,
+    "alpha_each_tail": 0.0038270591266461595,
+    "q_upper": 0.9961729408733538,
+    "min_history_days": 10,
+    "min_window_scores": 1000,
+    "quantile_method": "linear（同 numpy.quantile 默认）",
+    "rule": "UTC 日 D 的窗口 = D-lookback_days .. D-1 这些日子里所有就绪 K 线的评分；lo = Quantile(alpha_each_tail)，hi = Quantile(q_upper)；score >= hi 做多，score <= lo 做空。窗口里有评分的日子 < min_history_days、评分数 < min_window_scores 或 lo >= hi 时当天不开单。最近 60 根内有补齐的缺口 K 线不开单。"
+   },
+   "target_trades_per_day": [
+    10.0,
+    12.0
+   ],
+   "out_of_sample_test": {
+    "trades": 2577,
+    "days": 253.0,
+    "per_day": 10.19,
+    "win_rate": 0.5739,
+    "wilson_lo": 0.5547,
+    "wilson_hi": 0.5929,
+    "p_value": 0.03154316881885309,
+    "ev_per_unit": 0.0331,
+    "breakeven_payout": 0.7424,
+    "pnl_units": 85.2,
+    "max_dd_units": 52.8,
+    "max_losing_streak": 13,
+    "monthly": {
+     "2026-04": {
+      "win_rate": 0.5868,
+      "trades": 317
+     },
+     "2026-05": {
+      "win_rate": 0.5272,
+      "trades": 349
+     },
+     "2026-06": {
+      "win_rate": 0.5894,
+      "trades": 302
+     },
+     "2026-07": {
+      "win_rate": 0.6303,
+      "trades": 284
+     },
+     "2026-08": {
+      "win_rate": 0.5796,
+      "trades": 333
+     },
+     "2026-09": {
+      "win_rate": 0.5633,
+      "trades": 316
+     },
+     "2026-10": {
+      "win_rate": 0.5757,
+      "trades": 337
+     },
+     "2026-11": {
+      "win_rate": 0.5358,
+      "trades": 293
+     },
+     "2026-12": {
+      "win_rate": 0.6522,
+      "trades": 46
+     }
+    }
+   },
+   "validation": {
+    "trades": 2477,
+    "days": 245.99,
+    "per_day": 10.07,
+    "win_rate": 0.5995,
+    "wilson_lo": 0.5801,
+    "wilson_hi": 0.6186,
+    "p_value": 5.430596885838541e-06,
+    "ev_per_unit": 0.0791,
+    "breakeven_payout": 0.668,
+    "pnl_units": 196.0,
+    "max_dd_units": 30.2,
+    "max_losing_streak": 18,
+    "monthly": {
+     "2025-07": {
+      "win_rate": 0.2778,
+      "trades": 36
+     },
+     "2025-08": {
+      "win_rate": 0.5592,
+      "trades": 338
+     },
+     "2025-09": {
+      "win_rate": 0.6208,
+      "trades": 269
+     },
+     "2025-10": {
+      "win_rate": 0.6156,
+      "trades": 320
+     },
+     "2025-11": {
+      "win_rate": 0.6259,
+      "trades": 286
+     },
+     "2025-12": {
+      "win_rate": 0.6245,
+      "trades": 253
+     },
+     "2026-01": {
+      "win_rate": 0.6233,
+      "trades": 377
+     },
+     "2026-02": {
+      "win_rate": 0.6127,
+      "trades": 284
+     },
+     "2026-03": {
+      "win_rate": 0.5605,
+      "trades": 314
+     }
+    }
+   },
+   "walk_forward_2025_2026": {
+    "scheme": "每 3 个月扩窗重训，最近 6 个月选 ℓ/q，只测下一段（过滤器关闭）",
+    "pooled": {
+     "trades": 8119,
+     "per_day": 11.47,
+     "win_rate": 0.6004,
+     "wilson_lo": 0.5897,
+     "wilson_hi": 0.611,
+     "p_value": 1.6582281608636775e-16,
+     "pnl_units": 656.0,
+     "max_dd_units": 44.2,
+     "max_losing_streak": 19
+    },
+    "folds": [
+     {
+      "test": [
+       "2025-01-01",
+       "2025-04-01"
+      ],
+      "train_end": "2025-01-01",
+      "lookback_days": 14,
+      "alpha_each_tail": 0.003827,
+      "trades": 1042,
+      "per_day": 11.58,
+      "win_rate": 0.6161,
+      "pnl_units": 113.6
+     },
+     {
+      "test": [
+       "2025-04-01",
+       "2025-07-01"
+      ],
+      "train_end": "2025-04-01",
+      "lookback_days": 28,
+      "alpha_each_tail": 0.004346,
+      "trades": 1148,
+      "per_day": 12.62,
+      "win_rate": 0.6228,
+      "pnl_units": 139.0
+     },
+     {
+      "test": [
+       "2025-07-01",
+       "2025-10-01"
+      ],
+      "train_end": "2025-07-01",
+      "lookback_days": 14,
+      "alpha_each_tail": 0.003827,
+      "trades": 962,
+      "per_day": 10.46,
+      "win_rate": 0.5634,
+      "pnl_units": 13.6
+     },
+     {
+      "test": [
+       "2025-10-01",
+       "2026-01-01"
+      ],
+      "train_end": "2025-10-01",
+      "lookback_days": 14,
+      "alpha_each_tail": 0.004346,
+      "trades": 1125,
+      "per_day": 12.23,
+      "win_rate": 0.6071,
+      "pnl_units": 104.4
+     },
+     {
+      "test": [
+       "2026-01-01",
+       "2026-04-01"
+      ],
+      "train_end": "2026-01-01",
+      "lookback_days": 28,
+      "alpha_each_tail": 0.004346,
+      "trades": 1094,
+      "per_day": 12.16,
+      "win_rate": 0.5969,
+      "pnl_units": 81.4
+     },
+     {
+      "test": [
+       "2026-04-01",
+       "2026-07-01"
+      ],
+      "train_end": "2026-04-01",
+      "lookback_days": 14,
+      "alpha_each_tail": 0.004346,
+      "trades": 1106,
+      "per_day": 12.15,
+      "win_rate": 0.5633,
+      "pnl_units": 15.4
+     },
+     {
+      "test": [
+       "2026-07-01",
+       "2026-10-01"
+      ],
+      "train_end": "2026-07-01",
+      "lookback_days": 28,
+      "alpha_each_tail": 0.003827,
+      "trades": 927,
+      "per_day": 10.08,
+      "win_rate": 0.6246,
+      "pnl_units": 115.2
+     },
+     {
+      "test": [
+       "2026-10-01",
+       "2026-12-10"
+      ],
+      "train_end": "2026-10-01",
+      "lookback_days": 28,
+      "alpha_each_tail": 0.004346,
+      "trades": 715,
+      "per_day": 10.21,
+      "win_rate": 0.6126,
+      "pnl_units": 73.4
+     }
+    ]
+   },
+   "seed_scores": {
+    "rows": 43200,
+    "from": "2026-11-10",
+    "to": "2026-12-09"
+   }
+  },
+  "ETHUSDT_10m": {
+   "symbol": "ETHUSDT",
+   "horizon_min": 10,
+   "dir": "ETHUSDT_10m",
+   "files": [
+    "model-7.txt",
+    "model-108.txt",
+    "model-209.txt",
+    "model-310.txt",
+    "model-411.txt",
+    "model_meta.json",
+    "score_seed.csv"
+   ],
+   "pooled_training_with": [
+    "BTCUSDT"
+   ],
+   "split": {
+    "data_first": "2023-06-01",
+    "data_last": "2026-12-09",
+    "train": [
+     "2023-06-01",
+     "2025-06-30"
+    ],
+    "validation": [
+     "2025-07-01",
+     "2026-03-31"
+    ],
+    "test": [
+     "2026-04-01",
+     "2026-12-09"
+    ],
+    "final_model": "在 train+validation（2026-04-01 之前、且标签在此前结算的样本）上重训；ℓ 与 q 在验证集上选定；测试集只评估一次"
+   },
+   "trigger": {
+    "type": "rolling_quantile_daily_utc",
+    "lookback_days": 28,
+    "alpha_each_tail": 0.0043461891166337585,
+    "q_upper": 0.9956538108833662,
+    "min_history_days": 10,
+    "min_window_scores": 1000,
+    "quantile_method": "linear（同 numpy.quantile 默认）",
+    "rule": "UTC 日 D 的窗口 = D-lookback_days .. D-1 这些日子里所有就绪 K 线的评分；lo = Quantile(alpha_each_tail)，hi = Quantile(q_upper)；score >= hi 做多，score <= lo 做空。窗口里有评分的日子 < min_history_days、评分数 < min_window_scores 或 lo >= hi 时当天不开单。最近 60 根内有补齐的缺口 K 线不开单。"
+   },
+   "target_trades_per_day": [
+    10.0,
+    12.0
+   ],
+   "out_of_sample_test": {
+    "trades": 2942,
+    "days": 253.0,
+    "per_day": 11.63,
+    "win_rate": 0.6027,
+    "wilson_lo": 0.5848,
+    "wilson_hi": 0.6202,
+    "p_value": 1.3483547146470855e-07,
+    "ev_per_unit": 0.0848,
+    "breakeven_payout": 0.6593,
+    "pnl_units": 249.4,
+    "max_dd_units": 47.6,
+    "max_losing_streak": 18,
+    "monthly": {
+     "2026-04": {
+      "win_rate": 0.6325,
+      "trades": 351
+     },
+     "2026-05": {
+      "win_rate": 0.5464,
+      "trades": 399
+     },
+     "2026-06": {
+      "win_rate": 0.6734,
+      "trades": 346
+     },
+     "2026-07": {
+      "win_rate": 0.6202,
+      "trades": 387
+     },
+     "2026-08": {
+      "win_rate": 0.6478,
+      "trades": 301
+     },
+     "2026-09": {
+      "win_rate": 0.5561,
+      "trades": 392
+     },
+     "2026-10": {
+      "win_rate": 0.6186,
+      "trades": 333
+     },
+     "2026-11": {
+      "win_rate": 0.5743,
+      "trades": 343
+     },
+     "2026-12": {
+      "win_rate": 0.4889,
+      "trades": 90
+     }
+    }
+   },
+   "validation": {
+    "trades": 2905,
+    "days": 245.99,
+    "per_day": 11.81,
+    "win_rate": 0.5997,
+    "wilson_lo": 0.5817,
+    "wilson_hi": 0.6173,
+    "p_value": 8.636877106729074e-07,
+    "ev_per_unit": 0.0794,
+    "breakeven_payout": 0.6676,
+    "pnl_units": 230.6,
+    "max_dd_units": 37.6,
+    "max_losing_streak": 21,
+    "monthly": {
+     "2025-07": {
+      "win_rate": 0.46,
+      "trades": 50
+     },
+     "2025-08": {
+      "win_rate": 0.5762,
+      "trades": 387
+     },
+     "2025-09": {
+      "win_rate": 0.6151,
+      "trades": 317
+     },
+     "2025-10": {
+      "win_rate": 0.6203,
+      "trades": 345
+     },
+     "2025-11": {
+      "win_rate": 0.5864,
+      "trades": 428
+     },
+     "2025-12": {
+      "win_rate": 0.6318,
+      "trades": 258
+     },
+     "2026-01": {
+      "win_rate": 0.6571,
+      "trades": 417
+     },
+     "2026-02": {
+      "win_rate": 0.536,
+      "trades": 347
+     },
+     "2026-03": {
+      "win_rate": 0.5983,
+      "trades": 356
+     }
+    }
+   },
+   "walk_forward_2025_2026": {
+    "scheme": "每 3 个月扩窗重训，最近 6 个月选 ℓ/q，只测下一段（过滤器关闭）",
+    "pooled": {
+     "trades": 7570,
+     "per_day": 10.69,
+     "win_rate": 0.6144,
+     "wilson_lo": 0.6034,
+     "wilson_hi": 0.6253,
+     "p_value": 2.105825424832355e-25,
+     "pnl_units": 801.8,
+     "max_dd_units": 50.4,
+     "max_losing_streak": 19
+    },
+    "folds": [
+     {
+      "test": [
+       "2025-01-01",
+       "2025-04-01"
+      ],
+      "train_end": "2025-01-01",
+      "lookback_days": 14,
+      "alpha_each_tail": 0.00337,
+      "trades": 892,
+      "per_day": 9.91,
+      "win_rate": 0.6357,
+      "pnl_units": 128.6
+     },
+     {
+      "test": [
+       "2025-04-01",
+       "2025-07-01"
+      ],
+      "train_end": "2025-04-01",
+      "lookback_days": 28,
+      "alpha_each_tail": 0.003827,
+      "trades": 975,
+      "per_day": 10.71,
+      "win_rate": 0.6462,
+      "pnl_units": 159.0
+     },
+     {
+      "test": [
+       "2025-07-01",
+       "2025-10-01"
+      ],
+      "train_end": "2025-07-01",
+      "lookback_days": 28,
+      "alpha_each_tail": 0.003827,
+      "trades": 1003,
+      "per_day": 10.9,
+      "win_rate": 0.6022,
+      "pnl_units": 84.2
+     },
+     {
+      "test": [
+       "2025-10-01",
+       "2026-01-01"
+      ],
+      "train_end": "2025-10-01",
+      "lookback_days": 28,
+      "alpha_each_tail": 0.003827,
+      "trades": 936,
+      "per_day": 10.17,
+      "win_rate": 0.6303,
+      "pnl_units": 126.0
+     },
+     {
+      "test": [
+       "2026-01-01",
+       "2026-04-01"
+      ],
+      "train_end": "2026-01-01",
+      "lookback_days": 14,
+      "alpha_each_tail": 0.003827,
+      "trades": 966,
+      "per_day": 10.73,
+      "win_rate": 0.5735,
+      "pnl_units": 31.2
+     },
+     {
+      "test": [
+       "2026-04-01",
+       "2026-07-01"
+      ],
+      "train_end": "2026-04-01",
+      "lookback_days": 28,
+      "alpha_each_tail": 0.003827,
+      "trades": 971,
+      "per_day": 10.67,
+      "win_rate": 0.62,
+      "pnl_units": 112.6
+     },
+     {
+      "test": [
+       "2026-07-01",
+       "2026-10-01"
+      ],
+      "train_end": "2026-07-01",
+      "lookback_days": 28,
+      "alpha_each_tail": 0.004346,
+      "trades": 1117,
+      "per_day": 12.14,
+      "win_rate": 0.5837,
+      "pnl_units": 56.6
+     },
+     {
+      "test": [
+       "2026-10-01",
+       "2026-12-10"
+      ],
+      "train_end": "2026-10-01",
+      "lookback_days": 14,
+      "alpha_each_tail": 0.003827,
+      "trades": 710,
+      "per_day": 10.14,
+      "win_rate": 0.6366,
+      "pnl_units": 103.6
+     }
+    ]
+   },
+   "seed_scores": {
+    "rows": 43200,
+    "from": "2026-11-10",
+    "to": "2026-12-09"
+   }
+  },
+  "BTCUSDT_30m": {
+   "symbol": "BTCUSDT",
+   "horizon_min": 30,
+   "dir": "BTCUSDT_30m",
+   "files": [
+    "model-7.txt",
+    "model-108.txt",
+    "model-209.txt",
+    "model-310.txt",
+    "model-411.txt",
+    "model_meta.json",
+    "score_seed.csv"
+   ],
+   "pooled_training_with": [],
+   "split": {
+    "data_first": "2023-06-01",
+    "data_last": "2026-12-09",
+    "train": [
+     "2023-06-01",
+     "2025-06-30"
+    ],
+    "validation": [
+     "2025-07-01",
+     "2026-03-31"
+    ],
+    "test": [
+     "2026-04-01",
+     "2026-12-09"
+    ],
+    "final_model": "在 train+validation（2026-04-01 之前、且标签在此前结算的样本）上重训；ℓ 与 q 在验证集上选定；测试集只评估一次"
+   },
+   "trigger": {
+    "type": "rolling_quantile_daily_utc",
+    "lookback_days": 28,
+    "alpha_each_tail": 0.006365594412912179,
+    "q_upper": 0.9936344055870878,
+    "min_history_days": 10,
+    "min_window_scores": 1000,
+    "quantile_method": "linear（同 numpy.quantile 默认）",
+    "rule": "UTC 日 D 的窗口 = D-lookback_days .. D-1 这些日子里所有就绪 K 线的评分；lo = Quantile(alpha_each_tail)，hi = Quantile(q_upper)；score >= hi 做多，score <= lo 做空。窗口里有评分的日子 < min_history_days、评分数 < min_window_scores 或 lo >= hi 时当天不开单。最近 60 根内有补齐的缺口 K 线不开单。"
+   },
+   "target_trades_per_day": [
+    10.0,
+    12.0
+   ],
+   "out_of_sample_test": {
+    "trades": 2657,
+    "days": 253.0,
+    "per_day": 10.5,
+    "win_rate": 0.5935,
+    "wilson_lo": 0.5747,
+    "wilson_hi": 0.6121,
+    "p_value": 4.218372821600983e-05,
+    "ev_per_unit": 0.0683,
+    "breakeven_payout": 0.6848,
+    "pnl_units": 181.6,
+    "max_dd_units": 48.8,
+    "max_losing_streak": 21,
+    "monthly": {
+     "2026-04": {
+      "win_rate": 0.63,
+      "trades": 327
+     },
+     "2026-05": {
+      "win_rate": 0.5271,
+      "trades": 387
+     },
+     "2026-06": {
+      "win_rate": 0.604,
+      "trades": 298
+     },
+     "2026-07": {
+      "win_rate": 0.6756,
+      "trades": 336
+     },
+     "2026-08": {
+      "win_rate": 0.65,
+      "trades": 340
+     },
+     "2026-09": {
+      "win_rate": 0.5385,
+      "trades": 247
+     },
+     "2026-10": {
+      "win_rate": 0.5793,
+      "trades": 328
+     },
+     "2026-11": {
+      "win_rate": 0.5402,
+      "trades": 348
+     },
+     "2026-12": {
+      "win_rate": 0.6087,
+      "trades": 46
+     }
+    }
+   },
+   "validation": {
+    "trades": 2660,
+    "days": 245.98,
+    "per_day": 10.81,
+    "win_rate": 0.5914,
+    "wilson_lo": 0.5726,
+    "wilson_hi": 0.6099,
+    "p_value": 0.00010496232490961751,
+    "ev_per_unit": 0.0644,
+    "breakeven_payout": 0.691,
+    "pnl_units": 171.4,
+    "max_dd_units": 48.6,
+    "max_losing_streak": 21,
+    "monthly": {
+     "2025-07": {
+      "win_rate": 0.4615,
+      "trades": 26
+     },
+     "2025-08": {
+      "win_rate": 0.5562,
+      "trades": 329
+     },
+     "2025-09": {
+      "win_rate": 0.5921,
+      "trades": 331
+     },
+     "2025-10": {
+      "win_rate": 0.52,
+      "trades": 325
+     },
+     "2025-11": {
+      "win_rate": 0.642,
+      "trades": 338
+     },
+     "2025-12": {
+      "win_rate": 0.6387,
+      "trades": 238
+     },
+     "2026-01": {
+      "win_rate": 0.6134,
+      "trades": 419
+     },
+     "2026-02": {
+      "win_rate": 0.5486,
+      "trades": 319
+     },
+     "2026-03": {
+      "win_rate": 0.6328,
+      "trades": 335
+     }
+    }
+   },
+   "walk_forward_2025_2026": {
+    "scheme": "每 3 个月扩窗重训，最近 6 个月选 ℓ/q，只测下一段（过滤器关闭）",
+    "pooled": {
+     "trades": 8119,
+     "per_day": 11.47,
+     "win_rate": 0.591,
+     "wilson_lo": 0.5802,
+     "wilson_hi": 0.6016,
+     "p_value": 6.459052430954293e-11,
+     "pnl_units": 517.4,
+     "max_dd_units": 60.8,
+     "max_losing_streak": 25
+    },
+    "folds": [
+     {
+      "test": [
+       "2025-01-01",
+       "2025-04-01"
+      ],
+      "train_end": "2025-01-01",
+      "lookback_days": 14,
+      "alpha_each_tail": 0.007229,
+      "trades": 1185,
+      "per_day": 13.17,
+      "win_rate": 0.6042,
+      "pnl_units": 103.8
+     },
+     {
+      "test": [
+       "2025-04-01",
+       "2025-07-01"
+      ],
+      "train_end": "2025-04-01",
+      "lookback_days": 14,
+      "alpha_each_tail": 0.006366,
+      "trades": 1089,
+      "per_day": 11.97,
+      "win_rate": 0.5822,
+      "pnl_units": 52.2
+     },
+     {
+      "test": [
+       "2025-07-01",
+       "2025-10-01"
+      ],
+      "train_end": "2025-07-01",
+      "lookback_days": 28,
+      "alpha_each_tail": 0.006366,
+      "trades": 975,
+      "per_day": 10.6,
+      "win_rate": 0.5713,
+      "pnl_units": 27.6
+     },
+     {
+      "test": [
+       "2025-10-01",
+       "2026-01-01"
+      ],
+      "train_end": "2025-10-01",
+      "lookback_days": 14,
+      "alpha_each_tail": 0.006366,
+      "trades": 1091,
+      "per_day": 11.86,
+      "win_rate": 0.6123,
+      "pnl_units": 111.4
+     },
+     {
+      "test": [
+       "2026-01-01",
+       "2026-04-01"
+      ],
+      "train_end": "2026-01-01",
+      "lookback_days": 14,
+      "alpha_each_tail": 0.005605,
+      "trades": 879,
+      "per_day": 9.77,
+      "win_rate": 0.5677,
+      "pnl_units": 19.2
+     },
+     {
+      "test": [
+       "2026-04-01",
+       "2026-07-01"
+      ],
+      "train_end": "2026-04-01",
+      "lookback_days": 14,
+      "alpha_each_tail": 0.006366,
+      "trades": 1068,
+      "per_day": 11.74,
+      "win_rate": 0.6011,
+      "pnl_units": 87.6
+     },
+     {
+      "test": [
+       "2026-07-01",
+       "2026-10-01"
+      ],
+      "train_end": "2026-07-01",
+      "lookback_days": 28,
+      "alpha_each_tail": 0.007229,
+      "trades": 1067,
+      "per_day": 11.6,
+      "win_rate": 0.6157,
+      "pnl_units": 115.6
+     },
+     {
+      "test": [
+       "2026-10-01",
+       "2026-12-10"
+      ],
+      "train_end": "2026-10-01",
+      "lookback_days": 28,
+      "alpha_each_tail": 0.006366,
+      "trades": 765,
+      "per_day": 10.93,
+      "win_rate": 0.5556,
+      "pnl_units": 0.0
+     }
+    ]
+   },
+   "seed_scores": {
+    "rows": 43200,
+    "from": "2026-11-10",
+    "to": "2026-12-09"
+   }
+  },
+  "ETHUSDT_30m": {
+   "symbol": "ETHUSDT",
+   "horizon_min": 30,
+   "dir": "ETHUSDT_30m",
+   "files": [
+    "model-7.txt",
+    "model-108.txt",
+    "model-209.txt",
+    "model-310.txt",
+    "model-411.txt",
+    "model_meta.json",
+    "score_seed.csv"
+   ],
+   "pooled_training_with": [
+    "BTCUSDT"
+   ],
+   "split": {
+    "data_first": "2023-06-01",
+    "data_last": "2026-12-09",
+    "train": [
+     "2023-06-01",
+     "2025-06-30"
+    ],
+    "validation": [
+     "2025-07-01",
+     "2026-03-31"
+    ],
+    "test": [
+     "2026-04-01",
+     "2026-12-09"
+    ],
+    "final_model": "在 train+validation（2026-04-01 之前、且标签在此前结算的样本）上重训；ℓ 与 q 在验证集上选定；测试集只评估一次"
+   },
+   "trigger": {
+    "type": "rolling_quantile_daily_utc",
+    "lookback_days": 28,
+    "alpha_each_tail": 0.007229069696278567,
+    "q_upper": 0.9927709303037214,
+    "min_history_days": 10,
+    "min_window_scores": 1000,
+    "quantile_method": "linear（同 numpy.quantile 默认）",
+    "rule": "UTC 日 D 的窗口 = D-lookback_days .. D-1 这些日子里所有就绪 K 线的评分；lo = Quantile(alpha_each_tail)，hi = Quantile(q_upper)；score >= hi 做多，score <= lo 做空。窗口里有评分的日子 < min_history_days、评分数 < min_window_scores 或 lo >= hi 时当天不开单。最近 60 根内有补齐的缺口 K 线不开单。"
+   },
+   "target_trades_per_day": [
+    10.0,
+    12.0
+   ],
+   "out_of_sample_test": {
+    "trades": 2847,
+    "days": 253.0,
+    "per_day": 11.25,
+    "win_rate": 0.595,
+    "wilson_lo": 0.5769,
+    "wilson_hi": 0.6129,
+    "p_value": 1.1585186257130384e-05,
+    "ev_per_unit": 0.071,
+    "breakeven_payout": 0.6806,
+    "pnl_units": 202.2,
+    "max_dd_units": 56.4,
+    "max_losing_streak": 25,
+    "monthly": {
+     "2026-04": {
+      "win_rate": 0.6257,
+      "trades": 366
+     },
+     "2026-05": {
+      "win_rate": 0.5964,
+      "trades": 394
+     },
+     "2026-06": {
+      "win_rate": 0.6156,
+      "trades": 320
+     },
+     "2026-07": {
+      "win_rate": 0.6009,
+      "trades": 431
+     },
+     "2026-08": {
+      "win_rate": 0.682,
+      "trades": 327
+     },
+     "2026-09": {
+      "win_rate": 0.5118,
+      "trades": 297
+     },
+     "2026-10": {
+      "win_rate": 0.5542,
+      "trades": 323
+     },
+     "2026-11": {
+      "win_rate": 0.5951,
+      "trades": 326
+     },
+     "2026-12": {
+      "win_rate": 0.4127,
+      "trades": 63
+     }
+    }
+   },
+   "validation": {
+    "trades": 2896,
+    "days": 245.98,
+    "per_day": 11.77,
+    "win_rate": 0.6081,
+    "wilson_lo": 0.5902,
+    "wilson_hi": 0.6257,
+    "p_value": 6.107143464059168e-09,
+    "ev_per_unit": 0.0945,
+    "breakeven_payout": 0.6445,
+    "pnl_units": 273.8,
+    "max_dd_units": 62.0,
+    "max_losing_streak": 21,
+    "monthly": {
+     "2025-07": {
+      "win_rate": 0.4615,
+      "trades": 52
+     },
+     "2025-08": {
+      "win_rate": 0.6402,
+      "trades": 378
+     },
+     "2025-09": {
+      "win_rate": 0.6441,
+      "trades": 295
+     },
+     "2025-10": {
+      "win_rate": 0.6154,
+      "trades": 338
+     },
+     "2025-11": {
+      "win_rate": 0.6438,
+      "trades": 438
+     },
+     "2025-12": {
+      "win_rate": 0.5434,
+      "trades": 265
+     },
+     "2026-01": {
+      "win_rate": 0.6453,
+      "trades": 437
+     },
+     "2026-02": {
+      "win_rate": 0.492,
+      "trades": 311
+     },
+     "2026-03": {
+      "win_rate": 0.6178,
+      "trades": 382
+     }
+    }
+   },
+   "walk_forward_2025_2026": {
+    "scheme": "每 3 个月扩窗重训，最近 6 个月选 ℓ/q，只测下一段（过滤器关闭）",
+    "pooled": {
+     "trades": 7666,
+     "per_day": 10.83,
+     "win_rate": 0.6012,
+     "wilson_lo": 0.5902,
+     "wilson_hi": 0.6121,
+     "p_value": 3.5503892299195185e-16,
+     "pnl_units": 630.2,
+     "max_dd_units": 52.6,
+     "max_losing_streak": 20
+    },
+    "folds": [
+     {
+      "test": [
+       "2025-01-01",
+       "2025-04-01"
+      ],
+      "train_end": "2025-01-01",
+      "lookback_days": 14,
+      "alpha_each_tail": 0.005605,
+      "trades": 989,
+      "per_day": 10.99,
+      "win_rate": 0.5945,
+      "pnl_units": 69.4
+     },
+     {
+      "test": [
+       "2025-04-01",
+       "2025-07-01"
+      ],
+      "train_end": "2025-04-01",
+      "lookback_days": 14,
+      "alpha_each_tail": 0.005605,
+      "trades": 850,
+      "per_day": 9.34,
+      "win_rate": 0.5824,
+      "pnl_units": 41.0
+     },
+     {
+      "test": [
+       "2025-07-01",
+       "2025-10-01"
+      ],
+      "train_end": "2025-07-01",
+      "lookback_days": 14,
+      "alpha_each_tail": 0.005605,
+      "trades": 911,
+      "per_day": 9.9,
+      "win_rate": 0.6059,
+      "pnl_units": 82.6
+     },
+     {
+      "test": [
+       "2025-10-01",
+       "2026-01-01"
+      ],
+      "train_end": "2025-10-01",
+      "lookback_days": 14,
+      "alpha_each_tail": 0.006366,
+      "trades": 1068,
+      "per_day": 11.61,
+      "win_rate": 0.5993,
+      "pnl_units": 84.0
+     },
+     {
+      "test": [
+       "2026-01-01",
+       "2026-04-01"
+      ],
+      "train_end": "2026-01-01",
+      "lookback_days": 28,
+      "alpha_each_tail": 0.007229,
+      "trades": 1089,
+      "per_day": 12.1,
+      "win_rate": 0.6024,
+      "pnl_units": 91.8
+     },
+     {
+      "test": [
+       "2026-04-01",
+       "2026-07-01"
+      ],
+      "train_end": "2026-04-01",
+      "lookback_days": 14,
+      "alpha_each_tail": 0.006366,
+      "trades": 1037,
+      "per_day": 11.4,
+      "win_rate": 0.6191,
+      "pnl_units": 118.6
+     },
+     {
+      "test": [
+       "2026-07-01",
+       "2026-10-01"
+      ],
+      "train_end": "2026-07-01",
+      "lookback_days": 14,
+      "alpha_each_tail": 0.006366,
+      "trades": 967,
+      "per_day": 10.51,
+      "win_rate": 0.5905,
+      "pnl_units": 60.8
+     },
+     {
+      "test": [
+       "2026-10-01",
+       "2026-12-10"
+      ],
+      "train_end": "2026-10-01",
+      "lookback_days": 14,
+      "alpha_each_tail": 0.006366,
+      "trades": 755,
+      "per_day": 10.79,
+      "win_rate": 0.6159,
+      "pnl_units": 82.0
+     }
+    ]
+   },
+   "seed_scores": {
+    "rows": 43200,
+    "from": "2026-11-10",
+    "to": "2026-12-09"
+   }
+  }
+ },
+ "caveats": [
+  "模型训练数据截至 2026-03-31；滚动重训回测显示每季度重训能保住优势，建议按季度重训后重新导出。",
+  "score_seed.csv 截至数据最后一天；上线前先运行 python aqt_infer.py backfill <子模型目录> 把缺的天补上。",
+  "回测按合约 K 线开盘价结算，交易所事件合约按其指数价结算，实际胜率会略低。",
+  "实际赔率低于 out_of_sample_test.breakeven_payout 时没有优势。"
+ ]
+}

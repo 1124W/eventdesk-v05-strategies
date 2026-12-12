@@ -1,0 +1,24 @@
+services:
+  arc-backend:
+    build:
+      context: .
+      dockerfile: services/arc-backend/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - arc_paper_data:/data/paper
+
+  arc-gateway:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${ARC_PORT:-8000}:80"
+      - "127.0.0.1:${ARC_IOS_PORT:-8001}:81"
+    volumes:
+      - ./services/gateway/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - arc-backend
+
+volumes:
+  arc_paper_data:

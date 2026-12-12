@@ -1,0 +1,51 @@
+limit_req_zone $binary_remote_addr zone=arc_ios_login:1m rate=10r/m;
+limit_req_zone $binary_remote_addr zone=arc_ios_api:1m rate=25r/s;
+server {
+    listen 18444 ssl default_server;
+    server_name 198.51.100.10;
+    ssl_certificate /etc/arc-paper-ios/tls/fullchain.pem;
+    ssl_certificate_key /etc/arc-paper-ios/tls/key.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    access_log off;
+    server_tokens off;
+    client_max_body_size 12k;
+    limit_req_status 429;
+    proxy_set_header Host $http_host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_connect_timeout 4s;
+    proxy_read_timeout 18s;
+    add_header Referrer-Policy no-referrer always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
+    add_header Cache-Control no-cache always;
+    add_header Content-Security-Policy "default-src 'none'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" always;
+    location = / { return 302 /ios/; }
+    location = /admin { return 302 /admin/; }
+    location = /admin/api/login {
+        limit_req zone=arc_ios_login burst=7 nodelay;
+        proxy_pass http://127.0.0.1:18747;
+    }
+    location ^~ /admin/ {
+        limit_req zone=arc_ios_api burst=40 nodelay;
+        proxy_pass http://127.0.0.1:18747;
+    }
+    location = /ios { return 302 /ios/; }
+    location = /ios/api/login {
+        limit_req zone=arc_ios_login burst=7 nodelay;
+        proxy_pass http://127.0.0.1:18749;
+    }
+    location ^~ /ios/api/ {
+        limit_req zone=arc_ios_api burst=40 nodelay;
+        proxy_pass http://127.0.0.1:18749;
+    }
+    location = /ios/manifest.webmanifest {
+        default_type application/manifest+json;
+        alias /opt/arc-paper-ios/public/manifest.webmanifest;
+    }
+    location /ios/ {
+        alias /opt/arc-paper-ios/public/;
+        index index.html;
+    }
+    location / { return 404; }
+}

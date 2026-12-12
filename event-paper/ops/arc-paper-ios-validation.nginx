@@ -1,0 +1,9 @@
+# Serve only owned HTTP-01 tokens; other host paths keep their existing routing.
+if (-f /var/www/arc-ios-validation$uri) {
+    rewrite ^(/\.well-known/acme-challenge/[A-Za-z0-9_-]+)$ /__arc_ios_proof$1 last;
+}
+location ^~ /__arc_ios_proof/ {
+    internal;
+    alias /var/www/arc-ios-validation/;
+    default_type text/plain;
+}

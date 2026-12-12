@@ -1,0 +1,241 @@
+{
+  "model_version": "official-btc-news-v1",
+  "published_time_basis": "Unmodified official feed publication field",
+  "observability_basis": "Local response completion; cold startup and unknown first-observation context cannot trade",
+  "first_observed_utc": "2026-11-26T03:07:53.713+00:00",
+  "last_first_observation_utc": "2026-11-26T03:08:13.967+00:00",
+  "stored_articles": 125,
+  "captured_actions": {
+    "baseline": 124,
+    "future": 1
+  },
+  "as_observed_replay": {
+    "baseline": 124,
+    "future": 1
+  },
+  "eligible_signals": [],
+  "feeds": [
+    {
+      "id": "coinbase",
+      "source": "Coinbase 服务状态",
+      "url": "https://status.coinbase.com/history.atom",
+      "ok": 1,
+      "count": 25,
+      "error": null,
+      "sample_examples": [
+        {
+          "title": "Scheduled Maintenance: Coinbase.com",
+          "url": "https://status.coinbase.com/incidents/djgtrkkpk9mt",
+          "source_timestamp": "2026-12-05T07:00:00-08:00",
+          "published_utc": "2026-12-05T15:00:00.000+00:00",
+          "first_seen_utc": "2026-11-26T03:08:03.168+00:00",
+          "lag_minutes": -13671.95,
+          "observed_action": "future",
+          "replay_action": "future",
+          "assessment": "uncertain",
+          "basis": "标题未明确涉及 BTC"
+        },
+        {
+          "title": "Delayed Sends & Receives - INJ",
+          "url": "https://status.coinbase.com/incidents/llmzmlbtsrmn",
+          "source_timestamp": "2026-11-25T18:41:08-08:00",
+          "published_utc": "2026-11-26T02:41:08.000+00:00",
+          "first_seen_utc": "2026-11-26T03:08:03.168+00:00",
+          "lag_minutes": 26.92,
+          "observed_action": "baseline",
+          "replay_action": "baseline",
+          "assessment": "uncertain",
+          "basis": "标题未明确涉及 BTC"
+        }
+      ],
+      "received_at_utc": "2026-11-26T03:10:46.563+00:00",
+      "latest_nonfuture_source_timestamp_utc": "2026-11-26T02:41:08.000+00:00",
+      "stored_unique_articles": 25
+    },
+    {
+      "id": "doj",
+      "source": "美国司法部",
+      "url": "https://www.justice.gov/news/rss?m=1",
+      "ok": 1,
+      "count": 25,
+      "error": null,
+      "sample_examples": [
+        {
+          "title": "Justice Department Clarifies Lawful Use of Drone Detection Technologies to Protect Americans from Emerging UAS Threats",
+          "url": "https://www.justice.gov/opa/pr/justice-department-clarifies-lawful-use-drone-detection-technologies-protect-americans",
+          "source_timestamp": "Wed, 25 Nov 2026 12:00:00 +0000",
+          "published_utc": "2026-11-25T12:00:00.000+00:00",
+          "first_seen_utc": "2026-11-26T03:08:13.967+00:00",
+          "lag_minutes": 908.23,
+          "observed_action": "baseline",
+          "replay_action": "baseline",
+          "assessment": "uncertain",
+          "basis": "标题未明确涉及 BTC"
+        },
+        {
+          "title": "Los Angeles Man Sentenced to Over 24 Years in Prison for Sex Trafficking",
+          "url": "https://www.justice.gov/opa/pr/los-angeles-man-sentenced-over-24-years-prison-sex-trafficking-0",
+          "source_timestamp": "Wed, 25 Nov 2026 12:00:00 +0000",
+          "published_utc": "2026-11-25T12:00:00.000+00:00",
+          "first_seen_utc": "2026-11-26T03:08:13.967+00:00",
+          "lag_minutes": 908.23,
+          "observed_action": "baseline",
+          "replay_action": "baseline",
+          "assessment": "uncertain",
+          "basis": "标题未明确涉及 BTC"
+        }
+      ],
+      "received_at_utc": "2026-11-26T03:10:37.392+00:00",
+      "latest_nonfuture_source_timestamp_utc": "2026-11-25T12:00:00.000+00:00",
+      "stored_unique_articles": 25
+    },
+    {
+      "id": "fed",
+      "source": "美联储",
+      "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "ok": 1,
+      "count": 20,
+      "error": null,
+      "sample_examples": [
+        {
+          "title": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
+          "source_timestamp": "Wed, 25 Nov 2026 20:00:00 GMT",
+          "published_utc": "2026-11-25T20:00:00.000+00:00",
+          "first_seen_utc": "2026-11-26T03:08:02.817+00:00",
+          "lag_minutes": 428.05,
+          "observed_action": "baseline",
+          "replay_action": "baseline",
+          "assessment": "uncertain",
+          "basis": "标题未明确涉及 BTC"
+        },
+        {
+          "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+          "source_timestamp": "Wed, 25 Nov 2026 20:00:00 GMT",
+          "published_utc": "2026-11-25T20:00:00.000+00:00",
+          "first_seen_utc": "2026-11-26T03:08:02.817+00:00",
+          "lag_minutes": 428.05,
+          "observed_action": "baseline",
+          "replay_action": "baseline",
+          "assessment": "uncertain",
+          "basis": "标题未明确涉及 BTC"
+        }
+      ],
+      "received_at_utc": "2026-11-26T03:10:37.748+00:00",
+      "latest_nonfuture_source_timestamp_utc": "2026-11-25T20:00:00.000+00:00",
+      "stored_unique_articles": 20
+    },
+    {
+      "id": "sec",
+      "source": "美国证监会 SEC",
+      "url": "https://www.sec.gov/news/pressreleases.rss",
+      "ok": 1,
+      "count": 25,
+      "error": null,
+      "sample_examples": [
+        {
+          "title": "SEC Investor Advisory Committee to Host Dec. 3 Virtual Meeting",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-118-sec-investor-advisory-committee-host-dec-3-virtual-meeting",
+          "source_timestamp": "Wed, 25 Nov 2026 09:10:24 -0500",
+          "published_utc": "2026-11-25T14:10:24.000+00:00",
+          "first_seen_utc": "2026-11-26T03:07:53.713+00:00",
+          "lag_minutes": 777.5,
+          "observed_action": "baseline",
+          "replay_action": "baseline",
+          "assessment": "uncertain",
+          "basis": "标题未明确涉及 BTC"
+        },
+        {
+          "title": "SEC Issues Proposal to Restructure the Consolidated Audit Trail",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-117-sec-issues-proposal-restructure-consolidated-audit-trail",
+          "source_timestamp": "Fri, 20 Nov 2026 13:03:24 -0500",
+          "published_utc": "2026-11-20T18:03:24.000+00:00",
+          "first_seen_utc": "2026-11-26T03:07:53.713+00:00",
+          "lag_minutes": 7744.5,
+          "observed_action": "baseline",
+          "replay_action": "baseline",
+          "assessment": "uncertain",
+          "basis": "标题未明确涉及 BTC"
+        }
+      ],
+      "received_at_utc": "2026-11-26T03:10:37.452+00:00",
+      "latest_nonfuture_source_timestamp_utc": "2026-11-25T14:10:24.000+00:00",
+      "stored_unique_articles": 25
+    },
+    {
+      "id": "whitehouse",
+      "source": "白宫行政行动",
+      "url": "https://www.whitehouse.gov/presidential-actions/feed/",
+      "ok": 1,
+      "count": 30,
+      "error": null,
+      "sample_examples": [
+        {
+          "title": "Thanksgiving Day, 2026",
+          "url": "https://www.whitehouse.gov/presidential-actions/2026/11/thanksgiving-day-2026/",
+          "source_timestamp": "Wed, 25 Nov 2026 14:30:00 +0000",
+          "published_utc": "2026-11-25T14:30:00.000+00:00",
+          "first_seen_utc": "2026-11-26T03:08:03.165+00:00",
+          "lag_minutes": 758.05,
+          "observed_action": "baseline",
+          "replay_action": "baseline",
+          "assessment": "uncertain",
+          "basis": "标题未明确涉及 BTC"
+        },
+        {
+          "title": "Expeditious Enforcement of Capital Sentences and the Pursuit of Justice for Victims of Heinous Crimes",
+          "url": "https://www.whitehouse.gov/presidential-actions/2026/11/expeditious-enforcement-of-capital-sentences-and-the-pursuit-of-justice-for-victims-of-heinous-crimes/",
+          "source_timestamp": "Mon, 23 Nov 2026 23:36:12 +0000",
+          "published_utc": "2026-11-23T23:36:12.000+00:00",
+          "first_seen_utc": "2026-11-26T03:08:03.165+00:00",
+          "lag_minutes": 3091.85,
+          "observed_action": "baseline",
+          "replay_action": "baseline",
+          "assessment": "uncertain",
+          "basis": "标题未明确涉及 BTC"
+        }
+      ],
+      "received_at_utc": "2026-11-26T03:10:37.601+00:00",
+      "latest_nonfuture_source_timestamp_utc": "2026-11-25T14:30:00.000+00:00",
+      "stored_unique_articles": 30
+    }
+  ],
+  "returns": null,
+  "returns_note": "This is a coverage replay. No verified order entry/expiry tick pairs are joined.",
+  "forward_checks": [
+    {
+      "requested_check_ms": 1795662493984,
+      "delivered": 0,
+      "last_success_by_source": {
+        "coinbase": 1795662483168,
+        "doj": 1795662493967,
+        "fed": 1795662482817,
+        "sec": 1795662473713,
+        "whitehouse": 1795662483165
+      }
+    },
+    {
+      "requested_check_ms": 1795662575743,
+      "delivered": 0,
+      "last_success_by_source": {
+        "coinbase": 1795662564787,
+        "doj": 1795662575727,
+        "fed": 1795662564601,
+        "sec": 1795662555761,
+        "whitehouse": 1795662564915
+      }
+    },
+    {
+      "requested_check_ms": 1795662646583,
+      "delivered": 0,
+      "last_success_by_source": {
+        "coinbase": 1795662646563,
+        "doj": 1795662637392,
+        "fed": 1795662637748,
+        "sec": 1795662637452,
+        "whitehouse": 1795662637601
+      }
+    }
+  ]
+}
