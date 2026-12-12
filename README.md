@@ -1,5 +1,9 @@
 # EventDesk
 
+**Guard 精简主服** · [Docker 部署与回滚](event-paper/deploy/guard/README.md) · [留出测试与逐月结果](event-paper/research/guard_study/README.md)
+
+本分支提供独立的模拟环境。BTC 和 ETH 的 AQT 30 分钟共用仓位与风控。新训练模型未通过留出测试，仅记录评分。以精简包根目录的 `bash deploy.sh` 或本仓库 `event-paper` 下的 `bash deploy/guard/deploy.sh` 启动。下方原版 V7 入口继续保留。
+
 本分支包含弧线模拟盘 V7 和 Windows 策略桌面版 v0.5.2。模拟盘管理台可查看子节点的版本、运行时长和心跳状态。
 
 [模拟盘主服务](event-paper/README.md) · [独立 Worker](event-paper-worker/README.md) · [Linux 部署与运维](arc_linux.md)

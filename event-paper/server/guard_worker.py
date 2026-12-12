@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 KIND = "guard_selective"
 BASIS = "币安指数 1m 开盘价"
 SHADOW_HASH = "63d01636fbaee6ef09c2dfe40483a00f9e2df59cabfe19d3b19b368605485604"
+RELEASE_HASH = "1dd975f32ee7c36a7d2cf73ef0a75f5daccc408dc33dd8d6a4d48ee918a137bc"
 
 
 def feed(symbol, first, count, index=False):
@@ -42,7 +43,7 @@ def price_at(fetch,symbol,slot):
 
 def shadow_model():
     raw = (ROOT/"server/guard_model.json").read_bytes()
-    if hashlib.sha256(raw).hexdigest()!=SHADOW_HASH:
+    if hashlib.sha256(raw).hexdigest() not in (SHADOW_HASH, RELEASE_HASH):
         raise ValueError("观察模型校验失败")
     m = json.loads(raw)
     if m["features"]!=g.FEATURES or m["policy"]["horizons"]!=[30]:

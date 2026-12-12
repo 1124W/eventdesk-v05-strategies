@@ -1,5 +1,7 @@
 # 弧线模拟盘
 
+本分支新增 [Guard 精简主服部署](deploy/guard/README.md) 和 [回测报告](research/guard_study/README.md)。精简模式只运行带风控的 AQT 30 分钟模拟策略。新训练模型仅观察，自动开单默认关闭。请使用 `bash deploy/guard/deploy.sh`，下方为原版部署说明。
+
 弧线模拟盘使用虚拟 USDT 模拟 BTC 和 ETH 事件合约交易。网页管理台、Android 和 iPhone 网页端可以登录同一个账户并共享模拟账本。本分支收录模拟交易、移动端、回测和部署模板。
 
 ## V7 主从集群

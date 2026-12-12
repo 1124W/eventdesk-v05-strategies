@@ -34,6 +34,12 @@ def contents():
         if path.is_symlink() or path.resolve() != path:
             raise ValueError(f"Symlink rejected: {name}")
         payload = path.read_bytes()
+        if name == "server/guard_model.json":
+            shadow = json.loads(payload)
+            if shadow["policy"]["horizons"] != [30]:
+                raise ValueError("This release is for the 30-minute shadow model only")
+            shadow["trees"] = {"30": shadow["trees"]["30"]}
+            payload = (json.dumps(shadow, sort_keys=True, separators=(",", ":")) + "\n").encode()
         if not name.startswith("research/") and path.suffix not in {".png", ".json"}:
             payload = payload.replace(b"\r\n", b"\n")
         if path.suffix == ".py":

@@ -20,6 +20,7 @@ class MasterReleaseTest(unittest.TestCase):
             archive = Path(tmp) / "master.zip"
             subprocess.run([sys.executable, str(script.with_name("pack.py")), str(archive)], check=True)
             with zipfile.ZipFile(archive) as zipped:
+                assert set(json.loads(zipped.read("eventdesk-guard/server/guard_model.json"))["trees"]) == {"30"}
                 for name in zipped.namelist():
                     self.assertNotIn(".env", name)
                     self.assertNotIn(".sqlite", name)
