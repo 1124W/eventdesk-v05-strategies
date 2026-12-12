@@ -22,11 +22,13 @@ PAPER_STAKE_CENTS = PAPER_STAKE_U * 100
 MIN_MANUAL_CENTS = 500
 MAX_MANUAL_CENTS = 200_000
 DEFAULT_STRATEGY_CENTS = {
+    "guard_selective": 100,
     "eth10_selective": 2000, "aqt_selective": 2000, "factor7": PAPER_STAKE_CENTS, "meeting_mfpi": PAPER_STAKE_CENTS,
     "kit30m_s1_us": 2500, "kit30m_s1": 2500, "kit30m_s3_rev": 2500, "kit30m_s4": 2500,
     "resonance": PAPER_STAKE_CENTS, "regular": PAPER_STAKE_CENTS, "news": PAPER_STAKE_CENTS,
 }
 ORDER_SOURCES = {
+    "guard_selective":"AQT 30 分钟 · Guard 风控",
     "eth10_selective":"10min/30min极值",
     "aqt_selective":"10min/30min极值·AQT重训",
     "kit30m_s1_us":"S1极值回归·美盘尾盘",
@@ -41,7 +43,7 @@ ORDER_SOURCES = {
 DURATIONS = {60, 180, 300, 600, 900, 1800, 3600}
 QUOTE_GRACE_MS = 15_000
 HIBT_TARGET_SECOND = "HiBT 指数目标秒首条报价"
-HIBT_GENERIC = "(auto_kind IS NULL OR auto_kind NOT IN ('meeting_mfpi','resonance','eth10_selective','aqt_selective','kit30m_s1_us','kit30m_s1','kit30m_s3_rev','kit30m_s4'))"
+HIBT_GENERIC = "(auto_kind IS NULL OR auto_kind NOT IN ('guard_selective','meeting_mfpi','resonance','eth10_selective','aqt_selective','kit30m_s1_us','kit30m_s1','kit30m_s3_rev','kit30m_s4'))"
 MAX_QUOTE_AGE_MS = 8_000
 SESSION_MS = 30 * 86400_000
 PASSWORD_ROUNDS = 240_000
@@ -87,7 +89,8 @@ def published_payout_rates():
 
 def configured_strategy_stakes(account):
     # 旧账本曾统一按 250 U 开仓，升级时只改变极值策略后续订单的默认本金。
-    return {**DEFAULT_STRATEGY_CENTS, **json.loads(account["strategy_amounts"])}
+    return {**DEFAULT_STRATEGY_CENTS, **json.loads(account["strategy_amounts"]),
+            "guard_selective": DEFAULT_STRATEGY_CENTS["guard_selective"]}
 
 
 def strategy_stake_cents(account, kind):
@@ -137,6 +140,7 @@ class Ledger:
 
     def __init__(self, filename, password):
         self.filename = filename
+        self.guard_only = os.environ.get("EVENTDESK_GUARD_ONLY") == "1"
         self.automation = None
         parent = os.path.dirname(os.path.abspath(filename))
         os.makedirs(parent, exist_ok=True)
@@ -198,6 +202,7 @@ class Ledger:
                          "resonance_enabled","resonance_since",
                          "eth10_selective_enabled","eth10_selective_since",
                          "aqt_selective_enabled","aqt_selective_since",
+                         "guard_selective_enabled","guard_selective_since",
                          "kit30m_s1_us_enabled","kit30m_s1_us_since",
                          "kit30m_s1_enabled","kit30m_s1_since",
                          "kit30m_s3_rev_enabled","kit30m_s3_rev_since",
@@ -239,6 +244,9 @@ class Ledger:
             db.execute("""CREATE TABLE IF NOT EXISTS aqt_prediction(
                 symbol TEXT NOT NULL, horizon_minutes INTEGER NOT NULL, slot INTEGER NOT NULL,
                 detail TEXT NOT NULL, PRIMARY KEY(symbol,horizon_minutes)) WITHOUT ROWID""")
+            db.execute("""CREATE TABLE IF NOT EXISTS guard_prediction(
+                symbol TEXT NOT NULL, horizon_minutes INTEGER NOT NULL, slot INTEGER NOT NULL,
+                detail TEXT NOT NULL, PRIMARY KEY(symbol,horizon_minutes)) WITHOUT ROWID""")
             db.execute("""CREATE TABLE IF NOT EXISTS aqt_scores(
                 model TEXT NOT NULL, slot INTEGER NOT NULL, score REAL NOT NULL,
                 PRIMARY KEY(model,slot)) WITHOUT ROWID""")
@@ -267,6 +275,21 @@ class Ledger:
             if "history_deleted_at" not in columns:
                 db.execute("ALTER TABLE orders ADD COLUMN history_deleted_at INTEGER")
             db.execute("CREATE INDEX IF NOT EXISTS orders_kind_status ON orders(auto_kind,status,entry_time)")
+            if self.guard_only:
+                # Dedicated paper deployment. Never take over a legacy order without its pricing worker.
+                if db.execute("""SELECT 1 FROM orders WHERE status IN ('pending','open')
+                                 AND COALESCE(auto_kind,'') != 'guard_selective' LIMIT 1""").fetchone():
+                    raise ValueError("存在旧策略或手动未平仓订单。请保留原服务结算并为精简版使用独立数据卷。")
+                legacy = ("factor7", "meeting_mfpi", "resonance", "eth10_selective", "aqt_selective", *KIT30M_KINDS)
+                clear = ",".join(f"{k}_enabled=0,{k}_since=0" for k in legacy)
+                db.execute(f"UPDATE account SET {clear},modes_configured=1 WHERE id=1")
+                # A first switch from the full profile must not inherit an active account.
+                if "guard_only_profile" not in account_columns:
+                    db.execute("ALTER TABLE account ADD COLUMN guard_only_profile INTEGER NOT NULL DEFAULT 0")
+                db.execute("""UPDATE account SET auto_enabled=0,next_auto_at=0,guard_selective_enabled=0,
+                              guard_selective_since=0,guard_only_profile=1 WHERE guard_only_profile=0""")
+            elif "guard_only_profile" in account_columns:
+                db.execute("UPDATE account SET guard_only_profile=0")
             self._install_desktop_feed(db)
             acct_row = db.execute("SELECT available,target_daily,peak_equity,daily_200_migrated FROM account WHERE id=1").fetchone()
             if acct_row:
@@ -430,6 +453,18 @@ class Ledger:
                       "online":bool(q and -2000 <= now-q["tick_at"]<=MAX_QUOTE_AGE_MS)}
         return out
 
+    def market_quotes(self, db, now):
+        if not self.guard_only:
+            return self.quotes(db, now)
+        # Guard uses the Binance index at minute boundaries, never outbound HiBT tick data.
+        out = {}
+        for row in db.execute("SELECT symbol,slot,detail FROM guard_prediction ORDER BY slot DESC"):
+            price = json.loads(row["detail"]).get("index_price")
+            if type(price) in (int, float) and 0 < price < float("inf"):
+                out.setdefault(row["symbol"], {"price":price, "time":row["slot"],
+                                               "online":0 <= now - row["slot"] < 2*MINUTE})
+        return out
+
     @staticmethod
     def order_dict(row):
         signal = None
@@ -456,7 +491,17 @@ class Ledger:
                 "pnl":row["pnl"]/100 if row["pnl"] is not None else None,"reason":row["reason"],"signal":signal}
 
     def insert_order(self, db, symbol, direction, amount, duration, client_id, source, now, *, entry_ms=None,
-                     forward_spot=False, resonance_open=False, eth10_close=False, aqt_close=False, kit30m_close=False, auto_kind=None):
+                     forward_spot=False, resonance_open=False, eth10_close=False, aqt_close=False, kit30m_close=False,
+                     guard_close=False, auto_kind=None):
+        if self.guard_only and auto_kind != "guard_selective":
+            raise Problem(403,"精简版仅允许采用 Guard 风控的 AQT 模拟开仓")
+        if guard_close or auto_kind == "guard_selective":
+            if (not guard_close or auto_kind != "guard_selective" or source != "auto"
+                    or any((forward_spot, resonance_open, eth10_close, aqt_close, kit30m_close))
+                    or symbol not in SYMBOLS or direction not in ("up", "down") or duration not in TERM_PAYOUTS
+                    or entry_ms is None or entry_ms % MINUTE or not entry_ms <= now < entry_ms + MINUTE
+                    or client_id != f"guard_selective:{symbol}:{duration}:{entry_ms}"):
+                raise ValueError("Guard 仅接受本分钟有效的 AQT 模拟信号")
         if auto_kind is not None and (source != "auto" or auto_kind not in DEFAULT_STRATEGY_CENTS):
             raise Problem(400,"无效的自动策略来源")
         configured = None
@@ -487,6 +532,16 @@ class Ledger:
             return self.order_dict(previous)
         if source == "auto" and amount != configured:
             raise Problem(400,"自动订单本金与对应策略金额不一致")
+        if guard_close:
+            account = db.execute("SELECT * FROM account WHERE id=1").fetchone()
+            if not (account["auto_enabled"] and account["next_auto_at"] and account["guard_selective_enabled"]
+                    and account["guard_selective_since"] <= entry_ms and not account["drawdown_halted"]):
+                raise Problem(409, "AQT 模拟开仓暂停或本分钟信号早于启动时间")
+            if self.daily_cap_reached(self.auto_budget(db, account, now)):
+                raise Problem(409, "当日模拟开仓已达上限")
+            blocked = self.guard_risk(db, entry_ms)["blocked"]
+            if blocked:
+                raise Problem(409, blocked)
         if source == "manual" and not MIN_MANUAL_CENTS <= amount <= MAX_MANUAL_CENTS:
             raise Problem(400,"手动下单金额须在 5 至 2000 USDT 之间")
         if forward_spot and (source != "auto" or not client_id.startswith("meeting_mfpi:") or
@@ -507,7 +562,7 @@ class Ledger:
         if kit30m_close and (source != "auto" or symbol not in SYMBOLS or duration != 1800 or auto_kind not in KIT30M_KINDS
                              or entry_ms is None or entry_ms % MINUTE or client_id != f"{auto_kind}:{symbol}:{duration}:{entry_ms}"):
             raise ValueError("30m优选策略仅接受整分钟收盘信号")
-        if not (forward_spot or resonance_open or eth10_close or aqt_close or kit30m_close) and not self.quotes(db,now)[symbol]["online"]:
+        if not (forward_spot or resonance_open or eth10_close or aqt_close or kit30m_close or guard_close) and not self.quotes(db,now)[symbol]["online"]:
             raise Problem(503,"指数报价暂未更新，恢复后可开仓")
         changed=db.execute("UPDATE account SET available=available-? WHERE id=1 AND available>=?",(amount,amount)).rowcount
         if not changed:
@@ -580,7 +635,10 @@ class Ledger:
         kit_switches = {f"{k}_enabled" for k in KIT30M_KINDS}
         allowed={"balance","default_amount","target_daily","auto_enabled","factor7_enabled",
                  "meeting_mfpi_enabled","resonance_enabled","resonance_params","eth10_selective_enabled",
-                 "aqt_selective_enabled","max_drawdown_pct","risk_capital","reset_drawdown_halt","strategy_amounts"} | kit_switches
+                 "aqt_selective_enabled","guard_selective_enabled","max_drawdown_pct","risk_capital","reset_drawdown_halt","strategy_amounts"} | kit_switches
+        if self.guard_only:
+            allowed = {"auto_enabled","guard_selective_enabled","target_daily","max_drawdown_pct",
+                       "risk_capital","reset_drawdown_halt"}
         if not isinstance(body,dict) or not body or not set(body).issubset(allowed):
             raise Problem(400,"设置字段无效")
         with self.connection(write=True) as db:
@@ -591,7 +649,7 @@ class Ledger:
             overrides = {}
             if "strategy_amounts" in body:
                 patch = body["strategy_amounts"]
-                if not isinstance(patch,dict) or not patch or not set(patch) <= DEFAULT_STRATEGY_CENTS.keys():
+                if not isinstance(patch,dict) or not patch or "guard_selective" in patch or not set(patch) <= DEFAULT_STRATEGY_CENTS.keys():
                     raise Problem(400,"策略金额字段无效")
                 overrides = {key:cents(value,MIN_MANUAL_CENTS,MAX_MANUAL_CENTS) for key,value in patch.items()}
             if "eth10_selective_enabled" in body:
@@ -602,6 +660,12 @@ class Ledger:
                 if type(body["aqt_selective_enabled"]) is not bool:
                     raise Problem(400,"AQT重训极值开关须为布尔值")
                 change["aqt_selective_enabled"] = int(body["aqt_selective_enabled"])
+            if "guard_selective_enabled" in body:
+                if type(body["guard_selective_enabled"]) is not bool:
+                    raise Problem(400,"AQT 30 分钟模拟策略开关须为布尔值")
+                change["guard_selective_enabled"] = int(body["guard_selective_enabled"])
+                if change["guard_selective_enabled"]:
+                    change["modes_configured"] = 1
             for k_sw in kit_switches:
                 if k_sw in body:
                     if type(body[k_sw]) is not bool:
@@ -701,6 +765,7 @@ class Ledger:
                                  ("meeting_mfpi_enabled","meeting_mfpi_since"),
                                  ("resonance_enabled","resonance_since"),("eth10_selective_enabled","eth10_selective_since"),
                                  ("aqt_selective_enabled","aqt_selective_since"),
+                                 ("guard_selective_enabled","guard_selective_since"),
                                  *((f"{k}_enabled", f"{k}_since") for k in KIT30M_KINDS)):
                 was_on = bool(was_active and old[field])
                 now_on = bool(active and change.get(field,old[field]))
@@ -713,6 +778,10 @@ class Ledger:
                 or (body.get("auto_enabled") is True and old["drawdown_halted"])
                 or ("max_drawdown_pct" in change and old["drawdown_halted"])
             )
+            if self.guard_only and old["drawdown_halted"] and body.get("reset_drawdown_halt") is not True:
+                if body.get("auto_enabled") is True:
+                    raise Problem(409,"请先确认解除回撤熔断")
+                reset_peak = False
             if reset_peak:
                 open_locked = db.execute("SELECT COALESCE(SUM(amount),0) FROM orders WHERE status IN ('pending','open')").fetchone()[0]
                 new_avail = change.get("available", old["available"])
@@ -794,6 +863,24 @@ class Ledger:
                 for order in due:
                     self.apply_index_quote(db, order, {"price":order["target_price"], "tick_at":order["target_stamp"],
                                                        "basis":HIBT_TARGET_SECOND})
+
+    @staticmethod
+    def guard_risk(db, now):
+        """Read the same risk snapshot for the dashboard and the order transaction."""
+        from guard_engine import MAX_DAILY_LOSS, MAX_PER_DAY, PAUSE, block_reason
+        local_day_start = ((now + BEIJING_OFFSET) // DAY) * DAY - BEIJING_OFFSET
+        rows = db.execute("""SELECT entry_time, expire_time, pnl FROM orders
+                             WHERE auto_kind='guard_selective' AND status IN ('win','loss')
+                             ORDER BY entry_time DESC LIMIT ?""", (max(3, MAX_PER_DAY),)).fetchall()
+        last = [(entry//MINUTE, expiry//MINUTE, pnl) for entry,expiry,pnl in rows]
+        active = db.execute("""SELECT 1 FROM orders WHERE auto_kind='guard_selective'
+                               AND status IN ('pending','open') LIMIT 1""").fetchone() is not None
+        stats = db.execute("""SELECT COUNT(*), COALESCE(SUM(pnl),0) FROM orders
+                              WHERE auto_kind='guard_selective' AND status IN ('pending','open','win','loss')
+                              AND entry_time>=? AND entry_time<?""", (local_day_start, local_day_start+DAY)).fetchone()
+        return {"blocked":block_reason(now//MINUTE, last, active), "today_orders":stats[0],
+                "today_pnl":stats[1]/100, "max_daily":MAX_PER_DAY,
+                "daily_stop":MAX_DAILY_LOSS/100, "pause_minutes":PAUSE}
 
     @staticmethod
     def daily_cap_reached(budget):
@@ -932,7 +1019,7 @@ class Ledger:
             count=db.execute("""SELECT COUNT(*) FROM orders WHERE status NOT IN ('pending','open')
                                 AND history_deleted_at IS NULL""").fetchone()[0]
             locked=sum(r["amount"] for r in opened)
-            quotes=self.quotes(db,now)
+            quotes=self.market_quotes(db,now)
             budget = self.auto_budget(db, a, now)
             origin = db.execute("SELECT cap_origin FROM strategy_install WHERE id=1").fetchone()[0]
             latest = db.execute("SELECT * FROM strategy_decisions ORDER BY minute DESC LIMIT 1").fetchone()
@@ -950,7 +1037,7 @@ class Ledger:
                 strategy = self.automation.strategy_state(db, a, now, budget, origin)
             next_auto = a["next_auto_at"] or None
             if a["modes_configured"]:
-                interval = MINUTE if (a["meeting_mfpi_enabled"] or a["resonance_enabled"] or a["eth10_selective_enabled"] or a["aqt_selective_enabled"] or any(a[f"{k}_enabled"] for k in KIT30M_KINDS)) else 5*MINUTE if a["factor7_enabled"] else None
+                interval = MINUTE if (a["guard_selective_enabled"] or a["meeting_mfpi_enabled"] or a["resonance_enabled"] or a["eth10_selective_enabled"] or a["aqt_selective_enabled"] or any(a[f"{k}_enabled"] for k in KIT30M_KINDS)) else 5*MINUTE if a["factor7_enabled"] else None
                 next_auto = ((now//interval+1)*interval
                              if a["auto_enabled"] and interval and next_auto else None)
             latest = {(r["symbol"], r["horizon_minutes"]): json.loads(r["detail"]) for r in
@@ -965,6 +1052,15 @@ class Ledger:
                 "symbol": symbol, "horizon_minutes": minutes, "slot": None, "status": "research_pending",
                 "score": None, "direction": None, "signal": None, "lower": None, "upper": None,
             }) for symbol in ("BTCUSDT","ETHUSDT") for minutes in (10,30)]
+            guard_predictions = [
+                dict(json.loads(r["detail"]),symbol=r["symbol"],horizon_minutes=r["horizon_minutes"],slot=r["slot"])
+                for r in db.execute("SELECT * FROM guard_prediction ORDER BY slot DESC,symbol,horizon_minutes")]
+            if self.guard_only:
+                latest_guard = guard_predictions[0] if guard_predictions else {}
+                strategy = {"id":"guard_selective", "today_orders":budget["orders_today"],
+                            "daily_cap":budget["daily_cap"], "configured_daily_cap":a["target_daily"],
+                            "last_decision_time":latest_guard.get("slot"), "last_status":latest_guard.get("status"),
+                            "last_message":latest_guard.get("detail")}
             curr_eq = a["available"] + locked
             peak_eq = max(int(a["peak_equity"] or 0), curr_eq)
             risk_cap = int(a["risk_capital"] or 0)
@@ -972,6 +1068,12 @@ class Ledger:
             curr_dd_pct = ((peak_eq - curr_eq) / dd_base * 100.0) if (dd_base > 0 and curr_eq < peak_eq) else 0.0
             stakes = configured_strategy_stakes(a)
             return {"order_sources":ORDER_SOURCES, "strategy_amounts":{k:v/100 for k,v in stakes.items()},
+                    "guard_only":self.guard_only,
+                    "guard_selective_enabled":bool(a["guard_selective_enabled"]),
+                    "guard_selective_active":bool(a["guard_selective_enabled"] and a["auto_enabled"] and a["next_auto_at"]
+                                                  and not a["drawdown_halted"]),
+                    "guard_predictions":guard_predictions,
+                    "guard_risk":self.guard_risk(db, now),
                     "eth10_selective_enabled":bool(a["eth10_selective_enabled"]),
                     "eth10_selective_active":bool(a["eth10_selective_enabled"] and a["auto_enabled"] and a["next_auto_at"]),
                     "aqt_selective_enabled":bool(a["aqt_selective_enabled"]),

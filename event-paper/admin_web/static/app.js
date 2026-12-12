@@ -112,6 +112,7 @@ const pageDescriptions = {
   research:'按行情、策略与入场时点，检验历史表现。',settings:'设置开仓金额、每日上限与账户运行状态。'
 };
 const kindNames = {
+  guard_selective:'AQT 30 分钟 · Guard 风控',
   eth10_selective:'10min/30min极值',
   aqt_selective:'10min/30min极值·AQT重训',
   kit30m_s1_us:'S1极值回归·美盘尾盘',
@@ -129,6 +130,7 @@ const kindNames = {
 };
 const modeKeys = ['factor7_enabled','meeting_mfpi_enabled'];
 const paperSwitches = [
+  'guard_selective_enabled',
   'eth10_selective_enabled',
   'aqt_selective_enabled',
   'kit30m_s1_us_enabled',
@@ -140,6 +142,20 @@ const paperSwitches = [
   'resonance_enabled'
 ];
 let savingMode = false;
+const guardOnly = document.documentElement.dataset.guardOnly === '1';
+if (guardOnly) {
+  for (const el of document.querySelectorAll(
+    '#view-strategy > .panel:not(#guard-panel), nav [data-page="research"], #mfpi-observation-fold, .session a[href="./ios/"]'
+  )) el.hidden = true;
+  byId('resonance-form').closest('article').hidden = true;
+  byId('setting-amount').closest('label').hidden = true;
+  byId('quotes').closest('article').querySelector('h2').textContent = '币安分钟指数';
+  for (const opt of [...byId('filter-kind').options]) {
+    if (opt.value && opt.value !== 'guard_selective') opt.remove();
+  }
+  pageDescriptions.strategy = '查看每条模拟信号及风控决定。';
+  pageDescriptions.settings = '设置模拟盘总开关、每日上限与账户回撤熔断。';
+}
 const regimeNames = {bull:'短周期牛市',bear:'短周期熊市',range:'震荡',unknown:'市况待确认',trend:'强趋势（方向见订单）',shock:'波动冲击'};
 const rules = {trend:'双均线趋势',breakout:'通道突破',reversion:'均值回归',momentum:'时间序列动量',cash:'空仓',
   williams_reentry:'威廉指标回归',keltner_break:'肯特纳通道突破',wick_reversal:'长影线反转'};
@@ -249,6 +265,10 @@ function resetSession(note = '', keepLoginInput = false) {
   ['balance','equity','locked','pnl','total-count','open-count','closed-count','auto-pill','today-orders','last-decision','strategy-message'].forEach(id => txt(id, '—'));
   ['quotes','overview-positions','order-list','order-detail','order-stats','overview-drawdown-alert','settings-drawdown-banner'].forEach(id => byId(id)?.replaceChildren()); if (byId('order-stats')) byId('order-stats').hidden = true; if (byId('overview-drawdown-alert')) byId('overview-drawdown-alert').hidden = true;
   if (typeof clearAqtReport === 'function') clearAqtReport();
+  byId('guard-lanes').replaceChildren();
+  message('guard-mode-feedback');
+  txt('guard-live-status','');
+  for (const id of ['guard-count','guard-pnl','guard-risk','guard-rules']) txt(id,'—');
   ['research-results','research-orders','research-page-number','research-order-total'].forEach(id => byId(id)?.replaceChildren());
   txt('strategy-standby','读取中'); byId('strategy-standby').className='pill';
   txt('dual-model-status','读取中'); byId('dual-model-status').className='pill';
@@ -423,6 +443,7 @@ async function loadCluster() {
 }
 
 function navigate(next,updateHash=true) {
+  if (guardOnly && next === 'research') next = 'strategy';
   if (page === 'cluster' && next !== 'cluster') resetCluster();
   page = next;
   if (updateHash && location.hash !== '#'+next) window.history.pushState(null,'','#'+next);
@@ -449,7 +470,7 @@ function navigate(next,updateHash=true) {
     if (byId('legacy-research').open) { loadResearch(); loadResearchOrders(); loadTimingTrades(); }
     if (byId('news-research-fold')?.open) loadNewsResearch();
   }
-  if (next === 'strategy') { loadExtremeReport(); loadAqtReport(); loadKit30mReport(); }
+  if (!guardOnly && next === 'strategy') { loadExtremeReport(); loadAqtReport(); loadKit30mReport(); }
   if (next === 'research') loadKit30mReport();
   if (next === 'research' && byId('archived-comparison').open) loadComparison();
   if (['overview','settings','strategy'].includes(next)) loadState();
@@ -459,6 +480,7 @@ function navigate(next,updateHash=true) {
 window.addEventListener('hashchange',()=>{ if (session) navigate(currentRoute(),false); });
 document.querySelectorAll('nav [data-page]').forEach(btn => btn.addEventListener('click', () => navigate(btn.dataset.page)));
 byId('strategy-settings').addEventListener('click',()=>navigate('settings'));
+byId('guard-settings').addEventListener('click',()=>navigate('settings'));
 document.querySelectorAll('[data-stream]').forEach(btn=>btn.addEventListener('click',()=>openStream(btn.dataset.stream)));
 byId('see-orders').addEventListener('click', () => { orderStatus = 'open'; orderPage = 1; navigate('orders'); });
 byId('refresh').addEventListener('click', () => {
@@ -470,7 +492,7 @@ byId('refresh').addEventListener('click', () => {
     if (byId('archived-comparison').open) { loadComparison(true); refreshAutomation(); if(byId('dual-history').open)loadDualHistory(true); }
     return;
   }
-  if (page==='strategy') { loadExtremeReport(true); loadAqtReport(true); loadKit30mReport(true); }
+  if (!guardOnly && page==='strategy') { loadExtremeReport(true); loadAqtReport(true); loadKit30mReport(true); }
   navigate(page);
 });
 const resonanceFields = [
@@ -653,6 +675,47 @@ function reflectStakes(value) {
     editor.button.disabled = editor.input.disabled || !editor.dirty;
   }
 }
+const guardStatus = {
+  order:'已模拟开仓', no_signal:'未触发信号', disabled:'开仓暂停', risk:'风控拦截',
+  data_unavailable:'行情暂不可用', expired:'信号过期', warmup:'预热中'
+};
+function reflectGuard(value) {
+  const mode = value.drawdown_halted ? '账户已熔断' : value.guard_selective_active ? '模拟开仓已启用'
+    : value.guard_selective_enabled ? '等待开启账户总开关' : '模拟开仓已关闭';
+  const rows = value.guard_predictions || [];
+  txt('guard-live-status', mode + (rows.length ? ' · 最近评估 ' + stamp(rows[0].slot) : ' · 等待首次评估'));
+  const risk = value.guard_risk;
+  if (risk) {
+    const accountLimit = value.strategy?.daily_cap;
+    const capReached = accountLimit > 0 && value.strategy.today_orders >= accountLimit;
+    txt('guard-count', count(risk.today_orders) + ' / ' + count(risk.max_daily));
+    txt('guard-pnl', num(risk.today_pnl,true) + ' U');
+    txt('guard-risk', value.drawdown_halted ? '账户回撤熔断' : capReached ? '达到账户上限' : risk.blocked || '未触发');
+    txt('guard-rules', 'BTC 和 ETH 合计同时最多一笔。按北京时间入场日计，净亏损达到 ' +
+      risk.daily_stop + ' U 暂停至次日。连续三笔亏损后，从最近到期时起暂停 ' + risk.pause_minutes +
+      ' 分钟。账户上限和回撤熔断同时生效。');
+  }
+  const cards = byId('guard-lanes');
+  cards.replaceChildren();
+  for (const row of rows) {
+    const stale = !row.slot || value.server_time - row.slot >= 120000;
+    const label = stale ? '数据过期' : guardStatus[row.status] || row.status || '待评估';
+    const card = make('article',undefined,'metric research-metric');
+    const side = {up:'看涨',down:'看跌'}[row.signal] || '无方向';
+    const score = n => Number.isFinite(n) ? n.toFixed(4) : '—';
+    card.append(make('h3',row.symbol + ' · ' + row.horizon_minutes + ' 分钟'), make('strong',label),
+      make('small',stamp(row.slot)), make('small','AQT 信号 · ' + side + ' · 评分 ' + score(row.score)));
+    const lower = row.lower ?? row.lo, upper = row.upper ?? row.hi;
+    if (Number.isFinite(lower) && Number.isFinite(upper)) {
+      card.append(make('small','AQT 看跌线 ' + score(lower) + ' · 看涨线 ' + score(upper)));
+    } else if (Number.isFinite(row.threshold)) {
+      card.append(make('small','AQT 阈值 ' + score(row.threshold)));
+    }
+    if (row.detail) card.append(make('small',row.detail));
+    card.append(make('small','新模型影子评分 ' + score(row.shadow_score) + ' · 仅观察'));
+    cards.append(card);
+  }
+}
 function reflectState(value) {
   if (state && Number.isFinite(value.server_time) && value.server_time < state.server_time) return;
   state = value;
@@ -660,16 +723,17 @@ function reflectState(value) {
   reflectResonance(value);
   reflectEth10(value);
   reflectAqt(value);
+  reflectGuard(value);
   reflectDrawdownBreaker(value);
   txt('balance', num(value.balance)); txt('locked', num(value.locked)); txt('pnl', num(value.pnl, true)); txt('equity', num(value.equity));
   byId('pnl').className = value.pnl > 0 ? 'positive' : value.pnl < 0 ? 'negative' : '';
   const positions = Array.isArray(value.positions) ? value.positions : [];
   txt('open-count', count(positions.length)); txt('closed-count', count(value.history_count));
   txt('total-count', count(value.history_count == null ? null : value.history_count + positions.length));
-  if (page==='overview' || page==='settings') synced(value.server_time);
+  if (page==='overview' || page==='settings' || page==='strategy') synced(value.server_time);
   if (!savingMode) for (const key of paperSwitches) {
     byId(key).checked=value[key]===true;
-    byId(key).disabled=typeof value[key]!=='boolean';
+    byId(key).disabled=typeof value[key]!=='boolean' || (guardOnly && key!=='guard_selective_enabled');
   }
   const selected=paperSwitches.filter(key=>value[key]).map(key=>kindNames[key.replace('_enabled','')]);
   txt('strategy-standby',value.auto_enabled ? '总开关已开启' : '总开关已暂停');
@@ -685,6 +749,11 @@ function reflectState(value) {
   txt('strategy-info-label', strategy ? '评估结果' : '每仓金额');
   txt('strategy-message', strategy ? strategy.last_message || '暂无评估记录' : num(value.default_amount) + ' U');
   txt('auto-pill', value.auto_enabled ? '已开启' : '已暂停'); byId('auto-pill').className = 'pill' + (value.auto_enabled ? ' good' : '');
+  if (guardOnly) {
+    txt('auto-pill',value.guard_selective_active ? 'AQT 模拟已启用' : 'AQT 模拟暂停');
+    byId('auto-pill').className = 'pill' + (value.guard_selective_active ? ' good' : '');
+    txt('strategy-message',strategy?.last_message || guardStatus[strategy?.last_status] || '等待首次评估');
+  }
   const quotes = byId('quotes'); quotes.replaceChildren();
   for (const [symbol, q] of Object.entries(value.quotes || {})) {
     const row = make('div', undefined, 'quote'), btc = symbol === 'BTCUSDT';
@@ -1077,7 +1146,7 @@ for (const key of paperSwitches) byId(key).addEventListener('change', async () =
   const id=epoch, checked=byId(key).checked;
   savingMode=true;
   for (const k of paperSwitches) byId(k).disabled=true;
-  const feedbackId = ({eth10_selective_enabled:'eth10-mode-feedback',aqt_selective_enabled:'aqt-mode-feedback',resonance_enabled:'resonance-mode-feedback'})[key] || 'mode-feedback';
+  const feedbackId = ({guard_selective_enabled:'guard-mode-feedback',eth10_selective_enabled:'eth10-mode-feedback',aqt_selective_enabled:'aqt-mode-feedback',resonance_enabled:'resonance-mode-feedback'})[key] || 'mode-feedback';
   message(feedbackId,'正在保存…');
   try {
     const result=await api('settings','PATCH',{[key]:checked});
@@ -2151,6 +2220,7 @@ async function loadNewsResearch(force=false) {
   finally { newsResearchPending=false; }
 }
 function automationVisible(){
+  if (guardOnly) return false;
   return page==='news' || (page==='overview' && byId('mfpi-observation-fold').open) || (page==='research' && byId('archived-comparison').open);
 }
 byId('archived-comparison').addEventListener('toggle',()=>{

@@ -127,7 +127,7 @@ def canonical_origin(value, allow_http=False):
 def validated_settings(body, daily_limit=None):
     switches = {
         "auto_enabled", "factor7_enabled", "meeting_mfpi_enabled", "resonance_enabled",
-        "eth10_selective_enabled", "aqt_selective_enabled",
+        "eth10_selective_enabled", "aqt_selective_enabled", "guard_selective_enabled",
         "kit30m_s1_us_enabled", "kit30m_s1_enabled", "kit30m_s3_rev_enabled", "kit30m_s4_enabled",
     }
     extra_fields = {"default_amount", "target_daily", "max_drawdown_pct", "risk_capital", "reset_drawdown_halt", "resonance_params", "strategy_amounts"}
@@ -185,7 +185,7 @@ def order_query(raw):
     if not set(data).issubset({"status","page","size","from","to","symbol","kind"}) or any(len(v)!=1 for v in data.values()):
         raise AdminError(400, "订单筛选字段无效")
     data = {k:v[0] for k,v in data.items()}
-    if "kind" in data and data["kind"] not in {"factor7","factor7_replay","meeting_mfpi","resonance","eth10_selective","aqt_selective","kit30m_s1_us","kit30m_s1","kit30m_s3_rev","kit30m_s4","regular","news","legacy_auto","manual"}:
+    if "kind" in data and data["kind"] not in {"factor7","factor7_replay","meeting_mfpi","resonance","eth10_selective","aqt_selective","guard_selective","kit30m_s1_us","kit30m_s1","kit30m_s3_rev","kit30m_s4","regular","news","legacy_auto","manual"}:
         raise AdminError(400, "订单来源无效")
     if data.get("status","history") not in ("history","open") or ("symbol" in data and data["symbol"] not in ("BTCUSDT","ETHUSDT")):
         raise AdminError(400, "订单类型或筛选币种无效")
@@ -676,6 +676,8 @@ class Handler(BaseHTTPRequestHandler):
                 name,mime=FILES[path]
                 try:
                     payload=(self.server.static/name).read_bytes()
+                    if name == "index.html" and os.environ.get("EVENTDESK_GUARD_ONLY") == "1":
+                        payload = payload.replace(b'<html lang="zh-CN"', b'<html data-guard-only="1" lang="zh-CN"', 1)
                 except FileNotFoundError:
                     raise AdminError(404,"页面文件不可用")
                 return self.reply(200,payload,mime)

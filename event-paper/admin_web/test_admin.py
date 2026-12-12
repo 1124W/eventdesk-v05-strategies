@@ -70,6 +70,21 @@ class Browser:
 
 
 class AdminIntegration(unittest.TestCase):
+    def test_guard_paper_setting_history_and_status(self):
+        self.a.login()
+        with patch.dict("os.environ", {"EVENTDESK_GUARD_ONLY":"1"}):
+            self.assertIn(b'data-guard-only="1"', self.a.call("GET","/")[1])
+        self.assertNotIn(b'data-guard-only="1"', self.a.call("GET","/")[1])
+        key = "guard_selective_enabled"
+        self.assertEqual(self.a.call("PATCH","/api/settings",{key:1})[0],400)
+        self.assertEqual(self.a.call("PATCH","/api/settings",{"strategy_amounts":{"guard_selective":5}})[0],400)
+        status, state, _ = self.a.call("PATCH", "/api/settings",{key:True})
+        self.assertEqual(status,200)
+        self.assertTrue(state[key])
+        self.assertFalse(state["guard_selective_active"])
+        self.assertEqual(state["guard_predictions"],[])
+        self.assertEqual(self.a.call("GET","/api/orders?kind=guard_selective")[0],200)
+
     def setUp(self):
         self.stack = ExitStack()
         self.addCleanup(self.stack.close)
@@ -351,7 +366,7 @@ class AdminIntegration(unittest.TestCase):
         endpoint = "/admin/api/settings"
         initial = self.a.call("GET","/admin/api/state")[1]
         amounts = initial["strategy_amounts"]
-        self.assertEqual(amounts, dict(factor7=250,meeting_mfpi=250,eth10_selective=20,aqt_selective=20,news=250,regular=250,resonance=250,kit30m_s1_us=25,kit30m_s1=25,kit30m_s3_rev=25,kit30m_s4=25))
+        self.assertEqual(amounts, dict(guard_selective=1,factor7=250,meeting_mfpi=250,eth10_selective=20,aqt_selective=20,news=250,regular=250,resonance=250,kit30m_s1_us=25,kit30m_s1=25,kit30m_s3_rev=25,kit30m_s4=25))
         for strategy, amount in (("factor7",5), ("resonance",1999.99), ("eth10_selective",2000)):
             self.assertEqual(self.a.call("PATCH",endpoint,{"strategy_amounts":{strategy:amount}})[0],200)
             amounts[strategy] = amount

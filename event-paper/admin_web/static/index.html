@@ -105,6 +105,31 @@
       </section>
       <section id="view-strategy" hidden aria-label="策略" class="page-stack">
         <p id="strategy-load-message" class="feedback" role="status"></p>
+        <article class="panel" id="guard-panel" aria-labelledby="guard-title">
+          <div class="panel-heading">
+            <div><p class="eyebrow">PAPER ONLY</p><h2 id="guard-title">AQT 30 分钟 · Guard 风控</h2></div>
+            <div class="strategy-head-actions">
+              <button class="text-button" type="button" id="guard-settings">账户设置 ›</button>
+              <button class="text-button" type="button" data-stream="guard_selective">已结算模拟单 ›</button>
+            </div>
+          </div>
+          <p id="guard-study-warning" class="drawdown-alert-banner" role="note"><strong>AQT 30 分钟仅供模拟。新模型只做观察，9–11 月留出测试 562 笔净亏 1.45 U。</strong></p>
+          <label class="ux u433-row u433-sw-row switch-row">
+            <span><strong>允许 AQT 30 分钟模拟开仓</strong><small>只有 AQT 信号通过 Guard 风控后才会开仓，每笔固定 1 U。需同时开启账户设置中的模拟盘总开关。关闭后仍会结算已有持仓。</small></span>
+            <input class="u433-in" type="checkbox" id="guard_selective_enabled" role="switch" aria-describedby="guard-study-warning" disabled>
+            <span class="u433-sw" aria-hidden="true"></span>
+          </label>
+          <p class="feedback" role="status" id="guard-mode-feedback"></p>
+          <p class="hint" id="guard-live-status" role="status"></p>
+          <dl class="key-values">
+            <div><dt>今日开仓 / 策略上限</dt><dd id="guard-count">—</dd></div>
+            <div><dt>今日入场已结算盈亏</dt><dd id="guard-pnl">—</dd></div>
+            <div><dt>开仓限制</dt><dd id="guard-risk">—</dd></div>
+          </dl>
+          <p class="hint" id="guard-rules"></p>
+          <div id="guard-lanes" class="research-metrics"></div>
+          <p class="hint">新模型的影子评分仅供对照，不参与开仓或风控。评分不代表已实现胜率。订单仅记入主服务器的模拟账本。</p>
+        </article>
 
         <!-- 第一梯队 #1：留出期最高胜率王牌策略 -->
         <article class="panel extreme-card priority-tier-card" aria-labelledby="eth10-title">
@@ -418,7 +443,7 @@
     <dialog id="order-filter-dialog" class="filter-dialog" aria-labelledby="order-filter-title"><div class="sheet-grip" aria-hidden="true"></div><div class="dialog-heading"><div><h2 id="order-filter-title">筛选订单</h2><p class="hint">时间按北京时间，起日和止日均包含。</p></div><button type="button" class="secondary" id="close-order-filters" aria-label="关闭订单筛选">关闭</button></div>
           <form id="filter-form" class="filters sheet-fields">
             <label>品种<select data-custom id="filter-symbol"><option value="">全部品种</option><option>BTCUSDT</option><option>ETHUSDT</option></select></label>
-            <label>订单来源<select data-custom id="filter-kind"><option value="">全部来源</option><option value="eth10_selective">10min/30min极值</option><option value="aqt_selective">10min/30min极值·AQT重训</option><option value="kit30m_s1_us">S1极值回归·美盘尾盘</option><option value="factor7">七因子</option><option value="kit30m_s1">S1震荡极值回归</option><option value="kit30m_s3_rev">S3压缩假突破(ETH)</option><option value="kit30m_s4">S4双币极值共振</option><option value="factor7_replay">七因子历史回放</option><option value="meeting_mfpi">MFPI L2 模拟预测</option><option value="resonance">三指标共振</option><option value="regular">常规策略</option><option value="manual">手动开单</option><option value="legacy_auto">历史自动开单</option></select></label>
+            <label>订单来源<select data-custom id="filter-kind"><option value="">全部来源</option><option value="guard_selective">AQT 30 分钟 · Guard 风控</option><option value="eth10_selective">10min/30min极值</option><option value="aqt_selective">10min/30min极值·AQT重训</option><option value="kit30m_s1_us">S1极值回归·美盘尾盘</option><option value="factor7">七因子</option><option value="kit30m_s1">S1震荡极值回归</option><option value="kit30m_s3_rev">S3压缩假突破(ETH)</option><option value="kit30m_s4">S4双币极值共振</option><option value="factor7_replay">七因子历史回放</option><option value="meeting_mfpi">MFPI L2 模拟预测</option><option value="resonance">三指标共振</option><option value="regular">常规策略</option><option value="manual">手动开单</option><option value="legacy_auto">历史自动开单</option></select></label>
             <label>开仓起日<input type="date" id="filter-from"></label><label>开仓止日<input type="date" id="filter-to"></label>
             <div class="sheet-footer filter-buttons"><button class="primary" id="apply-order-filters">应用筛选</button><button class="secondary" type="button" id="reset-filters">重置条件</button></div>
           <p id="order-filter-feedback" class="feedback" role="status"></p></form><button type="button" class="text-button sheet-cancel" id="cancel-order-filters">取消，不修改筛选</button></dialog>

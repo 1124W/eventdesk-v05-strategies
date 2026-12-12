@@ -39,6 +39,7 @@ class LedgerTests(unittest.TestCase):
         restarted = Ledger(self.file,"unused")
         after = restarted.state()
         self.assertEqual(after["strategy_amounts"], {
+            "guard_selective":1,
             "eth10_selective":20, "aqt_selective":20, "kit30m_s1_us":25, "kit30m_s1":25, "kit30m_s3_rev":25, "kit30m_s4":25, "resonance":250, "regular":250, "news":250, "factor7":250, "meeting_mfpi":250,
         })
         self.assertEqual(after["resonance_params"]["Lots"],250)

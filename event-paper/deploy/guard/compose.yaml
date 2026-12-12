@@ -1,0 +1,44 @@
+name: eventdesk-guard
+services:
+  backend:
+    build:
+      context: ../..
+      dockerfile: deploy/guard/Dockerfile
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      EVENTDESK_GUARD_ONLY: "1"
+      ARC_ALLOW_HTTP: "1"
+      ARC_CLUSTER_DB: /data/paper/cluster.sqlite
+    volumes:
+      - guard_paper:/data/paper
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import json,urllib.request as u; r=json.load(u.urlopen('http://127.0.0.1:18746/api/health',timeout=3)); assert r['ok'] and r['mode']=='paper'; u.urlopen('http://127.0.0.1:18747/admin/',timeout=3); u.urlopen('http://127.0.0.1:18749/ios/',timeout=3)"
+      interval: 15s
+      timeout: 12s
+      retries: 5
+      start_period: 20s
+  gateway:
+    image: nginx:1.28-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${GUARD_PORT:-18000}:80"
+      - "127.0.0.1:${GUARD_IOS_PORT:-18001}:81"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/admin/ && wget -q -O /dev/null http://127.0.0.1/ios/"]
+      interval: 15s
+      timeout: 8s
+      retries: 4
+      start_period: 10s
+volumes:
+  guard_paper:

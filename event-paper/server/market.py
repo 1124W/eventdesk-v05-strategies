@@ -11,8 +11,6 @@ from collections import OrderedDict
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-import websockets
-
 from ledger import Problem, SYMBOLS, now_ms
 
 
@@ -23,6 +21,7 @@ PERIODS = {"M1","M3","M5","M15","M30","H1"}
 
 
 async def receive_quotes(ledger, stopping):
+    import websockets  # Only the legacy HiBT stream uses this third-party package.
     failure_delay=1
     while not stopping.is_set():
         opened=time.monotonic()

@@ -15,9 +15,6 @@ from urllib.parse import parse_qs, urlsplit
 
 from ledger import Ledger, Problem, now_ms
 from market import CandleCache, receive_quotes
-from automation import Automation
-from automation_worker import factor_loop, news_loop, regular_loop
-from news_reaction import reaction
 
 
 class LoginLimiter:
@@ -107,7 +104,7 @@ class Handler(BaseHTTPRequestHandler):
                     "health":"/api/health"}
         if method=="GET" and path=="/api/health":
             with ledger.connection() as db:
-                online=any(q["online"] for q in ledger.quotes(db,now_ms()).values())
+                online=any(q["online"] for q in ledger.market_quotes(db,now_ms()).values())
             return {"ok":True,"service":"arc-paper","mode":"paper","market_online":online,"server_time":now_ms()}
         if method=="POST" and path=="/api/login":
             data=self.body()
@@ -160,6 +157,7 @@ class Handler(BaseHTTPRequestHandler):
         if method=="GET" and path=="/api/automation" and ledger.automation:
             return ledger.automation.report()
         if method=="GET" and path=="/api/news-reaction" and ledger.automation:
+            from news_reaction import reaction
             ids = parse_qs(target.query,keep_blank_values=True,max_num_fields=8)
             if set(ids)!={"id"} or len(ids["id"])!=1:
                 raise Problem(400,"请指定一篇已采集新闻")
@@ -204,13 +202,28 @@ def schedule(ledger, stopping):
         stopping.wait(.5)
 
 
-def main(argv=None):
+def start_legacy_workers(ledger, automation, stopping):
+    from automation_worker import factor_loop, news_loop, regular_loop
     from meeting_worker import start as start_meeting
     from hibt_pricing import start as start_hibt_pricing
     from eth10_worker import start as start_eth10
     from aqt_worker import start as start_aqt
     from kit30m_worker import start as start_kit30m
     from resonance_worker import start as start_resonance
+    threading.Thread(target=lambda:asyncio.run(receive_quotes(ledger,stopping)),daemon=True,name="price-feed").start()
+    start_hibt_pricing(ledger, stopping)
+    threading.Thread(target=regular_loop,args=(automation,stopping),daemon=True,name="btc-half-hour").start()
+    threading.Thread(target=factor_loop,args=(automation,stopping),daemon=True,name="btc-factor7").start()
+    start_meeting(automation, stopping)
+    start_resonance(ledger, stopping)
+    start_eth10(ledger, stopping)
+    start_aqt(ledger, stopping)
+    start_kit30m(ledger, stopping)
+    threading.Thread(target=news_loop,args=(automation,stopping),daemon=True,name="btc-news").start()
+
+
+def main(argv=None):
+    from guard_worker import start as start_guard
     parser=argparse.ArgumentParser(description="弧线模拟盘 · 多端共享账本与行情")
     parser.add_argument("--host",default="127.0.0.1")
     parser.add_argument("--port",type=int,default=18746)
@@ -227,7 +240,9 @@ def main(argv=None):
         ledger = Ledger(args.db, os.environ.get("ARC_INITIAL_PASSWORD"))
     except ValueError as exc:
         parser.error(str(exc))
-    automation = Automation(ledger)
+    if not ledger.guard_only:
+        from automation import Automation
+        automation = Automation(ledger)
     http=PaperHTTP((args.host,args.port),ledger)
     if args.cert:
         ctx=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
@@ -240,17 +255,10 @@ def main(argv=None):
         threading.Thread(target=http.shutdown,daemon=True).start()
     signal.signal(signal.SIGINT,finish)
     if hasattr(signal,"SIGTERM"):signal.signal(signal.SIGTERM,finish)
-    threading.Thread(target=lambda:asyncio.run(receive_quotes(ledger,stopping)),daemon=True,name="price-feed").start()
     threading.Thread(target=schedule,args=(ledger,stopping),daemon=True,name="paper-scheduler").start()
-    start_hibt_pricing(ledger, stopping)
-    threading.Thread(target=regular_loop,args=(automation,stopping),daemon=True,name="btc-half-hour").start()
-    threading.Thread(target=factor_loop,args=(automation,stopping),daemon=True,name="btc-factor7").start()
-    start_meeting(automation, stopping)
-    start_resonance(ledger, stopping)
-    start_eth10(ledger, stopping)
-    start_aqt(ledger, stopping)
-    start_kit30m(ledger, stopping)
-    threading.Thread(target=news_loop,args=(automation,stopping),daemon=True,name="btc-news").start()
+    if not ledger.guard_only:
+        start_legacy_workers(ledger, automation, stopping)
+    start_guard(ledger, stopping)
     logging.info("Arc Paper listening on %s:%s",args.host,args.port)
     try:http.serve_forever(poll_interval=.5)
     finally:
